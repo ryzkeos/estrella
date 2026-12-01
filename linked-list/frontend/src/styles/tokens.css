@@ -1,0 +1,88 @@
+:root {
+  --font_body: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font_mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
+
+  --text_xs: 0.75rem;
+  --text_sm: 0.875rem;
+  --text_md: 1rem;
+  --text_lg: 1.25rem;
+  --text_xl: 1.6rem;
+  --text_2xl: 2.1rem;
+
+  --space_1: 0.25rem;
+  --space_2: 0.5rem;
+  --space_3: 0.75rem;
+  --space_4: 1rem;
+  --space_5: 1.5rem;
+  --space_6: 2rem;
+  --space_8: 3rem;
+
+  --radius_s: 0.5rem;
+  --radius_m: 0.75rem;
+  --radius_l: 1.1rem;
+  --radius_pill: 999px;
+
+  --touch: 2.75rem;
+  --header_height: 3.75rem;
+  --focus_width: 2px;
+
+  --accent_ice: #6fd3ff;
+  --accent_berry: #ff7fb0;
+  --accent_mint: #5fe0a1;
+  --accent_citrus: #ffc857;
+  --accent_flame: #ff7a59;
+  --accent_slate: #9fb3c8;
+
+  --stage_bg_start: #0a1119;
+  --stage_bg_end: #15243a;
+  --stage_text: #f2f8fc;
+  --stage_muted: #aec3d6;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #07090c;
+  --bg_raised: #0c1117;
+  --surface: #10161d;
+  --surface_2: #161e28;
+  --border: #233042;
+  --border_strong: #34475e;
+  --text: #e8f1f8;
+  --text_muted: #9db2c5;
+  --accent: #6fd3ff;
+  --accent_ink: #04141d;
+  --accent_soft: rgba(111, 211, 255, 0.14);
+  --success: #5fe0a1;
+  --success_soft: rgba(95, 224, 161, 0.14);
+  --warning: #ffcb6b;
+  --danger: #ff7a8a;
+  --danger_soft: rgba(255, 122, 138, 0.14);
+  --danger_ink: #1a0509;
+  --shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.55);
+  --shadow_small: 0 0.3rem 1rem rgba(0, 0, 0, 0.4);
+  --overlay: rgba(2, 5, 9, 0.72);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eaf2f8;
+  --bg_raised: #f4f8fb;
+  --surface: #ffffff;
+  --surface_2: #f1f6fa;
+  --border: #d0dde9;
+  --border_strong: #9fb3c6;
+  --text: #0e1a26;
+  --text_muted: #4a5f73;
+  --accent: #076fa3;
+  --accent_ink: #ffffff;
+  --accent_soft: rgba(7, 111, 163, 0.1);
+  --success: #0b7a47;
+  --success_soft: rgba(11, 122, 71, 0.1);
+  --warning: #8a5a00;
+  --danger: #b4162c;
+  --danger_soft: rgba(180, 22, 44, 0.09);
+  --danger_ink: #ffffff;
+  --shadow: 0 1.2rem 3rem rgba(20, 45, 70, 0.22);
+  --shadow_small: 0 0.3rem 1rem rgba(20, 45, 70, 0.14);
+  --overlay: rgba(14, 26, 38, 0.5);
+}

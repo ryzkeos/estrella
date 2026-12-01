@@ -1,0 +1,337 @@
+.splash {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space_3);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.logo_mark {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.6rem;
+  background: var(--accent);
+  color: var(--accent_ink);
+}
+
+.logo_name {
+  font-size: var(--text_lg);
+}
+
+.shell {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  min-height: 100dvh;
+}
+
+.app_header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space_3);
+  min-height: var(--header_height);
+  padding: 0 var(--space_4);
+  background: var(--bg_raised);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand_link {
+  display: inline-flex;
+  min-width: 0;
+  border-radius: var(--radius_s);
+}
+
+.header_tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space_2);
+}
+
+.tab_bar {
+  display: flex;
+  overflow-x: auto;
+  background: var(--bg_raised);
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+
+.tab_bar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space_2);
+  min-height: var(--touch);
+  padding: 0 var(--space_2);
+  border-bottom: 3px solid transparent;
+  color: var(--text_muted);
+  font-size: var(--text_sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.15s, background 0.15s;
+}
+
+.tab:hover:not(.is_disabled) {
+  background: var(--accent_soft);
+  color: var(--text);
+}
+
+.tab.is_active {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+.tab.is_disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.shell_body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  min-width: 0;
+}
+
+.sidebar {
+  display: grid;
+  gap: var(--space_3);
+  min-width: 0;
+  padding: var(--space_4);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg_raised);
+}
+
+.sidebar_list {
+  display: flex;
+  gap: var(--space_2);
+  overflow-x: auto;
+  padding-bottom: var(--space_1);
+}
+
+.sidebar_list > * {
+  flex: 0 0 13rem;
+}
+
+.sidebar_note {
+  display: grid;
+  gap: var(--space_3);
+  color: var(--text_muted);
+  font-size: var(--text_sm);
+}
+
+.deck_link {
+  display: flex;
+  align-items: center;
+  gap: var(--space_2);
+  min-height: 3.4rem;
+  padding: var(--space_2) var(--space_3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius_m);
+  background: var(--surface);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.deck_link:hover {
+  border-color: var(--accent);
+}
+
+.deck_link.is_selected {
+  border-color: var(--accent);
+  background: var(--accent_soft);
+}
+
+.deck_marker {
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  flex: none;
+  color: var(--accent);
+}
+
+.deck_text {
+  display: grid;
+  min-width: 0;
+}
+
+.deck_title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+
+.deck_meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text_muted);
+  font-size: var(--text_xs);
+}
+
+.content {
+  min-width: 0;
+  padding: var(--space_4);
+}
+
+.content:focus {
+  outline: none;
+}
+
+@media (min-width: 56rem) {
+  .shell_body {
+    grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
+    min-height: calc(100dvh - var(--header_height) - var(--touch));
+  }
+
+  .sidebar {
+    align-self: stretch;
+    align-content: start;
+    border-right: 1px solid var(--border);
+    border-bottom: 0;
+  }
+
+  .sidebar_list {
+    display: grid;
+    overflow: visible;
+  }
+
+  .sidebar_list > * {
+    flex: initial;
+  }
+
+  .content {
+    padding: var(--space_5) var(--space_6);
+  }
+}
+
+.auth_page {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--space_5) var(--space_4);
+  overflow: hidden;
+  background: radial-gradient(60rem 30rem at 50% -10%, var(--accent_soft), transparent 70%), var(--bg);
+}
+
+.auth_tools {
+  position: absolute;
+  top: var(--space_3);
+  right: var(--space_3);
+}
+
+.auth_card {
+  --field_bg: var(--surface);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space_5);
+  width: min(100%, 26rem);
+  padding: var(--space_6) var(--space_5);
+  border: 1px solid var(--border_strong);
+  border-radius: var(--radius_l);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.auth_title_block {
+  display: grid;
+  justify-items: center;
+  gap: var(--space_2);
+  text-align: center;
+}
+
+.auth_mark {
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 1rem;
+  background: var(--accent);
+  color: var(--accent_ink);
+}
+
+.auth_title {
+  font-size: var(--text_xl);
+  line-height: 1.2;
+}
+
+.auth_subtitle {
+  color: var(--text_muted);
+  font-size: var(--text_sm);
+}
+
+.auth_chain {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  display: flex;
+  gap: 2.6rem;
+  transform: translateX(-50%);
+  opacity: 0.55;
+}
+
+.auth_chain_node {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  width: 7rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border_strong);
+  border-radius: var(--radius_m);
+  background: var(--surface);
+  font-size: var(--text_xs);
+  font-weight: 700;
+  animation: node_glow 3s ease-in-out infinite;
+}
+
+.auth_chain_node i {
+  height: 0.35rem;
+  border-radius: var(--radius_pill);
+  background: var(--accent);
+}
+
+.auth_chain_node:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 2.6rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--border_strong));
+}
+
+@keyframes node_glow {
+  0%,
+  100% {
+    border-color: var(--border_strong);
+  }
+  40% {
+    border-color: var(--accent);
+    box-shadow: 0 0 1.4rem var(--accent_soft);
+  }
+}
+
+@media (max-width: 52rem) {
+  .auth_chain {
+    display: none;
+  }
+}
