@@ -19,7 +19,7 @@ The backend listens on 0.0.0.0:4025 and the frontend on 0.0.0.0:6025, and the fr
 ## Installation
 
 ```bash
-cd backend
+cd stack/backend
 npm install
 cp .env.example .env
 npm run seed
@@ -30,7 +30,7 @@ npm run dev
 In a second terminal:
 
 ```bash
-cd frontend
+cd stack/frontend
 npm install
 npm run dev
 ```
