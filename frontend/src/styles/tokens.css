@@ -1,0 +1,62 @@
+:root {
+  color-scheme: dark;
+
+  --font_sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font_display: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --space_1: 0.25rem;
+  --space_2: 0.5rem;
+  --space_3: 0.75rem;
+  --space_4: 1rem;
+  --space_5: 1.5rem;
+  --space_6: 2rem;
+  --space_7: 3rem;
+
+  --radius_sm: 0.25rem;
+  --radius_md: 0.5rem;
+  --radius_lg: 0.75rem;
+
+  --text_sm: 0.875rem;
+  --text_base: 1rem;
+  --text_lg: 1.25rem;
+  --text_xl: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  --text_hero: clamp(3rem, 1.5rem + 8vw, 7.5rem);
+  --hot: #ff8a4c;
+
+  --bg_page: #050d18;
+  --bg_surface: rgba(9, 23, 40, 0.78);
+  --bg_raised: rgba(92, 225, 255, 0.06);
+  --bg_form: #0a1a2e;
+  --bg_hover: rgba(92, 225, 255, 0.09);
+  --bg_overlay: rgba(2, 8, 16, 0.78);
+
+  --border: rgba(214, 236, 255, 0.12);
+  --border_strong: rgba(214, 236, 255, 0.28);
+
+  --text: #eef7ff;
+  --text_muted: #93a9bf;
+
+  --accent: #5ce1ff;
+  --accent_hover: #9cecff;
+  --accent_text: #031018;
+  --focus_ring: #ffd166;
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --error: #ff7b7b;
+  --info: #60a5fa;
+
+  --shadow_md: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --header_height: 3.75rem;
+  --page_width: 64rem;
+}
+
+:root {
+  --page_pad: var(--space_4);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --page_pad: var(--space_6);
+  }
+}
