@@ -2028,14 +2028,14 @@ h2,
   display: inline-flex;
   align-items: center;
   gap: var(--space_2);
-  font-size: 1.5rem;
+  font-size: 1.125rem;
   font-weight: 800;
 }
 
 .app_title::before {
   content: '';
-  width: 0.55rem;
-  height: 1.5rem;
+  width: 0.4rem;
+  height: 1.1rem;
   background: var(--accent);
 }
 
@@ -2164,7 +2164,7 @@ h2,
   .app_title {
     min-width: 0;
     overflow: hidden;
-    font-size: 1.1rem;
+    font-size: 1rem;
     text-overflow: ellipsis;
   }
 }
