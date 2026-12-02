@@ -13,7 +13,7 @@ export function row_label(row: number): string {
 }
 
 export function slot_label(row: number, col: number): string {
-  return `${row_label(row)}-${String(col + 1).padStart(2, "0")}`;
+  return `${row_label(row)}${col + 1}`;
 }
 
 export function slot_index(row: number, cols: number, col: number): number {

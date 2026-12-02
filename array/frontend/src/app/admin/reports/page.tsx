@@ -45,7 +45,7 @@ function Reports() {
   const data = report.data;
   return (
     <>
-      <PageHead title="Reports" subtitle="Revenue and slot sales per concert, section and payment method." />
+      <PageHead title="Reports" subtitle="Revenue and seat sales per concert, section and payment method." />
       <div className="card">
         <div className="form_row">
           <DateField label="From" value={from} onChange={set_from} />
@@ -58,12 +58,12 @@ function Reports() {
             <Row justify="around" wrap fill className="stat_grid">
               <StatCard label="Revenue" value={format_money(data.revenue_cents)} tone="success" />
               <StatCard label="Paid Orders" value={format_number(data.orders)} />
-              <StatCard label="Slots Sold" value={format_number(data.tickets)} tone="info" />
+              <StatCard label="Seats Sold" value={format_number(data.tickets)} tone="info" />
               <StatCard label="Refunded Orders" value={format_number(data.refunded_orders)} tone="warning" />
             </Row>
             <Row justify="center" wrap fill className="card_grid">
-              <ReportTable title="Sales Per Concert" columns={[{ head: "Concert", left: true }, { head: "Orders" }, { head: "Slots" }, { head: "Sold Of Length" }, { head: "Revenue" }]} rows={data.by_concert.map((c) => [c.concert_title, c.orders, c.tickets, c.capacity ? `${Math.round((c.tickets / c.capacity) * 100)}%` : "-", format_money(c.revenue_cents)])} />
-              <ReportTable title="Sales Per Section" columns={[{ head: "Section", left: true }, { head: "Concert", left: true }, { head: "Sold" }, { head: "Length" }, { head: "Revenue" }]} rows={data.by_section.map((s) => [s.section_name, s.concert_title, s.tickets, s.capacity, format_money(s.revenue_cents)])} />
+              <ReportTable title="Sales Per Concert" columns={[{ head: "Concert", left: true }, { head: "Orders" }, { head: "Seats" }, { head: "Sell-Through" }, { head: "Revenue" }]} rows={data.by_concert.map((c) => [c.concert_title, c.orders, c.tickets, c.capacity ? `${Math.round((c.tickets / c.capacity) * 100)}%` : "-", format_money(c.revenue_cents)])} />
+              <ReportTable title="Sales Per Section" columns={[{ head: "Section", left: true }, { head: "Concert", left: true }, { head: "Sold" }, { head: "Capacity" }, { head: "Revenue" }]} rows={data.by_section.map((s) => [s.section_name, s.concert_title, s.tickets, s.capacity, format_money(s.revenue_cents)])} />
               <ReportTable title="Sales Per Method" columns={[{ head: "Method", left: true }, { head: "Orders" }, { head: "Revenue" }]} rows={data.by_method.map((m) => [format_text(m.method), m.orders, format_money(m.revenue_cents)])} />
             </Row>
           </>
