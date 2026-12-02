@@ -21,8 +21,8 @@ export async function display_routes(app: FastifyInstance): Promise<void> {
     }));
     const recent = db
       .prepare(
-        `SELECT t.number, t.called_at, t.recall_count, c.number AS counter_number, c.name AS counter_name
-         FROM tickets t JOIN counters c ON c.id = t.counter_id
+        `SELECT t.number, t.called_at, t.recall_count, c.number AS counter_number, c.name AS counter_name, sv.name AS service_name
+         FROM tickets t JOIN counters c ON c.id = t.counter_id JOIN services sv ON sv.id = t.service_id
          WHERE t.business_date = ? AND t.called_at IS NOT NULL ORDER BY t.called_at DESC LIMIT 6`,
       )
       .all(date);
