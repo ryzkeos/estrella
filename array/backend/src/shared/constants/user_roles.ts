@@ -1,0 +1,11 @@
+export const USER_ROLES = ["admin", "staff", "buyer"] as const;
+export type UserRole = (typeof USER_ROLES)[number];
+export const SLOT_STATUSES = ["available", "held", "taken", "blocked"] as const;
+export type SlotStatus = (typeof SLOT_STATUSES)[number];
+export const PAYMENT_METHODS = ["card", "ewallet", "bank"] as const;
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+export const CONCERT_STATUSES = ["draft", "published", "cancelled"] as const;
+export type ConcertStatus = (typeof CONCERT_STATUSES)[number];
+export const HOLD_MINUTES = 10;
+export const REFUND_HOURS = 24;
+export const MAX_SECTION_SLOTS = 400;
