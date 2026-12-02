@@ -452,8 +452,8 @@ textarea {
   display: grid;
   place-items: center;
   flex: none;
-  width: 5rem;
-  height: 5rem;
+  width: 4rem;
+  height: 4rem;
   overflow: hidden;
   border-radius: var(--radius_md);
   background: var(--bg_raised);
@@ -461,8 +461,8 @@ textarea {
 
 @media (min-width: 40rem) {
   .page_head_media {
-    width: 7rem;
-    height: 7rem;
+    width: 5.5rem;
+    height: 5.5rem;
   }
 }
 
@@ -2060,16 +2060,16 @@ h2,
 }
 
 .page_head h1 {
-  font-size: clamp(2rem, 1.2rem + 4vw, 3.5rem);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.1;
 }
 
 .section_title {
   display: flex;
   align-items: center;
   gap: var(--space_3);
-  font-size: 1.5rem;
+  font-size: 1.125rem;
   font-weight: 800;
   letter-spacing: 0.06em;
 }
