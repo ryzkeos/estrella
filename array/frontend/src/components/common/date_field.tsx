@@ -1,0 +1,120 @@
+"use client";
+import { useEffect, useId, useRef, useState } from "react";
+import { Button } from "./button";
+import { Icon } from "./icon";
+import { IconButton } from "./icon_button";
+import { Popover } from "./popover";
+import { Row } from "./row";
+import { format_text } from "@/shared/utils/format_text";
+import { MONTH_NAMES, WEEKDAY_NAMES, display_date, long_date_label, month_grid, parse_iso_date, shift_days, shift_months, to_iso_date, today_parts, type DateParts } from "@/shared/utils/calendar_utils";
+
+interface DateFieldProps { label: string; value: string; onChange: (value: string) => void; error?: string; min_year?: number; max_year?: number; clearable?: boolean }
+
+function MiniSelect({ label, value, onChange, children }: { label: string; value: number; onChange: (value: number) => void; children: React.ReactNode }) {
+  return (
+    <span className="mini_select">
+      <select aria-label={label} value={value} onChange={(event) => onChange(Number(event.target.value))}>{children}</select>
+      <Icon name="chevron_down" size={14} />
+    </span>
+  );
+}
+
+export function DateField({ label, value, onChange, error, min_year, max_year, clearable = true }: DateFieldProps) {
+  const id = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [open, set_open] = useState(false);
+  const selected = parse_iso_date(value);
+  const today = today_parts();
+  const [focus, set_focus] = useState<DateParts>(selected ?? today);
+  const first_year = min_year ?? today.year - 100;
+  const last_year = max_year ?? today.year + 10;
+  const years = Array.from({ length: last_year - first_year + 1 }, (_, index) => first_year + index);
+  if (!years.includes(focus.year)) years.push(focus.year);
+  years.sort((a, b) => a - b);
+
+  useEffect(() => {
+    if (!open) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.querySelector<HTMLButtonElement>(`.popover [data-date="${to_iso_date(focus)}"]`)?.focus();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [open, focus]);
+
+  const toggle = () => {
+    if (!open) set_focus(selected ?? today);
+    set_open((current) => !current);
+  };
+
+  const pick = (parts: DateParts) => {
+    onChange(to_iso_date(parts));
+    set_open(false);
+    trigger.current?.focus();
+  };
+
+  const on_grid_key = (event: React.KeyboardEvent) => {
+    const moves: Record<string, () => DateParts> = {
+      ArrowLeft: () => shift_days(focus, -1),
+      ArrowRight: () => shift_days(focus, 1),
+      ArrowUp: () => shift_days(focus, -7),
+      ArrowDown: () => shift_days(focus, 7),
+      PageUp: () => shift_months(focus, -1),
+      PageDown: () => shift_months(focus, 1),
+    };
+    if (event.key === "Enter") { event.preventDefault(); pick(focus); return; }
+    const move = moves[event.key];
+    if (!move) return;
+    event.preventDefault();
+    set_focus(move());
+  };
+
+  const cells = month_grid(focus.year, focus.month);
+  const error_id = `${id}_error`;
+  const filled = Boolean(value);
+
+  return (
+    <div className={`text_field date_field ${error ? "text_field_invalid" : ""}`}>
+      <div className="text_field_box">
+        <button ref={trigger} id={id} type="button" className={`text_field_input field_trigger ${filled ? "" : "field_trigger_empty"}`} aria-haspopup="dialog" aria-expanded={open} aria-invalid={error ? true : undefined} aria-describedby={error_id} onClick={toggle}>
+          <span>{display_date(value) || "Select Date"}</span>
+        </button>
+        <label htmlFor={id} className="text_field_label">{format_text(label)}</label>
+        <span className="text_field_action text_field_chevron" aria-hidden="true"><Icon name="calendar" size={18} /></span>
+      </div>
+      <p id={error_id} className="field_error" role={error ? "alert" : undefined}>{error ?? ""}</p>
+      <Popover open={open} anchor={trigger} label={label} onClose={() => set_open(false)}>
+        <div className="calendar">
+          <Row justify="between">
+            <IconButton icon="arrow_left" label="Previous Month" onClick={() => set_focus(shift_months(focus, -1))} />
+            <Row justify="center">
+              <MiniSelect label="Month" value={focus.month} onChange={(month) => set_focus({ ...focus, month, day: 1 })}>
+                {MONTH_NAMES.map((name, index) => <option key={name} value={index}>{name}</option>)}
+              </MiniSelect>
+              <MiniSelect label="Year" value={focus.year} onChange={(year) => set_focus({ ...focus, year, day: 1 })}>
+                {years.map((year) => <option key={year} value={year}>{year}</option>)}
+              </MiniSelect>
+            </Row>
+            <IconButton icon="arrow_right" label="Next Month" onClick={() => set_focus(shift_months(focus, 1))} />
+          </Row>
+          <div className="calendar_grid" role="group" aria-label={`${MONTH_NAMES[focus.month]} ${focus.year}`} onKeyDown={on_grid_key}>
+            {WEEKDAY_NAMES.map((name) => <span key={name} className="calendar_weekday" aria-hidden="true">{name}</span>)}
+            {cells.map((day, index) => {
+              if (day === null) return <span key={`blank_${index}`} />;
+              const parts = { year: focus.year, month: focus.month, day };
+              const iso = to_iso_date(parts);
+              const is_selected = value === iso;
+              return (
+                <button key={iso} type="button" data-date={iso} tabIndex={iso === to_iso_date(focus) ? 0 : -1} aria-pressed={is_selected} aria-current={iso === to_iso_date(today) ? "date" : undefined} aria-label={long_date_label(parts)} className={`calendar_day ${is_selected ? "calendar_day_selected" : ""} ${iso === to_iso_date(today) ? "calendar_day_today" : ""}`} onClick={() => pick(parts)}>
+                  {day}
+                </button>
+              );
+            })}
+          </div>
+          <Row justify="between" fill>
+            <Button variant="text" onClick={() => pick(today)}>Today</Button>
+            {clearable && <Button variant="text" onClick={() => { onChange(""); set_open(false); trigger.current?.focus(); }}>Clear</Button>}
+          </Row>
+        </div>
+      </Popover>
+    </div>
+  );
+}
