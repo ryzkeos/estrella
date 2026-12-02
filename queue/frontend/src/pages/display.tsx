@@ -89,19 +89,18 @@ export default function DisplayPage() {
         {data ? (
           <>
             <section className={["call_banner", flash ? "call_banner_flash" : ""].join(" ")} aria-live="assertive" aria-label="Now calling">
-              <span className="call_label">{format_text("Now calling")}</span>
               {latest ? (
                 <>
-                  <span className="call_number">{latest.number}</span>
-                  <span className="call_arrow" aria-hidden="true">→</span>
-                  <span className="call_counter">{format_text(latest.counter_name)}</span>
+                  <div className="call_cell"><span className="call_label">{format_text("Now calling")}</span><span className="call_number">{latest.number}</span></div>
+                  <div className="call_cell"><span className="call_label">{format_text("Please proceed to")}</span><span className="call_counter">{format_text(latest.counter_name)}</span></div>
+                  <div className="call_cell"><span className="call_label">{format_text("Transaction")}</span><span className="call_service">{format_text(latest.service_name)}</span></div>
                 </>
               ) : (
-                <span className="display_idle">{format_text("Waiting for the first call")}</span>
+                <div className="call_cell call_cell_empty"><span className="call_label">{format_text("Now calling")}</span><span className="display_idle">{format_text("Waiting for the first call")}</span></div>
               )}
             </section>
 
-            <div className="board_summary" aria-label="Summary">
+            <div className="display_summary" aria-label="Summary">
               <span><strong>{data.totals.waiting}</strong> {format_text("Waiting")}</span>
               <span><strong>{data.totals.serving}</strong> {format_text("Being served")}</span>
               <span><strong>{data.totals.done}</strong> {format_text("Served today")}</span>
