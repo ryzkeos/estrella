@@ -117,7 +117,7 @@ export function ProfilePage() {
           </div>
           <dl className="profile-facts">
             <div>
-              <dt>Member since</dt>
+              <dt>Member Since</dt>
               <dd>{format_date(user.createdAt)}</dd>
             </div>
           </dl>
@@ -125,7 +125,7 @@ export function ProfilePage() {
             <input ref={file_input} type="file" accept="image/jpeg,image/png,image/webp" className="visually-hidden" id="avatar_input" onChange={event => { void choose_avatar(event.target.files?.[0]); event.target.value = ''; }} />
             <button type="button" className="btn btn-outline btn-sm" onClick={() => file_input.current?.click()} disabled={avatar_busy}>
               {avatar_busy ? <Spinner label="Uploading" /> : <Camera size={16} aria-hidden="true" />}
-              {user.avatarUrl ? 'Change photo' : 'Add photo'}
+              {user.avatarUrl ? 'Change Photo' : 'Add Photo'}
             </button>
             {user.avatarUrl && (
               <button type="button" className="btn btn-ghost btn-sm" onClick={remove_avatar} disabled={avatar_busy}>
@@ -139,18 +139,18 @@ export function ProfilePage() {
         <div className="profile-columns">
           <form className="card card-pad profile-panel" onSubmit={save} noValidate>
             <div>
-              <h2>Personal information</h2>
+              <h2>Personal Information</h2>
               <p className="admin-muted">How you appear in reviews.</p>
             </div>
             <div className="profile-fields">
-              <TextField label="Full name" value={name} onChange={event => set_name(event.target.value)} error={errors.name} maxLength={80} autoComplete="name" />
-              <TextField label="Email" value={user.email} readOnly hint="Email cannot be changed" />
-              <TextField label="Phone (optional)" type="tel" value={phone} onChange={event => set_phone(event.target.value)} error={errors.phone} maxLength={30} autoComplete="tel" />
+              <TextField label="Full Name" value={name} onChange={event => set_name(event.target.value)} error={errors.name} maxLength={80} autoComplete="name" />
+              <TextField label="Email" value={user.email} readOnly />
+              <TextField label="Phone (Optional)" type="tel" value={phone} onChange={event => set_phone(event.target.value)} error={errors.phone} maxLength={30} autoComplete="tel" />
             </div>
             <div className="form-actions">
               <button type="submit" className="btn btn-primary" disabled={saving}>
                 {saving && <Spinner label="Saving" />}
-                Save changes
+                Save Changes
               </button>
             </div>
           </form>
@@ -161,13 +161,13 @@ export function ProfilePage() {
               <p className="admin-muted">Use a strong password you do not use elsewhere.</p>
             </div>
             <div className="profile-fields">
-              <TextField label="Current password" type="password" value={current_password} onChange={event => set_current_password(event.target.value)} error={password_errors.currentPassword} autoComplete="current-password" maxLength={100} />
-              <TextField label="New password" type="password" value={new_password} onChange={event => set_new_password(event.target.value)} error={password_errors.newPassword} hint="At least 8 characters with upper and lower case letters and a number" autoComplete="new-password" maxLength={100} />
+              <TextField label="Current Password" type="password" value={current_password} onChange={event => set_current_password(event.target.value)} error={password_errors.currentPassword} autoComplete="current-password" maxLength={100} />
+              <TextField label="New Password" type="password" value={new_password} onChange={event => set_new_password(event.target.value)} error={password_errors.newPassword} autoComplete="new-password" maxLength={100} />
             </div>
             <div className="form-actions">
               <button type="submit" className="btn btn-primary" disabled={password_busy}>
-                {password_busy && <Spinner label="Changing password" />}
-                Change password
+                {password_busy && <Spinner label="Changing Password" />}
+                Change Password
               </button>
             </div>
           </form>

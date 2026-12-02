@@ -45,7 +45,7 @@ export function LocationPicker({ lat, lng, center, on_change }: LocationPickerPr
       return;
     }
     if (!marker.current) {
-      const created = L.marker([lat, lng], { draggable: true, icon: marker_icon(), keyboard: true, title: 'Store location' }).addTo(instance);
+      const created = L.marker([lat, lng], { draggable: true, icon: marker_icon(), keyboard: true, title: 'Store Location' }).addTo(instance);
       created.on('dragend', () => {
         const point = created.getLatLng();
         callback.current(point.lat, point.lng);
@@ -57,5 +57,5 @@ export function LocationPicker({ lat, lng, center, on_change }: LocationPickerPr
     if (!instance.getBounds().contains([lat, lng])) instance.panTo([lat, lng]);
   }, [lat, lng]);
 
-  return <div ref={node} className="picker-map" role="application" aria-label="Map. Click to place the store location." />;
+  return <div ref={node} className="picker-map" role="application" aria-label="Store Location Map" />;
 }
