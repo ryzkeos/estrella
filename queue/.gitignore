@@ -1,0 +1,16 @@
+node_modules
+dist/
+.next/
+coverage/
+.env
+.env.*
+!.env.example
+backend/data/*.sqlite
+backend/data/*.sqlite-shm
+backend/data/*.sqlite-wal
+*.log
+*.local
+*.tsbuildinfo
+.DS_Store
+.vscode/
+.idea/
