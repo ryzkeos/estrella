@@ -12,7 +12,7 @@ import { EmptyState, ErrorState } from '../components/ui/feedback';
 import { Pagination } from '../components/ui/pagination';
 
 export function FavoritesPage() {
-  use_document_title('Saved stores');
+  use_document_title('Saved Stores');
   const toast = use_toast();
   const { origin } = use_origin();
   const [result, set_result] = useState<SearchResult | null>(null);
@@ -53,7 +53,7 @@ export function FavoritesPage() {
       <div className="container page">
         <div className="page-header">
           <div>
-            <h1 className="page-title">Saved stores</h1>
+            <h1 className="page-title">Saved Stores</h1>
             <p className="page-subtitle">Stores you saved for quick access.</p>
           </div>
         </div>
@@ -66,7 +66,7 @@ export function FavoritesPage() {
             ))}
           </div>
         ) : result && result.data.length === 0 ? (
-          <EmptyState icon={<Heart size={52} strokeWidth={1.5} />} title="No saved stores yet" message="Tap the heart on a store to keep it here." action={<Link to="/" className="btn btn-primary">Find stores</Link>} />
+          <EmptyState icon={<Heart size={52} strokeWidth={1.5} />} title="No Saved Stores Yet" message="Stores you save will appear here." action={<Link to="/" className="btn btn-primary">Find Stores</Link>} />
         ) : (
           result && (
             <>

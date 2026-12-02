@@ -41,7 +41,7 @@ export function use_origin() {
 
   const from_gps = useCallback(() => {
     if (!('geolocation' in navigator)) {
-      set_geo_error('This browser cannot share your location. Click the map instead.');
+      set_geo_error('This browser cannot share your location.');
       return;
     }
     set_locating(true);
@@ -53,7 +53,7 @@ export function use_origin() {
       },
       error => {
         set_locating(false);
-        set_geo_error(error.code === error.PERMISSION_DENIED ? 'Location access was blocked. Click the map to set your location instead.' : 'Your location could not be found. Click the map instead.');
+        set_geo_error(error.code === error.PERMISSION_DENIED ? 'Location access was blocked.' : 'Your location could not be found.');
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
     );

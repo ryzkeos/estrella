@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Crosshair, List, Map as MapIcon, Search, SearchX, X } from 'lucide-react';
+import { List, Map as MapIcon, Search, SearchX, X } from 'lucide-react';
 import { use_auth } from '../context/auth_context';
 import { use_toast } from '../context/toast_context';
 import { error_message, http, query_string } from '../lib/api';
@@ -10,10 +10,11 @@ import { format_distance } from '../lib/format';
 import { use_origin } from '../lib/origin';
 import type { Category, RouteResult, SearchResult } from '../lib/types';
 import { FinderFilters } from '../components/stores/finder_filters';
+import { OriginPanel } from '../components/stores/origin_panel';
 import { RoutePanel } from '../components/stores/route_panel';
 import { StoreCard, StoreCardSkeleton } from '../components/stores/store_card';
 import { StoreMap } from '../components/stores/store_map';
-import { Banner, EmptyState, ErrorState, Spinner } from '../components/ui/feedback';
+import { Banner, EmptyState, ErrorState } from '../components/ui/feedback';
 import { Pagination } from '../components/ui/pagination';
 import { TextField } from '../components/ui/field';
 import { SiteFooter } from '../components/layout/app_shell';
@@ -25,7 +26,7 @@ interface Facets {
 }
 
 export function FinderPage() {
-  use_document_title('Find frozen food stores');
+  use_document_title('Find Frozen Food Stores');
   const [search, set_search] = useSearchParams();
   const params = useMemo(() => read_params(search), [search]);
   const { user } = use_auth();
@@ -155,6 +156,11 @@ export function FinderPage() {
     set_search(new URLSearchParams(), { replace: true });
   };
 
+  const pick_on_map = () => {
+    set_view('map');
+    requestAnimationFrame(() => document.querySelector('.finder-map')?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+  };
+
   const filters_active = active_filter_count(params);
   const fit_key = `${query.replace(/page=\d+/, '')}|${result?.markers.length ?? 0}`;
   const origin_status = result?.origin?.status;
@@ -171,61 +177,40 @@ export function FinderPage() {
           </div>
           <div className="finder-search">
             <TextField
-              label="Search stores or products, like shrimp or ice cream"
+              label="Search Stores or Products"
               type="search"
               value={text}
               onChange={event => set_text(event.target.value)}
               maxLength={120}
-              adornment={text ? <button type="button" className="icon-btn" aria-label="Clear search" onClick={() => set_text('')}><X size={18} aria-hidden="true" /></button> : <Search size={18} className="field-icon" aria-hidden="true" />}
+              adornment={text ? <button type="button" className="icon-btn" aria-label="Clear Search" onClick={() => set_text('')}><X size={18} aria-hidden="true" /></button> : <Search size={18} className="field-icon" aria-hidden="true" />}
             />
-            <div className="origin-card">
-              {origin ? (
-                <div className="origin-status">
-                  <Crosshair size={18} aria-hidden="true" />
-                  <span>{origin.source === 'gps' ? 'Starting from your location' : 'Starting from the point you picked'}</span>
-                  <button type="button" className="btn btn-ghost btn-sm" onClick={clear}>
-                    Clear
-                  </button>
-                </div>
-              ) : (
-                <div className="origin-empty">
-                  <button type="button" className="btn btn-route origin-button" onClick={from_gps} disabled={locating}>
-                    {locating ? <Spinner label="Locating" /> : <Crosshair size={18} aria-hidden="true" />}
-                    {locating ? 'Locating' : 'Use my location'}
-                  </button>
-                  <div className="origin-or" role="separator" aria-label="or">
-                    <span>or</span>
-                  </div>
-                  <p className="origin-hint">Click the map to set your location</p>
-                </div>
-              )}
-              <div className="segmented" role="group" aria-label="Travel mode">
-                <button type="button" aria-pressed={params.mode === 'drive'} onClick={() => update({ mode: 'drive' })}>
-                  Drive
-                </button>
-                <button type="button" aria-pressed={params.mode === 'walk'} onClick={() => update({ mode: 'walk' })}>
-                  Walk
-                </button>
-              </div>
-            </div>
+            <OriginPanel
+              origin={origin}
+              locating={locating}
+              on_locate={from_gps}
+              on_pick={pick_on_map}
+              on_clear={clear}
+              mode={params.mode}
+              on_mode={mode => update({ mode })}
+            />
           </div>
           {geo_error && <Banner kind="warning">{geo_error}</Banner>}
-          {origin_status === 'out_of_coverage' && <Banner kind="warning">Your location is outside the mapped area, so distances are estimated from the straight line. Pick a point on the map inside the area.</Banner>}
-          {origin_status === 'no_map_data' && <Banner kind="warning">No road map has been imported yet, so distances are estimated from the straight line.</Banner>}
+          {origin_status === 'out_of_coverage' && <Banner kind="warning">Your location is outside the mapped area. Distances are estimated in a straight line.</Banner>}
+          {origin_status === 'no_map_data' && <Banner kind="warning">Road data is unavailable. Distances are estimated in a straight line.</Banner>}
           <FinderFilters params={params} categories={categories} types={facets.types} tags={facets.tags} has_origin={has_origin} on_change={update} />
         </section>
 
         <div className="container finder-results-bar">
           <p className="finder-count" aria-live="polite">
-            {loading && !result ? 'Loading stores' : result ? `${result.total} ${result.total === 1 ? 'store' : 'stores'}${filters_active > 0 ? ' match your filters' : ''}` : ''}
+            {loading && !result ? 'Loading Stores' : result ? `${result.total} ${result.total === 1 ? 'store' : 'stores'}${filters_active > 0 ? ' match your filters' : ''}` : ''}
             {result && result.unreachable > 0 && origin_status === 'routed' ? `, ${result.unreachable} not reachable by road` : ''}
           </p>
           {filters_active > 0 && (
             <button type="button" className="btn btn-ghost btn-sm" onClick={clear_filters}>
-              Clear all filters
+              Clear All Filters
             </button>
           )}
-          <div className="segmented finder-view-toggle" role="group" aria-label="Results view">
+          <div className="segmented finder-view-toggle" role="group" aria-label="Results View">
             <button type="button" aria-pressed={view === 'list'} onClick={() => set_view('list')}>
               <List size={16} aria-hidden="true" />
               List
@@ -243,7 +228,7 @@ export function FinderPage() {
               <div className="card card-pad finder-route-card">
                 <div className="finder-route-head">
                   <h2>Route to {route_target?.name ?? 'store'}</h2>
-                  <button type="button" className="icon-btn" aria-label="Close route" onClick={() => toggle_route(route_store)}>
+                  <button type="button" className="icon-btn" aria-label="Close Route" onClick={() => toggle_route(route_store)}>
                     <X size={18} aria-hidden="true" />
                   </button>
                 </div>
@@ -262,12 +247,12 @@ export function FinderPage() {
             ) : result && result.data.length === 0 ? (
               <EmptyState
                 icon={<SearchX size={52} strokeWidth={1.5} />}
-                title="No stores match"
-                message={filters_active > 0 ? 'Try removing a filter or searching for a different product.' : 'No stores have been added yet. An admin can import map data to fill this list.'}
+                title="No Stores Found"
+                message={filters_active > 0 ? 'No stores match the current search and filters.' : 'There are no stores to show right now.'}
                 action={
                   filters_active > 0 ? (
                     <button type="button" className="btn btn-outline" onClick={clear_filters}>
-                      Clear all filters
+                      Clear All Filters
                     </button>
                   ) : undefined
                 }
@@ -304,7 +289,7 @@ export function FinderPage() {
             )}
           </div>
 
-          <aside className="finder-map" aria-label="Map of stores">
+          <aside className="finder-map" aria-label="Map of Stores">
             <StoreMap
               markers={result?.markers ?? []}
               selected_id={selected_id}
@@ -313,10 +298,9 @@ export function FinderPage() {
               on_select={select_from_map}
               on_pick_origin={from_map}
               fit_key={fit_key}
-              label="Map of matching stores. Click to set your starting point."
+              label="Map of Matching Stores"
             />
-            {!origin && <p className="map-hint">Click anywhere on the map to set your location</p>}
-            {origin && route && <p className="map-hint map-hint-route">{format_distance(route.distanceM)} by road</p>}
+            {origin && route && <p className="map-hint-route">{format_distance(route.distanceM)} by road</p>}
           </aside>
         </div>
       </div>

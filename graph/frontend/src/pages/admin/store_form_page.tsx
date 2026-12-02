@@ -197,19 +197,19 @@ function StoreForm({ store_id, initial, on_saved }: { store_id: string | null; i
       <section className="card card-pad form-section">
         <h2 className="admin-section-title">Basics</h2>
         <div className="form-grid">
-          <TextField label="Store name" value={form.name} onChange={event => set_field('name', event.target.value)} error={errors.name} maxLength={120} wrapper_class="span-all" />
-          <Select label="Store type" value={form.store_type} options={TYPE_OPTIONS} on_change={value => set_field('store_type', value)} error={errors.storeType} />
-          <Select label="Price level" value={form.price_level} options={PRICE_OPTIONS} on_change={value => set_field('price_level', value)} error={errors.priceLevel} />
+          <TextField label="Store Name" value={form.name} onChange={event => set_field('name', event.target.value)} error={errors.name} maxLength={120} wrapper_class="span-all" />
+          <Select label="Store Type" value={form.store_type} options={TYPE_OPTIONS} on_change={value => set_field('store_type', value)} error={errors.storeType} />
+          <Select label="Price Level" value={form.price_level} options={PRICE_OPTIONS} on_change={value => set_field('price_level', value)} error={errors.priceLevel} />
           <TextArea label="Description" value={form.description} onChange={event => set_field('description', event.target.value)} error={errors.description} maxLength={1000} wrapper_class="span-all" />
         </div>
       </section>
 
       <section className="card card-pad form-section">
-        <h2 className="admin-section-title">Contact and address</h2>
+        <h2 className="admin-section-title">Contact and Address</h2>
         <div className="form-grid">
           <TextField label="Street" value={form.street} onChange={event => set_field('street', event.target.value)} error={errors['address.street']} wrapper_class="span-all" />
           <TextField label="City" value={form.city} onChange={event => set_field('city', event.target.value)} error={errors['address.city']} />
-          <TextField label="State or province" value={form.state} onChange={event => set_field('state', event.target.value)} error={errors['address.state']} />
+          <TextField label="State or Province" value={form.state} onChange={event => set_field('state', event.target.value)} error={errors['address.state']} />
           <TextField label="Country" value={form.country} onChange={event => set_field('country', event.target.value)} error={errors['address.country']} />
           <TextField label="Phone" type="tel" value={form.phone} onChange={event => set_field('phone', event.target.value)} error={errors.phone} />
           <TextField label="Email" type="email" value={form.email} onChange={event => set_field('email', event.target.value)} error={errors.email} />
@@ -219,7 +219,6 @@ function StoreForm({ store_id, initial, on_saved }: { store_id: string | null; i
 
       <section className="card card-pad form-section">
         <h2 className="admin-section-title">Location</h2>
-        <p className="admin-muted">Click the map or drag the pin. Distances use the nearest road to this point.</p>
         <LocationPicker lat={has_point ? lat : null} lng={has_point ? lng : null} center={center} on_change={pick} />
         <div className="form-grid">
           <TextField label="Latitude" type="number" step="any" value={form.lat} onChange={event => set_field('lat', event.target.value)} error={errors['coordinates.lat']} />
@@ -228,23 +227,23 @@ function StoreForm({ store_id, initial, on_saved }: { store_id: string | null; i
       </section>
 
       <section className="card card-pad form-section">
-        <h2 className="admin-section-title">Opening hours</h2>
+        <h2 className="admin-section-title">Opening Hours</h2>
         <HoursEditor hours={form.hours} on_change={hours => set_field('hours', hours)} />
       </section>
 
       <section className="card card-pad form-section">
         <h2 className="admin-section-title">Options</h2>
         <div className="switch-grid">
-          <Switch label="Offers delivery" checked={form.offers_delivery} on_change={value => set_field('offers_delivery', value)} />
-          <Switch label="Offers pickup" checked={form.offers_pickup} on_change={value => set_field('offers_pickup', value)} />
-          <Switch label="Cold chain certified" checked={form.cold_chain} on_change={value => set_field('cold_chain', value)} />
-          <Switch label="Verified store" checked={form.is_verified} on_change={value => set_field('is_verified', value)} />
-          <Switch label="Visible to buyers" checked={form.is_active} on_change={value => set_field('is_active', value)} />
+          <Switch label="Offers Delivery" checked={form.offers_delivery} on_change={value => set_field('offers_delivery', value)} />
+          <Switch label="Offers Pickup" checked={form.offers_pickup} on_change={value => set_field('offers_pickup', value)} />
+          <Switch label="Cold Chain Certified" checked={form.cold_chain} on_change={value => set_field('cold_chain', value)} />
+          <Switch label="Verified Store" checked={form.is_verified} on_change={value => set_field('is_verified', value)} />
+          <Switch label="Visible to Buyers" checked={form.is_active} on_change={value => set_field('is_active', value)} />
         </div>
       </section>
 
       <section className="card card-pad form-section">
-        <h2 className="admin-section-title">Cover image</h2>
+        <h2 className="admin-section-title">Cover Image</h2>
         <ImageUpload current_url={initial?.imageUrl ?? null} file={image_file} removed={image_removed} on_file={set_image_file} on_remove={() => set_image_removed(true)} error={errors.image} />
       </section>
 
@@ -254,7 +253,7 @@ function StoreForm({ store_id, initial, on_saved }: { store_id: string | null; i
         </Link>
         <button type="submit" className="btn btn-primary" disabled={saving}>
           {saving && <Spinner label="Saving" />}
-          {saving ? 'Saving' : store_id ? 'Save changes' : 'Create store'}
+          {saving ? 'Saving' : store_id ? 'Save Changes' : 'Create Store'}
         </button>
       </div>
     </form>
@@ -266,24 +265,24 @@ export default function StoreFormPage() {
   const navigate = useNavigate();
   const [tab, set_tab] = useState<'details' | 'products'>('details');
   const { data, loading, error, reload } = use_load(signal => (id ? http.get<{ data: Store }>(`/stores/${id}`, signal) : Promise.resolve(null)), [id]);
-  use_document_title(id ? 'Edit store' : 'Add store');
+  use_document_title(id ? 'Edit Store' : 'Add Store');
 
   const store = data?.data ?? null;
 
   return (
     <>
       <AdminHeader
-        title={id ? (store ? store.name : 'Edit store') : 'Add store'}
+        title={id ? (store ? store.name : 'Edit Store') : 'Add Store'}
         subtitle={id ? 'Update details, hours and the products on sale.' : 'Create a store by hand. Add products after saving.'}
         actions={
           <Link to="/admin/stores" className="btn btn-outline">
             <ArrowLeft size={18} aria-hidden="true" />
-            All stores
+            All Stores
           </Link>
         }
       />
       {id && (
-        <div className="tabs admin-tabs" role="tablist" aria-label="Store sections">
+        <div className="tabs admin-tabs" role="tablist" aria-label="Store Sections">
           <button type="button" role="tab" className="tab" aria-selected={tab === 'details'} onClick={() => set_tab('details')}>
             Details
           </button>
