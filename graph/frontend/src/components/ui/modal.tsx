@@ -53,7 +53,7 @@ export function Modal({ title, on_close, children, wide, actions }: ModalProps) 
       <div ref={dialog} className={`modal ${wide ? 'modal-wide' : ''}`} role="dialog" aria-modal="true" aria-label={title} onKeyDown={on_key}>
         <div className="modal-head">
           <h2 className="modal-title">{title}</h2>
-          <button type="button" className="icon-btn modal-close" onClick={on_close} aria-label="Close dialog">
+          <button type="button" className="icon-btn modal-close" onClick={on_close} aria-label="Close Dialog">
             <X size={20} aria-hidden="true" />
           </button>
         </div>

@@ -37,14 +37,14 @@ export function HoursEditor({ hours, on_change }: HoursEditorProps) {
                   <Select label="Closes" compact value={value.close} options={TIME_OPTIONS} on_change={close => set_day(day, { ...value, close })} />
                 </div>
               ) : (
-                <span className="admin-muted hours-closed">Closed all day</span>
+                <span className="admin-muted hours-closed">Closed All Day</span>
               )}
             </li>
           );
         })}
       </ul>
       <button type="button" className="btn btn-outline btn-sm" onClick={copy_monday}>
-        Copy Monday to all days
+        Copy Monday to All Days
       </button>
     </div>
   );

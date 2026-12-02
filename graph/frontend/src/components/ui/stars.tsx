@@ -12,7 +12,7 @@ export function Stars({ value, size = 16 }: { value: number; size?: number }) {
 
 export function StarInput({ value, on_change }: { value: number; on_change: (value: number) => void }) {
   return (
-    <div className="star-input" role="radiogroup" aria-label="Your rating">
+    <div className="star-input" role="radiogroup" aria-label="Your Rating">
       {[1, 2, 3, 4, 5].map(n => (
         <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={`${n} star${n === 1 ? '' : 's'}`} data-on={value >= n} onClick={() => on_change(n)}>
           <Star size={24} aria-hidden="true" fill={value >= n ? 'currentColor' : 'none'} />

@@ -7,13 +7,13 @@ const LINKS = [
   { to: '/admin/categories', label: 'Categories', icon: Layers, end: false },
   { to: '/admin/users', label: 'Users', icon: Users, end: false },
   { to: '/admin/reviews', label: 'Reviews', icon: MessageSquare, end: false },
-  { to: '/admin/map-data', label: 'Map data', icon: MapPinned, end: false },
+  { to: '/admin/map-data', label: 'Map Data', icon: MapPinned, end: false },
 ];
 
 export function AdminShell() {
   return (
     <div className="admin-shell container">
-      <nav className="admin-nav" aria-label="Admin sections">
+      <nav className="admin-nav" aria-label="Admin Sections">
         {LINKS.map(({ to, label, icon: Icon, end }) => (
           <NavLink key={to} to={to} end={end}>
             <Icon size={18} aria-hidden="true" />

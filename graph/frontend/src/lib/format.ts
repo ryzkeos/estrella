@@ -30,24 +30,24 @@ export function format_number(value: number): string {
 }
 
 export function format_rating(value: number, count: number): string {
-  return count === 0 ? 'No ratings yet' : value.toFixed(1);
+  return count === 0 ? 'No Ratings Yet' : value.toFixed(1);
 }
 
 export const STORE_TYPE_LABELS: Record<string, string> = {
-  specialty: 'Frozen food shop',
+  specialty: 'Frozen Food Shop',
   supermarket: 'Supermarket',
-  convenience: 'Convenience store',
-  butcher_seafood: 'Meat and seafood',
+  convenience: 'Convenience Store',
+  butcher_seafood: 'Meat and Seafood',
   wholesale: 'Wholesale',
-  ice_cream: 'Ice cream shop',
+  ice_cream: 'Ice Cream Shop',
 };
 
 export const TAG_LABELS: Record<string, string> = {
   halal: 'Halal',
   vegan: 'Vegan',
   vegetarian: 'Vegetarian',
-  gluten_free: 'Gluten free',
-  dairy_free: 'Dairy free',
+  gluten_free: 'Gluten Free',
+  dairy_free: 'Dairy Free',
 };
 
 export const PRICE_LABELS: Record<number, string> = { 1: 'Budget', 2: 'Fair', 3: 'Premium' };

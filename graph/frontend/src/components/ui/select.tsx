@@ -19,7 +19,7 @@ interface SelectProps {
   wrapper_class?: string;
 }
 
-export function Select({ label, value, options, on_change, compact, disabled, error, placeholder = 'Choose an option', menu_up, wrapper_class = '' }: SelectProps) {
+export function Select({ label, value, options, on_change, compact, disabled, error, placeholder = 'Choose an Option', menu_up, wrapper_class = '' }: SelectProps) {
   const [open, set_open] = useState(false);
   const [active, set_active] = useState(0);
   const root = useRef<HTMLDivElement>(null);

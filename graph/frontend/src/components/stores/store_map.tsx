@@ -120,7 +120,7 @@ export function StoreMap({ markers, selected_id, origin, route, on_select, on_pi
     origin_marker.current?.remove();
     origin_marker.current = null;
     if (!origin) return;
-    const marker = L.marker([origin.lat, origin.lng], { icon: origin_icon(), draggable: Boolean(handlers.current.on_pick_origin), zIndexOffset: 1000, title: 'Your starting point' }).addTo(instance);
+    const marker = L.marker([origin.lat, origin.lng], { icon: origin_icon(), draggable: Boolean(handlers.current.on_pick_origin), zIndexOffset: 1000, title: 'Your Starting Point' }).addTo(instance);
     marker.on('dragend', () => {
       const point = marker.getLatLng();
       handlers.current.on_pick_origin?.(point.lat, point.lng);
