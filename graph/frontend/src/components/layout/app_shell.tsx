@@ -9,7 +9,7 @@ import { Logo } from './logo';
 export function ThemeToggle() {
   const { theme, toggle } = use_theme();
   return (
-    <button type="button" className="icon-btn" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
+    <button type="button" className="icon-btn" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme'}>
       {theme === 'dark' ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
     </button>
   );
@@ -48,10 +48,10 @@ function AccountMenu() {
     return (
       <div className="header-auth">
         <Link to="/login" className="btn btn-ghost btn-sm">
-          Sign in
+          Sign In
         </Link>
         <Link to="/register" className="btn btn-primary btn-sm">
-          Create account
+          Create Account
         </Link>
       </div>
     );
@@ -74,7 +74,7 @@ function AccountMenu() {
           )}
           <Link to="/favorites" role="menuitem">
             <Heart size={16} aria-hidden="true" />
-            Saved stores
+            Saved Stores
           </Link>
           <Link to="/profile" role="menuitem">
             <UserIcon size={16} aria-hidden="true" />
@@ -89,7 +89,7 @@ function AccountMenu() {
             }}
           >
             <LogOut size={16} aria-hidden="true" />
-            Sign out
+            Sign Out
           </button>
         </div>
       )}
@@ -102,17 +102,17 @@ export function AppShell() {
   return (
     <>
       <a href="#main" className="skip-link">
-        Skip to content
+        Skip to Content
       </a>
       <header className="site-header">
         <div className="site-header-inner">
-          <Link to="/" className="brand" aria-label="Cold Route home">
+          <Link to="/" className="brand" aria-label="Cold Route Home">
             <Logo />
             <span className="brand-name">Cold Route</span>
           </Link>
           <nav className="site-nav" aria-label="Main">
             <NavLink to="/" end>
-              Find stores
+              Find Stores
             </NavLink>
             {user && <NavLink to="/favorites">Saved</NavLink>}
             {user?.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}

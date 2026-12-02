@@ -49,12 +49,12 @@ export function ErrorState({ message, on_retry }: { message: string; on_retry?: 
   return (
     <EmptyState
       icon={<AlertTriangle size={52} strokeWidth={1.5} />}
-      title="Something went wrong"
+      title="Something Went Wrong"
       message={message}
       action={
         on_retry && (
           <button type="button" className="btn btn-outline" onClick={on_retry}>
-            Try again
+            Try Again
           </button>
         )
       }

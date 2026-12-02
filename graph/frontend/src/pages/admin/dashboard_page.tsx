@@ -20,13 +20,13 @@ interface Stats {
 
 const TILES: { key: string; label: string }[] = [
   { key: 'stores', label: 'Stores' },
-  { key: 'activeStores', label: 'Visible stores' },
-  { key: 'verifiedStores', label: 'Verified stores' },
+  { key: 'activeStores', label: 'Visible Stores' },
+  { key: 'verifiedStores', label: 'Verified Stores' },
   { key: 'products', label: 'Products' },
-  { key: 'outOfStock', label: 'Out of stock' },
+  { key: 'outOfStock', label: 'Out of Stock' },
   { key: 'buyers', label: 'Buyers' },
   { key: 'reviews', label: 'Reviews' },
-  { key: 'storesWithoutProducts', label: 'Stores without products' },
+  { key: 'storesWithoutProducts', label: 'Stores Without Products' },
 ];
 
 function BarList({ rows }: { rows: { label: string; value: number }[] }) {
@@ -49,7 +49,7 @@ function BarList({ rows }: { rows: { label: string; value: number }[] }) {
 }
 
 export default function DashboardPage() {
-  use_document_title('Admin dashboard');
+  use_document_title('Admin Dashboard');
   const { data, loading, error, reload } = use_load(signal => http.get<Stats>('/admin/stats', signal), []);
 
   return (
@@ -69,15 +69,15 @@ export default function DashboardPage() {
 
           <div className="admin-grid">
             <section className="card card-pad">
-              <h2 className="admin-section-title">Stores by type</h2>
+              <h2 className="admin-section-title">Stores by Type</h2>
               {loading || !data ? <Skeleton height="8rem" /> : data.byType.length === 0 ? <p className="admin-muted">No stores yet.</p> : <BarList rows={data.byType.map(row => ({ label: STORE_TYPE_LABELS[row.type] ?? row.type, value: row.total }))} />}
             </section>
             <section className="card card-pad">
-              <h2 className="admin-section-title">Products by category</h2>
+              <h2 className="admin-section-title">Products by Category</h2>
               {loading || !data ? <Skeleton height="8rem" /> : <BarList rows={data.byCategory.map(row => ({ label: row.name, value: row.total }))} />}
             </section>
             <section className="card card-pad">
-              <h2 className="admin-section-title">Top rated stores</h2>
+              <h2 className="admin-section-title">Top Rated Stores</h2>
               {loading || !data ? (
                 <Skeleton height="8rem" />
               ) : data.topStores.length === 0 ? (
@@ -99,7 +99,7 @@ export default function DashboardPage() {
               )}
             </section>
             <section className="card card-pad">
-              <h2 className="admin-section-title">Recent reviews</h2>
+              <h2 className="admin-section-title">Recent Reviews</h2>
               {loading || !data ? (
                 <Skeleton height="8rem" />
               ) : data.recentReviews.length === 0 ? (
@@ -129,14 +129,14 @@ export default function DashboardPage() {
                   <MapPinned size={18} aria-hidden="true" /> Map data
                 </h2>
                 <Link to="/admin/map-data" className="btn btn-outline btn-sm">
-                  Manage map data
+                  Manage Map Data
                 </Link>
               </div>
               {loading || !data ? (
                 <Skeleton height="3rem" />
               ) : (
                 <p>
-                  <span className={`badge ${data.osm.ready ? 'badge-success' : 'badge-error'}`}>{data.osm.ready ? 'Road network ready' : 'No map data'}</span>{' '}
+                  <span className={`badge ${data.osm.ready ? 'badge-success' : 'badge-error'}`}>{data.osm.ready ? 'Road Network Ready' : 'No Map Data'}</span>{' '}
                   <span className="admin-muted">
                     {format_number(data.osm.nodes)} nodes, {format_number(data.osm.segments)} road segments, {format_number(data.osm.places)} places
                     {data.osm.pendingFiles.length > 0 ? `, ${data.osm.pendingFiles.length} file${data.osm.pendingFiles.length === 1 ? '' : 's'} waiting to import` : ''}

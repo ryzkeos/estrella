@@ -41,7 +41,7 @@ export function ProductsTab({ store_id }: { store_id: string }) {
   };
 
   const remove = async (product: Product) => {
-    const ok = await confirm({ title: 'Delete product', message: `Delete ${product.name}?`, confirm_label: 'Delete product', danger: true });
+    const ok = await confirm({ title: 'Delete Product', message: `Delete ${product.name}?`, confirm_label: 'Delete Product', danger: true });
     if (!ok) return;
     set_busy_id(product.id);
     try {
@@ -58,11 +58,11 @@ export function ProductsTab({ store_id }: { store_id: string }) {
   return (
     <section className="card card-pad">
       <Toolbar>
-        <SearchField label="Search products" value={search} on_change={set_search} />
-        <Select label="Category" value={category} options={[{ value: '', label: 'All categories' }, ...category_list.map(item => ({ value: item.slug, label: item.name }))]} on_change={set_category} />
+        <SearchField label="Search Products" value={search} on_change={set_search} />
+        <Select label="Category" value={category} options={[{ value: '', label: 'All Categories' }, ...category_list.map(item => ({ value: item.slug, label: item.name }))]} on_change={set_category} />
         <button type="button" className="btn btn-primary admin-toolbar-action" onClick={() => set_editing('new')} disabled={category_list.length === 0}>
           <Plus size={18} aria-hidden="true" />
-          Add product
+          Add Product
         </button>
       </Toolbar>
       {products.error ? (
@@ -110,7 +110,7 @@ export function ProductsTab({ store_id }: { store_id: string }) {
                       </span>
                     </td>
                     <td>
-                      <Switch label={product.inStock ? 'In stock' : 'Out'} checked={product.inStock} disabled={busy_id === product.id} on_change={checked => toggle_stock(product, checked)} />
+                      <Switch label={product.inStock ? 'In Stock' : 'Out'} checked={product.inStock} disabled={busy_id === product.id} on_change={checked => toggle_stock(product, checked)} />
                     </td>
                     <td>
                       <div className="table-actions">

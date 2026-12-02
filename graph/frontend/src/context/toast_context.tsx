@@ -47,7 +47,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div key={item.id} className={`toast toast-${item.kind}`} role={item.kind === 'error' ? 'alert' : 'status'}>
             {icons[item.kind]}
             <span className="toast-message">{item.message}</span>
-            <button type="button" onClick={() => dismiss(item.id)} aria-label="Dismiss notification">
+            <button type="button" onClick={() => dismiss(item.id)} aria-label="Dismiss Notification">
               <X size={16} aria-hidden="true" />
             </button>
           </div>
