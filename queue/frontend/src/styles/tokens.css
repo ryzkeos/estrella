@@ -1,0 +1,68 @@
+:root {
+  --space_1: 0.25rem;
+  --space_2: 0.5rem;
+  --space_3: 0.75rem;
+  --space_4: 1rem;
+  --space_5: 1.5rem;
+  --space_6: 2rem;
+
+  --radius_sm: 0.375rem;
+  --radius_md: 0.625rem;
+  --radius_lg: 1rem;
+  --border_width: 1px;
+
+  --font_body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font_mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text_title: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text_section: 1.125rem;
+  --text_body: 0.9375rem;
+  --text_caption: 0.8125rem;
+
+  --control_height: 3rem;
+  --touch_target: 2.75rem;
+  --content_width: 80rem;
+
+  --z_header: 40;
+  --z_menu: 60;
+  --z_modal: 80;
+  --z_toast: 100;
+
+  --shadow_menu: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+
+  --bg: #0b0b0d;
+  --surface: #131316;
+  --surface_raised: #1a1a1f;
+  --field_bg: #131316;
+  --border: #2c2c33;
+  --text: #ececf0;
+  --text_muted: #9a9aa6;
+  --accent: #2dd4bf;
+  --accent_text: #04201c;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --error: #f87171;
+  --info: #60a5fa;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --focus_ring: #5eead4;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface_raised: #f0f0f4;
+  --field_bg: #ffffff;
+  --border: #c9c9d2;
+  --text: #17171c;
+  --text_muted: #55555f;
+  --accent: #0f766e;
+  --accent_text: #ffffff;
+  --success: #15803d;
+  --warning: #a16207;
+  --error: #b91c1c;
+  --info: #1d4ed8;
+  --overlay: rgba(10, 10, 20, 0.45);
+  --focus_ring: #0f766e;
+  --shadow_menu: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15);
+  color-scheme: light;
+}
