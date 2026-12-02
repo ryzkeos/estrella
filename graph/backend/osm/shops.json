@@ -1,0 +1,3536 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-02T05:35:33Z",
+    "timestamp_areas_base": "2026-12-01T23:27:49Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 527759889,
+      "lat": 14.6925589,
+      "lon": 120.9641935,
+      "tags": {
+        "addr:street": "Governor I. Santiago Road",
+        "branch": "Valenzuela - Malinta",
+        "brand": "7-Eleven",
+        "brand:website": "https://www.7-eleven.com.ph/",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "device_charging": "yes",
+        "device_charging:capacity": "3",
+        "device_charging:fee": "yes",
+        "internet_access": "wlan",
+        "name": "7-Eleven",
+        "opening_hours": "24/7",
+        "payment:cash": "yes",
+        "shop": "convenience",
+        "source": "Benta Serbisyo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 577023111,
+      "lat": 14.7086077,
+      "lon": 120.9599094,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "MacArthur Highway",
+        "addr:village": "Dalandanan",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "check_date": "2023-12-23",
+        "mapillary": "462943221475041",
+        "name": "7-Eleven",
+        "opening_hours": "24/7",
+        "shop": "convenience",
+        "source": "Benta Serbisyo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 583449931,
+      "lat": 14.7037591,
+      "lon": 120.9483952,
+      "tags": {
+        "ele": "-5.8800000",
+        "name": "Pufu Store",
+        "operator": "Pufu",
+        "shop": "convenience",
+        "source": "Benta Serbisyo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 593994042,
+      "lat": 14.6900304,
+      "lon": 120.9741103,
+      "tags": {
+        "addr:street": "Karuhatan Road",
+        "brand": "7-Eleven",
+        "brand:website": "https://7-eleven.com.ph",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "mapillary": "2247978598668773",
+        "name": "7-Eleven",
+        "opening_hours": "24/7",
+        "shop": "convenience",
+        "source": "Benta Serbisyo;GPS"
+      }
+    },
+    {
+      "type": "node",
+      "id": 593995122,
+      "lat": 14.6775668,
+      "lon": 120.9804512,
+      "tags": {
+        "addr:street": "MacArthur Highway",
+        "brand": "Uncle John's",
+        "brand:facebook": "UncleJohnsPH",
+        "brand:instagram": "unclejohnsph",
+        "brand:website": "https://unclejohns.ph",
+        "brand:wikidata": "Q115917776",
+        "brand:wikipedia": "en:Uncle John's (store)",
+        "name": "Uncle John's",
+        "name:en": "Uncle John's",
+        "old_name": "Ministop",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 593995123,
+      "lat": 14.6787246,
+      "lon": 120.9800921,
+      "tags": {
+        "branch": "Tamaraw Hills",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "mapillary": "173652644644959",
+        "name": "7-Eleven",
+        "opening_hours": "24/7",
+        "shop": "convenience",
+        "source": "Benta Serbisyo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 593995158,
+      "lat": 14.6728871,
+      "lon": 120.9821925,
+      "tags": {
+        "ele": "32.8100000",
+        "name": "CDO Foodstore",
+        "operator": "CDO",
+        "shop": "butcher",
+        "source": "Benta Serbisyo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1446036374,
+      "lat": 14.6753674,
+      "lon": 120.9839226,
+      "tags": {
+        "addr:street": "Pio Valenzuela Street",
+        "brand": "Uncle John's",
+        "brand:facebook": "UncleJohnsPH",
+        "brand:instagram": "unclejohnsph",
+        "brand:website": "https://unclejohns.ph",
+        "brand:wikidata": "Q115917776",
+        "brand:wikipedia": "en:Uncle John's (store)",
+        "name": "Uncle John's",
+        "name:en": "Uncle John's",
+        "old_name": "Ministop",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1802932937,
+      "lat": 14.6865287,
+      "lon": 120.9948188,
+      "tags": {
+        "addr:street": "General T. de Leon Road",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "mapillary": "649399746173647",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1802932979,
+      "lat": 14.6866681,
+      "lon": 120.9957783,
+      "tags": {
+        "addr:street": "General T. de Leon Road",
+        "name": "Ever",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1826137851,
+      "lat": 14.6947202,
+      "lon": 120.9700673,
+      "tags": {
+        "addr:street": "Maysan Road",
+        "addr:street:corner": "C. J. Santos Street",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "mapillary": "816978535893794",
+        "name": "7-Eleven",
+        "opening_hours": "24/7",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1846709130,
+      "lat": 14.692735,
+      "lon": 120.9639774,
+      "tags": {
+        "name": "Massway Supermarket",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2738956831,
+      "lat": 14.690874,
+      "lon": 120.963339,
+      "tags": {
+        "brand": "Puregold",
+        "brand:wikidata": "Q7261170",
+        "brand:wikipedia": "en:Puregold",
+        "name": "Puregold, Jr.",
+        "shop": "supermarket",
+        "source": "Benta Serbisyo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2849463517,
+      "lat": 14.6856298,
+      "lon": 120.9772736,
+      "tags": {
+        "name": "SM Hypermarket",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2854408466,
+      "lat": 14.6836953,
+      "lon": 120.9776832,
+      "tags": {
+        "addr:street": "MacArthur Highway",
+        "name": "Novo",
+        "shop": "department_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3264728622,
+      "lat": 14.6898805,
+      "lon": 120.9736247,
+      "tags": {
+        "name": "UNQ Ako",
+        "shop": "department_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3264728623,
+      "lat": 14.6897349,
+      "lon": 120.9735711,
+      "tags": {
+        "addr:street": "A. Pablo Street",
+        "brand": "Puregold",
+        "brand:wikidata": "Q7261170",
+        "mapillary": "1334437863734997",
+        "name": "Puregold",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3264747540,
+      "lat": 14.6770839,
+      "lon": 120.9806132,
+      "tags": {
+        "addr:street": "MacArthur Highway",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "name": "7-Eleven",
+        "opening_hours": "24/7",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3426769246,
+      "lat": 14.7082348,
+      "lon": 120.9462832,
+      "tags": {
+        "name": "Polo Town Superette",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3507285041,
+      "lat": 14.686877,
+      "lon": 120.995592,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "addr:street": "General T. de Leon Road",
+        "name": "Robinsons Supermarket",
+        "operator": "Robinsons Supermarket Center (subsidiary of Robinsons Retail Holdings Inc.)",
+        "shop": "supermarket",
+        "website": "http://www.robinsons-supermarket.com.ph/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4140716135,
+      "lat": 14.6886069,
+      "lon": 120.9608622,
+      "tags": {
+        "name": "3 Lita's Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4140752801,
+      "lat": 14.6886871,
+      "lon": 120.9609697,
+      "tags": {
+        "name": "Glenda's Sari-sari store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4156913500,
+      "lat": 14.6954702,
+      "lon": 120.9713513,
+      "tags": {
+        "addr:street": "P. Gomez Street",
+        "name": "Red & Blue Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4472175003,
+      "lat": 14.7208785,
+      "lon": 120.9752259,
+      "tags": {
+        "addr:city": "Valenzeula",
+        "addr:postcode": "1446",
+        "addr:street": "P. Gregorio Street",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4531035391,
+      "lat": 14.6898287,
+      "lon": 120.9752578,
+      "tags": {
+        "addr:street": "Karuhatan Road",
+        "name": "Super8",
+        "name:en": "Super8",
+        "shop": "wholesale"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4531035394,
+      "lat": 14.7300307,
+      "lon": 120.9929964,
+      "tags": {
+        "addr:street": "Centro Street",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "mapillary": "760878651459690",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4531051989,
+      "lat": 14.7050183,
+      "lon": 121.0079468,
+      "tags": {
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4531051991,
+      "lat": 14.7397837,
+      "lon": 120.9893134,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1447",
+        "addr:street": "Kabesang Porong Street",
+        "air_conditioning": "yes",
+        "brand": "7-Eleven",
+        "brand:facebook": "https://www.facebook.com/711philippines",
+        "brand:website": "https://www.7-eleven.com.ph/",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "device_charging": "yes",
+        "device_charging:capacity": "3",
+        "device_charging:fee": "yes",
+        "name": "7-Eleven",
+        "payment:cash": "yes",
+        "shop": "convenience",
+        "smoking": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4531052189,
+      "lat": 14.7454545,
+      "lon": 121.0019426,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1447",
+        "addr:quarter": "Bignay",
+        "addr:street": "Hulo Street",
+        "air_conditioning": "yes",
+        "brand": "7-Eleven",
+        "brand:facebook": "https://www.facebook.com/711philippines",
+        "brand:website": "https://www.7-eleven.com.ph/",
+        "brand:wikidata": "Q259340",
+        "device_charging": "yes",
+        "device_charging:capacity": "3",
+        "device_charging:fee": "yes",
+        "name": "7-Eleven",
+        "payment:cash": "yes",
+        "shop": "convenience",
+        "smoking": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4531052489,
+      "lat": 14.6876331,
+      "lon": 120.9953818,
+      "tags": {
+        "amenity": "marketplace",
+        "name": "Viki's Talipapa",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4531102489,
+      "lat": 14.7172402,
+      "lon": 120.9559903,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "M. H. del Pilar Road",
+        "name": "CDO Food Store",
+        "name:en": "CDO Food Store",
+        "operator": "CDO",
+        "phone": "+63 2 294 2696",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4603028089,
+      "lat": 14.6879829,
+      "lon": 121.0014257,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:street": "General T. de Leon Road",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "mapillary": "921391541992675",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4789398324,
+      "lat": 14.6749805,
+      "lon": 120.9881876,
+      "tags": {
+        "brand": "Alfamart",
+        "brand:wikidata": "Q23745600",
+        "brand:wikipedia": "en:Alfamart",
+        "name": "Alfamart",
+        "name:en": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4789491523,
+      "lat": 14.6750384,
+      "lon": 120.9841142,
+      "tags": {
+        "addr:street": "Espiritu Street",
+        "addr:street:corner": "Hernandez Street",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4961008823,
+      "lat": 14.6852454,
+      "lon": 120.9889911,
+      "tags": {
+        "addr:street": "General T. de Leon Road",
+        "name": "San Roque Supermarket",
+        "name:en": "San Roque Supermarket",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5694829088,
+      "lat": 14.6874959,
+      "lon": 121.000039,
+      "tags": {
+        "addr:housename": "One Mall",
+        "addr:street": "General T. de Leon Road",
+        "brand": "Daiso",
+        "brand:wikidata": "Q866991",
+        "brand:wikipedia": "en:Daiso",
+        "name": "Daiso Japan",
+        "shop": "variety_store",
+        "short_name": "Daiso"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5694829089,
+      "lat": 14.6876263,
+      "lon": 121.0003055,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:housename": "One Mall",
+        "addr:street": "General T. de Leon Road",
+        "branch": "One Mall",
+        "name": "Savemore",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5694829090,
+      "lat": 14.6877179,
+      "lon": 121.0003378,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:housename": "One Mall",
+        "addr:street": "General T. de Leon Road",
+        "branch": "One Mall",
+        "name": "E-Home General Merchandise",
+        "shop": "department_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5721945024,
+      "lat": 14.7159491,
+      "lon": 120.9540299,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "M. H. del Pilar Road",
+        "name": "N.A. GEN. MDSG.",
+        "operator": "Crown Bihon",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "shop": "general"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5721945052,
+      "lat": 14.7168709,
+      "lon": 120.9519252,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "Juan Santiago Street",
+        "name": "TJ's Store",
+        "operator": "TJ",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5841694811,
+      "lat": 14.7169464,
+      "lon": 120.9514702,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "Rita Santiago Street",
+        "name": "Master's Store",
+        "operator": "Master",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6162484178,
+      "lat": 14.6900844,
+      "lon": 120.9623386,
+      "tags": {
+        "name": "Remy Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6444656087,
+      "lat": 14.7124172,
+      "lon": 121.0039088,
+      "tags": {
+        "name": "AlfaMart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6504240252,
+      "lat": 14.7160129,
+      "lon": 120.9536544,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "M. H. del Pilar Road",
+        "name": "SABAS General Merchandise",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "shop": "general"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6683980485,
+      "lat": 14.6895274,
+      "lon": 120.9760509,
+      "tags": {
+        "addr:housenumber": "30",
+        "addr:street": "Karuhatan Road",
+        "name": "WILMER Commercial",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7353394885,
+      "lat": 14.7011278,
+      "lon": 120.9875366,
+      "tags": {
+        "name": "Ely's Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7353394887,
+      "lat": 14.70111,
+      "lon": 120.9870747,
+      "tags": {
+        "name": "Schanelle Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7513483965,
+      "lat": 14.6846228,
+      "lon": 120.987884,
+      "tags": {
+        "mapillary": "313690323739619",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7579661331,
+      "lat": 14.7078646,
+      "lon": 120.9459319,
+      "tags": {
+        "addr:street": "M. H. del Pilar Road",
+        "name": "Muslima Foot Steps Household Products Trading",
+        "shop": "general"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7589838785,
+      "lat": 14.6802807,
+      "lon": 120.979075,
+      "tags": {
+        "addr:postcode": "1440",
+        "name": "Obet and Mina General Merchandise",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7656668686,
+      "lat": 14.6970131,
+      "lon": 120.965298,
+      "tags": {
+        "addr:street": "Balubaran Street",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7780782469,
+      "lat": 14.6973203,
+      "lon": 120.9747742,
+      "tags": {
+        "addr:street": "Maysan Road",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "mapillary": "301551021475818",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8320263969,
+      "lat": 14.6880127,
+      "lon": 121.0003837,
+      "tags": {
+        "addr:street": "General T. de Leon Road",
+        "name": "Divine Heart Dental Health Center",
+        "old_name": "Ultramega",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8420938418,
+      "lat": 14.6745929,
+      "lon": 120.9831406,
+      "tags": {
+        "addr:street": "Pio Valenzuela Street",
+        "name": "Perfect Happy Shop - Marulas",
+        "shop": "department_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8435671317,
+      "lat": 14.6876803,
+      "lon": 120.964686,
+      "tags": {
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8553100086,
+      "lat": 14.7226226,
+      "lon": 120.9653702,
+      "tags": {
+        "addr:street": "Saint Peter's Avenue",
+        "brand": "Ever",
+        "brand:wikidata": "Q120684300",
+        "mapillary": "509843920148813",
+        "name": "Ever",
+        "opening_hours": "06:00-23:00",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8553180981,
+      "lat": 14.7122808,
+      "lon": 120.9671538,
+      "tags": {
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "mapillary": "817831579114631",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8626050483,
+      "lat": 14.7082266,
+      "lon": 120.9453548,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "brand": "Dali",
+        "brand:wikidata": "Q119854219",
+        "name": "Dali",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8644225677,
+      "lat": 14.710254,
+      "lon": 120.9921842,
+      "tags": {
+        "addr:street": "East Service Road",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8671827684,
+      "lat": 14.6917202,
+      "lon": 120.9727509,
+      "tags": {
+        "amenity": "ice_cream",
+        "name": "Black Scoop Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8735232071,
+      "lat": 14.7399488,
+      "lon": 120.9891245,
+      "tags": {
+        "addr:street": "Kabesang Porong Street",
+        "name": "Toto-Oppa Variety Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9081461485,
+      "lat": 14.7113034,
+      "lon": 120.9718932,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:housenumber": "371",
+        "addr:postcode": "1440",
+        "addr:street": "Veinte Reales-Canumay Bypass Road",
+        "name": "John-Cess General Merchandise",
+        "shop": "general"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9396995552,
+      "lat": 14.7064567,
+      "lon": 120.9608693,
+      "tags": {
+        "name": "Fely Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9397016558,
+      "lat": 14.7045043,
+      "lon": 120.961483,
+      "tags": {
+        "name": "Hazel Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9397050048,
+      "lat": 14.6937362,
+      "lon": 120.9639452,
+      "tags": {
+        "name": "Kuya Ric's Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9397081784,
+      "lat": 14.6926556,
+      "lon": 120.9675334,
+      "tags": {
+        "name": "Novo",
+        "shop": "department_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9397095387,
+      "lat": 14.6923439,
+      "lon": 120.9644475,
+      "tags": {
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9433904455,
+      "lat": 14.6748572,
+      "lon": 120.9811811,
+      "tags": {
+        "mapillary": "521192969529640",
+        "name": "Farmbreed Meatshop",
+        "shop": "butcher"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9433965013,
+      "lat": 14.6782021,
+      "lon": 120.9802189,
+      "tags": {
+        "name": "Treats",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9434099366,
+      "lat": 14.6742659,
+      "lon": 120.982536,
+      "tags": {
+        "name": "Amparing's Convenience Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9434099377,
+      "lat": 14.6738933,
+      "lon": 120.9821863,
+      "tags": {
+        "name": "Alphans Dry Goods Trading",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9434211655,
+      "lat": 14.6766404,
+      "lon": 120.9870833,
+      "tags": {
+        "name": "Frenesi Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9434253259,
+      "lat": 14.6894831,
+      "lon": 120.9758301,
+      "tags": {
+        "name": "Perfect Happy Shop",
+        "shop": "general"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9434253268,
+      "lat": 14.6897977,
+      "lon": 120.9753567,
+      "tags": {
+        "name": "99 Store",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437326295,
+      "lat": 14.6892957,
+      "lon": 120.9789569,
+      "tags": {
+        "name": "Jamil Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437361891,
+      "lat": 14.6888507,
+      "lon": 120.9818014,
+      "tags": {
+        "addr:street": "Karuhatan Road",
+        "name": "Ricknet Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437361910,
+      "lat": 14.688934,
+      "lon": 120.9809685,
+      "tags": {
+        "name": "SB Echano Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437361912,
+      "lat": 14.6890514,
+      "lon": 120.9808391,
+      "tags": {
+        "name": "JR Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437364317,
+      "lat": 14.6890894,
+      "lon": 120.9806246,
+      "tags": {
+        "name": "Thelma Fruit Stand",
+        "shop": "greengrocer"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437364320,
+      "lat": 14.6890193,
+      "lon": 120.9803416,
+      "tags": {
+        "name": "Fely Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437364322,
+      "lat": 14.6890505,
+      "lon": 120.9800439,
+      "tags": {
+        "name": "Aicee Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437390592,
+      "lat": 14.684294,
+      "lon": 120.9884714,
+      "tags": {
+        "name": "Rose Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437418235,
+      "lat": 14.6868834,
+      "lon": 120.9846982,
+      "tags": {
+        "addr:street": "General T. de Leon Road",
+        "name": "JMJ Sari Sari Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437418285,
+      "lat": 14.6881683,
+      "lon": 120.9830057,
+      "tags": {
+        "name": "LC Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437418299,
+      "lat": 14.6883707,
+      "lon": 120.982484,
+      "tags": {
+        "name": "Rhea Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437421999,
+      "lat": 14.6859565,
+      "lon": 120.9858703,
+      "tags": {
+        "addr:street": "General T. de Leon Road",
+        "name": "P Mart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437654089,
+      "lat": 14.6855394,
+      "lon": 120.9917504,
+      "tags": {
+        "addr:street": "General T. de Leon Road",
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437692656,
+      "lat": 14.6861887,
+      "lon": 120.9943957,
+      "tags": {
+        "addr:street": "General T. de Leon Road",
+        "mapillary": "915761489091370",
+        "name": "Sarangaya Super Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437692688,
+      "lat": 14.685875,
+      "lon": 120.9934794,
+      "tags": {
+        "addr:street": "General T. de Leon Road",
+        "name": "Alme General Merchandise",
+        "shop": "general"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437706725,
+      "lat": 14.6851784,
+      "lon": 120.9901491,
+      "tags": {
+        "addr:street": "General T. de Leon Road",
+        "name": "Beng's Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9437782243,
+      "lat": 14.6865785,
+      "lon": 120.9956738,
+      "tags": {
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9471890368,
+      "lat": 14.693321,
+      "lon": 120.9668816,
+      "tags": {
+        "name": "Markpaul Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9471890376,
+      "lat": 14.6931096,
+      "lon": 120.9664169,
+      "tags": {
+        "name": "Siblings Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9471935744,
+      "lat": 14.6968106,
+      "lon": 120.974202,
+      "tags": {
+        "name": "Vanvan Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9471935770,
+      "lat": 14.6955348,
+      "lon": 120.971609,
+      "tags": {
+        "name": "Puremart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9471982281,
+      "lat": 14.700475,
+      "lon": 120.9805432,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:housenumber": "164 C",
+        "addr:postcode": "1440",
+        "addr:street": "Molave Street",
+        "name": "Jeconiah Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9472081634,
+      "lat": 14.700773,
+      "lon": 120.9814587,
+      "tags": {
+        "name": "Marilyn Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9472089068,
+      "lat": 14.7034199,
+      "lon": 120.9863625,
+      "tags": {
+        "name": "Rad-C Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9472134304,
+      "lat": 14.7079574,
+      "lon": 120.9921473,
+      "tags": {
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9472134313,
+      "lat": 14.7078886,
+      "lon": 120.9920266,
+      "tags": {
+        "name": "Fresh Options Meatshop",
+        "shop": "butcher"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9472172755,
+      "lat": 14.7052106,
+      "lon": 120.9887141,
+      "tags": {
+        "addr:street": "Paso de Blas Road",
+        "brand": "Uncle John's",
+        "brand:facebook": "UncleJohnsPH",
+        "brand:instagram": "unclejohnsph",
+        "brand:website": "https://unclejohns.ph",
+        "brand:wikidata": "Q115917776",
+        "brand:wikipedia": "en:Uncle John's (store)",
+        "name": "Uncle John's",
+        "name:en": "Uncle John's",
+        "old_name": "Ministop",
+        "opening_hours": "24/7",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9472194249,
+      "lat": 14.7094212,
+      "lon": 120.9940034,
+      "tags": {
+        "addr:street": "Paso de Blas Road",
+        "name": "Garry Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9472215880,
+      "lat": 14.7141973,
+      "lon": 121.0002543,
+      "tags": {
+        "name": "Evelyn Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9472215888,
+      "lat": 14.7142033,
+      "lon": 120.9999549,
+      "tags": {
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9472222529,
+      "lat": 14.7114234,
+      "lon": 120.9962223,
+      "tags": {
+        "addr:street": "Paso de Blas Road",
+        "name": "Abet and Amy Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9472258831,
+      "lat": 14.7122295,
+      "lon": 120.9975312,
+      "tags": {
+        "addr:street": "Paso de Blas Road",
+        "name": "Leny Store",
+        "old_name": "Lynnie Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9472258837,
+      "lat": 14.7123664,
+      "lon": 120.9977106,
+      "tags": {
+        "addr:street": "Paso de Blas Road",
+        "name": "Ana Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9492703768,
+      "lat": 14.7244271,
+      "lon": 120.9866545,
+      "tags": {
+        "name": "Bigtime Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9492703779,
+      "lat": 14.7244404,
+      "lon": 120.986515,
+      "tags": {
+        "name": "Belen Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9492703788,
+      "lat": 14.7238321,
+      "lon": 120.9860265,
+      "tags": {
+        "name": "Jaicar Variety Store",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9492703806,
+      "lat": 14.7234819,
+      "lon": 120.9861164,
+      "tags": {
+        "name": "3 Sister and Joel Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9492728254,
+      "lat": 14.7278102,
+      "lon": 120.9911814,
+      "tags": {
+        "name": "Leslie Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9492728267,
+      "lat": 14.7278679,
+      "lon": 120.9909631,
+      "tags": {
+        "name": "Jhem's Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9492728272,
+      "lat": 14.7282512,
+      "lon": 120.990599,
+      "tags": {
+        "name": "Rosie's Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9492812085,
+      "lat": 14.7262926,
+      "lon": 120.9948222,
+      "tags": {
+        "name": "Miling Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9496132021,
+      "lat": 14.7241168,
+      "lon": 121.0003495,
+      "tags": {
+        "name": "ER Lacson Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9496132030,
+      "lat": 14.7242536,
+      "lon": 121.0000625,
+      "tags": {
+        "name": "Rina's Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9496132043,
+      "lat": 14.7243393,
+      "lon": 120.9999264,
+      "tags": {
+        "name": "Tolentino Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9507052681,
+      "lat": 14.6750272,
+      "lon": 120.9886792,
+      "tags": {
+        "addr:street": "Road 1",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "mapillary": "854261718781197",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9632930272,
+      "lat": 14.7466509,
+      "lon": 120.9958692,
+      "tags": {
+        "name": "Happy Go Department Store",
+        "shop": "department_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9716923864,
+      "lat": 14.7194545,
+      "lon": 120.9346052,
+      "tags": {
+        "addr:street": "Kabesang Imo Street",
+        "mapillary": "930947494252597",
+        "name": "Paam's Store",
+        "shop": "convenience",
+        "source": "extrapolation"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9716923866,
+      "lat": 14.7192748,
+      "lon": 120.9347501,
+      "tags": {
+        "addr:street": "Kabesang Imo Street",
+        "mapillary": "1066095104012491",
+        "name": "Nimfa Store",
+        "shop": "convenience",
+        "source": "extrapolation"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9716923867,
+      "lat": 14.7193102,
+      "lon": 120.9348959,
+      "tags": {
+        "addr:street": "Kabesang Imo Street",
+        "mapillary": "501768211443232",
+        "name": "One 24 Store",
+        "shop": "convenience",
+        "source": "extrapolation"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9716934733,
+      "lat": 14.7198682,
+      "lon": 120.9342813,
+      "tags": {
+        "addr:street": "Kabesang Imo Street",
+        "fixme": "name",
+        "mapillary": "1018793349043249",
+        "shop": "convenience",
+        "source": "extrapolation"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9742921826,
+      "lat": 14.7190771,
+      "lon": 120.9861236,
+      "tags": {
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9758821865,
+      "lat": 14.6959013,
+      "lon": 120.9541076,
+      "tags": {
+        "addr:street": "M.H. del Pilar Street",
+        "mapillary": "1085902315600090",
+        "noname": "yes",
+        "shop": "convenience",
+        "source": "extrapolation"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9810031813,
+      "lat": 14.6815463,
+      "lon": 120.9800881,
+      "tags": {
+        "addr:street": "Fatima Avenue",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "mapillary": "468191167797537",
+        "name": "7-Eleven",
+        "shop": "convenience",
+        "source": "extrapolation"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9868727687,
+      "lat": 14.687279,
+      "lon": 120.9838754,
+      "tags": {
+        "addr:street": "General T. de Leon Road",
+        "name": "Robinsons Easymart",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9890308348,
+      "lat": 14.7301396,
+      "lon": 120.993011,
+      "tags": {
+        "name": "Puremart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9952460660,
+      "lat": 14.7004388,
+      "lon": 120.980758,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "name": "D'GREEN STORE",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9952460662,
+      "lat": 14.7005271,
+      "lon": 120.9805158,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:housenumber": "164 D",
+        "addr:postcode": "1440",
+        "addr:street": "Molave Street",
+        "name": "Assielle Store",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9952460669,
+      "lat": 14.7005699,
+      "lon": 120.9806064,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "addr:street": "Molave Street",
+        "name": "Jurih'z Fruits & Vegetables",
+        "payment:cash": "yes",
+        "shop": "greengrocer"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9952460670,
+      "lat": 14.700607,
+      "lon": 120.9805941,
+      "tags": {
+        "name": "Stacey Store",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9953855190,
+      "lat": 14.6991611,
+      "lon": 120.97953,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "addr:street": "Tongco Street",
+        "brand": "Alfamart",
+        "brand:wikidata": "Q23745600",
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9953855192,
+      "lat": 14.6985922,
+      "lon": 120.9796229,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "addr:street": "Tongco Street",
+        "name": "Yuan Jael Store",
+        "shop": "general"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9954212157,
+      "lat": 14.6985136,
+      "lon": 120.9804052,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "addr:street": "G. Marcelo Street",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9956322077,
+      "lat": 14.6994269,
+      "lon": 120.9793404,
+      "tags": {
+        "name": "Em Sari Sari Store",
+        "payment:cash": "yes",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9973009459,
+      "lat": 14.743935,
+      "lon": 121.003485,
+      "tags": {
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9974901025,
+      "lat": 14.7228373,
+      "lon": 120.9665591,
+      "tags": {
+        "name": "Loberando's Store",
+        "payment:cash": "yes",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9975261157,
+      "lat": 14.7389437,
+      "lon": 120.9896341,
+      "tags": {
+        "name": "Zantua's General Merchandise",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9975263576,
+      "lat": 14.7401136,
+      "lon": 120.9876707,
+      "tags": {
+        "name": "Puremart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9995404826,
+      "lat": 14.7305767,
+      "lon": 120.9287614,
+      "tags": {
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9995663836,
+      "lat": 14.7060992,
+      "lon": 120.9537072,
+      "tags": {
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10002571540,
+      "lat": 14.6957008,
+      "lon": 120.9599367,
+      "tags": {
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10023182045,
+      "lat": 14.6960264,
+      "lon": 120.9894457,
+      "tags": {
+        "addr2:street": "Tandang Manang Street",
+        "addr:street": "S. de Guzman Street",
+        "brand": "Alfamart",
+        "brand:wikidata": "Q23745600",
+        "brand:wikipedia": "en:Alfamart",
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10053988574,
+      "lat": 14.6988751,
+      "lon": 121.0119092,
+      "tags": {
+        "name": "VM Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10114555869,
+      "lat": 14.6893125,
+      "lon": 120.9883245,
+      "tags": {
+        "name": "JSRG Sari-Sari Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10114555880,
+      "lat": 14.6896657,
+      "lon": 120.9885679,
+      "tags": {
+        "name": "Josh & Ariana Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10288963532,
+      "lat": 14.7021535,
+      "lon": 120.9805675,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "addr:street": "Tanguile Street",
+        "name": "Grace Store",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10288963533,
+      "lat": 14.702817,
+      "lon": 120.9807116,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "addr:street": "Narra Street",
+        "name": "Hilda Store",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10288963534,
+      "lat": 14.7029522,
+      "lon": 120.9807525,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "addr:street": "Narra Street",
+        "name": "Lourdes Store",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10294414910,
+      "lat": 14.6946486,
+      "lon": 120.9695088,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "addr:street": "Maysan Road",
+        "name": "Ellen Store",
+        "payment:cash": "yes",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10294808140,
+      "lat": 14.7017224,
+      "lon": 120.9805015,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:housenumber": "17-B",
+        "addr:postcode": "1440",
+        "addr:street": "Molave Street",
+        "name": "Nancy's Store",
+        "payment:cash": "yes",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10296128511,
+      "lat": 14.6933889,
+      "lon": 120.967297,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "addr:street": "Maysan Road",
+        "name": "TJ TONY'S STORE AND GENERAL MERCHANDISE",
+        "shop": "general"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10543232870,
+      "lat": 14.7011593,
+      "lon": 120.9679492,
+      "tags": {
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10568463198,
+      "lat": 14.6960141,
+      "lon": 120.9880972,
+      "tags": {
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10572209717,
+      "lat": 14.7388985,
+      "lon": 120.9816422,
+      "tags": {
+        "name": "Fernando's Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10945305863,
+      "lat": 14.6983905,
+      "lon": 120.993829,
+      "tags": {
+        "shop": "general"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10973550605,
+      "lat": 14.7214562,
+      "lon": 120.9319601,
+      "tags": {
+        "addr:street": "Peras Street",
+        "name": "Ate Pearl",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11280238195,
+      "lat": 14.6974806,
+      "lon": 120.952053,
+      "tags": {
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11446027790,
+      "lat": 14.6926314,
+      "lon": 120.96467,
+      "tags": {
+        "check_date": "2023-12-23",
+        "opening_hours": "24/7",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11446696779,
+      "lat": 14.7085106,
+      "lon": 120.9588108,
+      "tags": {
+        "addr:street": "G. Lazaro Street",
+        "brand": "Ever",
+        "brand:wikidata": "Q120684300",
+        "mapillary": "837482901736145",
+        "name": "Ever",
+        "opening_hours": "06:00-23:00",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11447873294,
+      "lat": 14.7168433,
+      "lon": 120.955371,
+      "tags": {
+        "addr:street": "M. H. del Pilar Road",
+        "name": "Robert & Eva Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11470061955,
+      "lat": 14.7130221,
+      "lon": 120.9869438,
+      "tags": {
+        "addr:street": "F. Lazaro Street",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11470203934,
+      "lat": 14.7170587,
+      "lon": 120.9775588,
+      "tags": {
+        "name": "Savemore Express",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11514201728,
+      "lat": 14.7050874,
+      "lon": 121.0071275,
+      "tags": {
+        "check_date": "2024-03-23",
+        "name": "Alfamart",
+        "opening_hours": "24/7",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "shop": "convenience",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12242492457,
+      "lat": 14.6751167,
+      "lon": 120.9886283,
+      "tags": {
+        "name": "Dali",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12478221161,
+      "lat": 14.6879711,
+      "lon": 120.9989186,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:street": "General T. de Leon Road",
+        "brand": "Dali",
+        "brand:wikidata": "Q119854219",
+        "name": "Dali",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12496195991,
+      "lat": 14.747354,
+      "lon": 120.9955805,
+      "tags": {
+        "name": "DALI Everyday Grocery",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12498035836,
+      "lat": 14.6961555,
+      "lon": 120.9596343,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:street": "Rincon Road",
+        "brand": "Dali",
+        "brand:wikidata": "Q119854219",
+        "name": "Dali",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12498035837,
+      "lat": 14.7079509,
+      "lon": 120.9559167,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:street": "G. Lazaro Street",
+        "brand": "Dali",
+        "brand:wikidata": "Q119854219",
+        "name": "Dali",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12498035838,
+      "lat": 14.7097209,
+      "lon": 120.9614481,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:street": "T. Santiago Street",
+        "brand": "Dali",
+        "brand:wikidata": "Q119854219",
+        "name": "Dali",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12498035839,
+      "lat": 14.7213495,
+      "lon": 120.9750549,
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:street": "New York Street",
+        "brand": "Dali",
+        "brand:wikidata": "Q119854219",
+        "name": "Dali",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12500266918,
+      "lat": 14.7048111,
+      "lon": 120.993933,
+      "tags": {
+        "name": "Merigold Commodities Corporation",
+        "shop": "general"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12509299617,
+      "lat": 14.6999683,
+      "lon": 120.9798438,
+      "tags": {
+        "name": "Anastacia Bless Sari Sari Store",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12509299618,
+      "lat": 14.6999969,
+      "lon": 120.9798791,
+      "tags": {
+        "name": "Choykies",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12520591339,
+      "lat": 14.6913499,
+      "lon": 120.9634075,
+      "tags": {
+        "addr:city": "Malabon",
+        "addr:street": "Governor I. Santiago Road",
+        "brand": "Dali",
+        "brand:wikidata": "Q119854219",
+        "name": "Dali",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12586517343,
+      "lat": 14.7077782,
+      "lon": 120.9915396,
+      "tags": {
+        "name": "Novo",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13250202657,
+      "lat": 14.7079944,
+      "lon": 120.9560743,
+      "tags": {
+        "addr:street": "G. Lazaro Street",
+        "brand": "Alfamart",
+        "brand:wikidata": "Q23745600",
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13302073465,
+      "lat": 14.6838775,
+      "lon": 120.9775735,
+      "tags": {
+        "addr:street": "MacArthur Highway",
+        "name": "Novo Supermart",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13319500828,
+      "lat": 14.7072161,
+      "lon": 121.0015726,
+      "tags": {
+        "addr:street": "S. Bautista Street",
+        "brand": "Alfamart",
+        "brand:wikidata": "Q23745600",
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 41441189,
+      "center": {
+        "lat": 14.7085776,
+        "lon": 120.9939423
+      },
+      "nodes": [
+        506852220,
+        506852221,
+        506852222,
+        506852223,
+        9472194289,
+        506852234,
+        506852231,
+        506852218,
+        506852219,
+        506852220
+      ],
+      "tags": {
+        "addr:street": "Paso de Blas Road",
+        "branch": "Paso de Blas",
+        "building": "retail",
+        "landuse": "retail",
+        "name": "Puregold",
+        "old_name": "Royal Family Mall",
+        "previously": "node:1537599329",
+        "shop": "supermarket",
+        "source": "Bing"
+      }
+    },
+    {
+      "type": "way",
+      "id": 55947246,
+      "center": {
+        "lat": 14.6944602,
+        "lon": 120.9939492
+      },
+      "nodes": [
+        702334311,
+        702334310,
+        702334308,
+        702334309,
+        702334312,
+        702334311
+      ],
+      "tags": {
+        "building": "yes",
+        "shop": "general"
+      }
+    },
+    {
+      "type": "way",
+      "id": 149722360,
+      "center": {
+        "lat": 14.7092935,
+        "lon": 120.9932778
+      },
+      "nodes": [
+        5076764123,
+        5973883019,
+        5973883018,
+        1626711820,
+        6536621784,
+        1626711826,
+        1626711830,
+        9472194294,
+        5076764123
+      ],
+      "tags": {
+        "building": "retail",
+        "is_in:city": "Valenzuela",
+        "is_in:region": "Ncr",
+        "is_in:zip": "1440",
+        "name": "Valenzuela Gateway Complex",
+        "name:en": "Valenzuela Gateway Complex",
+        "shop": "mall"
+      }
+    },
+    {
+      "type": "way",
+      "id": 171611931,
+      "center": {
+        "lat": 14.6929608,
+        "lon": 120.9713425
+      },
+      "nodes": [
+        1826137960,
+        1826137911,
+        1826137920,
+        1826137963,
+        9944019458,
+        9944019465,
+        9944019461,
+        9944019462,
+        9944019468,
+        1826137863,
+        5741386203,
+        1826137907,
+        1826137916,
+        1826137909,
+        2579548672,
+        1826137960
+      ],
+      "tags": {
+        "landuse": "retail",
+        "name": "South Supermarket",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 171611935,
+      "center": {
+        "lat": 14.6928493,
+        "lon": 120.9712746
+      },
+      "nodes": [
+        1826137896,
+        1826137918,
+        1826137944,
+        2579548674,
+        1826137942,
+        1826137905,
+        1826137921,
+        1826137924,
+        1826137896
+      ],
+      "tags": {
+        "building": "supermarket",
+        "name": "South Supermarket",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 171617186,
+      "center": {
+        "lat": 14.707792,
+        "lon": 120.9916015
+      },
+      "nodes": [
+        1826212312,
+        1826212281,
+        1826212250,
+        1826212253,
+        1826212270,
+        1826212271,
+        1826212312
+      ],
+      "tags": {
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 173922816,
+      "center": {
+        "lat": 14.6977994,
+        "lon": 120.9622918
+      },
+      "nodes": [
+        1846709132,
+        1846709102,
+        9397043636,
+        1846709141,
+        593993230,
+        1846709139,
+        1846709105,
+        8625671538,
+        8625671539,
+        1846709132
+      ],
+      "tags": {
+        "ele": "6.61",
+        "landuse": "retail",
+        "name": "Puregold Valenzuela",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 288185271,
+      "center": {
+        "lat": 14.7108367,
+        "lon": 120.9598477
+      },
+      "nodes": [
+        2917342235,
+        2917342238,
+        2917342230,
+        2917342229,
+        2917342235
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "MacArthur Highway",
+        "brand": "Shell Select",
+        "brand:wikidata": "Q154950",
+        "brand:wikipedia": "en:Royal Dutch Shell",
+        "building": "yes",
+        "name": "Shell Select",
+        "opening_hours": "07:00-17:00",
+        "operator": "Shell Philippines",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "payment:credit_cards": "yes",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 315150743,
+      "center": {
+        "lat": 14.689647,
+        "lon": 120.9736438
+      },
+      "nodes": [
+        3212426854,
+        11085003866,
+        5073367409,
+        5073367410,
+        5073367411,
+        5073367412,
+        5073367413,
+        5073367414,
+        5073367415,
+        3212426855,
+        3212426852,
+        3212426853,
+        5073367406,
+        3212426857,
+        5073367407,
+        5073367408,
+        3212426854
+      ],
+      "tags": {
+        "building": "retail",
+        "building:levels": "2",
+        "loc_name": "Jeepney Market Karuhatan",
+        "name": "Jeepney Market",
+        "shop": "mall"
+      }
+    },
+    {
+      "type": "way",
+      "id": 343944897,
+      "center": {
+        "lat": 14.6870021,
+        "lon": 120.9953716
+      },
+      "nodes": [
+        3507266385,
+        3511267527,
+        3511267526,
+        5716366927,
+        5716366926,
+        3511267524,
+        3507266385
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1442",
+        "addr:street": "General T. de Leon Road",
+        "building": "retail",
+        "building:levels": "2",
+        "mapillary": "266508905559792",
+        "name": "B.Hive Plaza",
+        "shop": "mall",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 354718620,
+      "center": {
+        "lat": 14.6843004,
+        "lon": 120.9872262
+      },
+      "nodes": [
+        3604190723,
+        3604190724,
+        3604190725,
+        3604190726,
+        3604190723
+      ],
+      "tags": {
+        "addr:street": "Lorex Avenue",
+        "building": "yes",
+        "name": "7-Eleven",
+        "opening_hours": "24/7",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 450299115,
+      "center": {
+        "lat": 14.7191164,
+        "lon": 120.9761421
+      },
+      "nodes": [
+        4472174909,
+        4472174913,
+        4472174918,
+        4472174911,
+        4472174909
+      ],
+      "tags": {
+        "addr:city": "Valenzeula",
+        "addr:postcode": "1446",
+        "addr:street": "P. Gregorio Street",
+        "brand": "7-Eleven",
+        "brand:website": "https://7-eleven.com.ph",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "building": "yes",
+        "name": "7-Eleven",
+        "opening_hours": "24/7",
+        "opening_hours:covid19": "Mo-Sa 05:00-20:00",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 511088229,
+      "center": {
+        "lat": 14.7177061,
+        "lon": 120.9569466
+      },
+      "nodes": [
+        5000115082,
+        5000115083,
+        5000115084,
+        5000115085,
+        5000115082
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "MacArthur Highway",
+        "brand": "7-Eleven",
+        "brand:website": "https://www.7-eleven.com.ph/",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "building": "yes",
+        "building:levels": "1",
+        "check_date": "2023-07-29",
+        "device_charging": "yes",
+        "device_charging:capacity": "3",
+        "device_charging:fee": "yes",
+        "internet_access": "wlan",
+        "name": "7-Eleven",
+        "opening_hours": "24/7",
+        "payment:cash": "yes",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 515010772,
+      "center": {
+        "lat": 14.7177782,
+        "lon": 120.9564365
+      },
+      "nodes": [
+        5030487627,
+        5030487628,
+        5030487629,
+        5030487630,
+        5030487627
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "M. H. del Pilar Road",
+        "brand": "Dali",
+        "brand:wikidata": "Q119854219",
+        "building": "yes",
+        "name": "Dali",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "phone": "+63 2 444 6424",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 518578471,
+      "center": {
+        "lat": 14.7177507,
+        "lon": 120.9565606
+      },
+      "nodes": [
+        5058296377,
+        5058296378,
+        5058296379,
+        5058296380,
+        5058296377
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "M. H. del Pilar Road",
+        "building": "yes",
+        "name": "Santa Maria Fruitstand & Chicharon Store",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "shop": "greengrocer"
+      }
+    },
+    {
+      "type": "way",
+      "id": 520539946,
+      "center": {
+        "lat": 14.6736998,
+        "lon": 120.9819634
+      },
+      "nodes": [
+        5073367386,
+        5073367387,
+        598433133,
+        5073367388,
+        5073367389,
+        5073367390,
+        5073367386
+      ],
+      "tags": {
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "brand:wikipedia": "en:7-Eleven",
+        "building": "yes",
+        "name": "7-Eleven",
+        "previously": "node:598433133",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 542826129,
+      "center": {
+        "lat": 14.6750454,
+        "lon": 120.983692
+      },
+      "nodes": [
+        5247781386,
+        5247781383,
+        5247781384,
+        5247781385,
+        5247781386
+      ],
+      "tags": {
+        "addr:street": "Pio Valenzuela Street",
+        "building": "retail",
+        "name": "Ever Supermarket",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 542826131,
+      "center": {
+        "lat": 14.6748885,
+        "lon": 120.9834799
+      },
+      "nodes": [
+        5247781394,
+        5247781391,
+        5247781392,
+        5247781393,
+        5247781394
+      ],
+      "tags": {
+        "addr:street": "Pio Valenzuela Street",
+        "building": "retail",
+        "name": "Super8 Grocery Warehouse",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 544007307,
+      "center": {
+        "lat": 14.6742884,
+        "lon": 120.9831798
+      },
+      "nodes": [
+        5258717710,
+        5258717706,
+        5258717707,
+        5258717705,
+        5258717708,
+        5341040089,
+        5341040091,
+        5341039342,
+        5258717709,
+        9434126537,
+        5341037440,
+        5258717710
+      ],
+      "tags": {
+        "addr:street": "Pio Valenzuela Street",
+        "branch": "Marulas",
+        "building": "retail",
+        "name": "Savemore",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 557994349,
+      "center": {
+        "lat": 14.7177421,
+        "lon": 120.9576043
+      },
+      "nodes": [
+        5380745525,
+        7927563978,
+        7927563977,
+        5380745526,
+        5380745527,
+        5380745528,
+        5380745529,
+        5380745530,
+        5380745525
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "MacArthur Highway",
+        "branch": "Puregold Malanday",
+        "brand": "Puregold",
+        "brand:wikidata": "Q7261170",
+        "brand:wikipedia": "en:Puregold",
+        "building": "yes",
+        "name": "Puregold",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 589786686,
+      "center": {
+        "lat": 14.7140231,
+        "lon": 120.9488296
+      },
+      "nodes": [
+        5631973686,
+        5631973685,
+        5631973684,
+        5631973683,
+        5631973686
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:neighbourhood": "Malanday",
+        "addr:postcode": "1444",
+        "addr:street": "F. Cuadra Street",
+        "brand": "Dali",
+        "brand:wikidata": "Q119854219",
+        "building": "yes",
+        "name": "Dali",
+        "operator": "Hard Discount Philippines, Inc.",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "payment:contactless": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:mastercard": "yes",
+        "payment:visa": "yes",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 625956081,
+      "center": {
+        "lat": 14.7169769,
+        "lon": 120.9563139
+      },
+      "nodes": [
+        5909751041,
+        5909751042,
+        5909751043,
+        8024369501,
+        8024369502,
+        8024369500,
+        5909751044,
+        5909751041
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "M. H. del Pilar Road",
+        "building": "retail",
+        "mapillary": "526547858526338",
+        "name": "Perfect Happy Shop",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "way",
+      "id": 649349938,
+      "center": {
+        "lat": 14.6941218,
+        "lon": 120.9938016
+      },
+      "nodes": [
+        6094280585,
+        6094280582,
+        6094280583,
+        6094280584,
+        6094280585
+      ],
+      "tags": {
+        "brand": "Puregold",
+        "brand:wikidata": "Q7261170",
+        "building": "yes",
+        "name": "Puregold",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 649349960,
+      "center": {
+        "lat": 14.6942559,
+        "lon": 120.9939254
+      },
+      "nodes": [
+        6094280633,
+        6094280632,
+        6094280631,
+        6094280630,
+        6094280633
+      ],
+      "tags": {
+        "brand": "Alfamart",
+        "brand:wikidata": "Q23745600",
+        "building": "yes",
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 649350271,
+      "center": {
+        "lat": 14.6993232,
+        "lon": 120.9938086
+      },
+      "nodes": [
+        6094281314,
+        6094281311,
+        6094281312,
+        6094281313,
+        6094281314
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Sari-Sari Store",
+        "shop": "general"
+      }
+    },
+    {
+      "type": "way",
+      "id": 789181320,
+      "center": {
+        "lat": 14.7468444,
+        "lon": 120.9963975
+      },
+      "nodes": [
+        7378994050,
+        7378994047,
+        7378994046,
+        7378994045,
+        7378994049,
+        7378994048,
+        7378994050
+      ],
+      "tags": {
+        "building": "retail",
+        "building:levels": "2",
+        "name": "Happy Go Shopping Mall Bignay",
+        "shop": "mall"
+      }
+    },
+    {
+      "type": "way",
+      "id": 918975355,
+      "center": {
+        "lat": 14.7167915,
+        "lon": 120.9550799
+      },
+      "nodes": [
+        8534520961,
+        8534520958,
+        8534520959,
+        8534520960,
+        8534520961
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "M. H. del Pilar Road",
+        "brand": "Alfamart",
+        "brand:wikidata": "Q23745600",
+        "brand:wikipedia": "en:Alfamart",
+        "mapillary": "298047231991381",
+        "name": "Alfamart",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 930303074,
+      "center": {
+        "lat": 14.7087682,
+        "lon": 120.9463593
+      },
+      "nodes": [
+        8626050469,
+        8626050468,
+        8626050467,
+        8626050466,
+        8626050465,
+        8626050464,
+        8626050469
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Ever Supermarket",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 943412022,
+      "center": {
+        "lat": 14.7460737,
+        "lon": 121.0027244
+      },
+      "nodes": [
+        4531035392,
+        8735237595,
+        8735237594,
+        8735237593,
+        8735237592,
+        4531035392
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1447",
+        "addr:quarter": "Bignay",
+        "addr:street": "Galas Road",
+        "brand": "All Day",
+        "brand:facebook": "https://www.facebook.com/alldayconveniencestore",
+        "brand:website": "http://www.alldayconveniencestore.com.ph/",
+        "brand:wikidata": "Q28405997",
+        "name": "All Day",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 944531581,
+      "center": {
+        "lat": 14.6855815,
+        "lon": 120.977017
+      },
+      "nodes": [
+        8744756880,
+        8744756879,
+        8744756878,
+        8744756877,
+        8744756876,
+        8744756880
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:street": "MacArthur Highway",
+        "name": "SM City Valenzuela",
+        "old_name": "SM City Valenzuela",
+        "operator": "SM Prime Holdings, Inc.",
+        "shop": "mall",
+        "smoking": "outside",
+        "wikidata": "Q58478754"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1010874264,
+      "center": {
+        "lat": 14.6993235,
+        "lon": 120.9787031
+      },
+      "nodes": [
+        9326260339,
+        9326260340,
+        9326260341,
+        10538444953,
+        9326260342,
+        9326260339
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "addr:street": "Maysan Road",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "building": "yes",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1010874274,
+      "center": {
+        "lat": 14.6988606,
+        "lon": 120.9792785
+      },
+      "nodes": [
+        9326260385,
+        9326260386,
+        9953779768,
+        9953779767,
+        9953779766,
+        9326260387,
+        9326260388,
+        9326260389,
+        9326260390,
+        9326260391,
+        9326260385
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "addr:street": "Tongco Street",
+        "branch": "Maysan",
+        "brand": "Ever",
+        "brand:wikidata": "Q120684300",
+        "building": "yes",
+        "name": "Ever",
+        "opening_hours": "Mo-Su 08:00-22:00",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1022910961,
+      "center": {
+        "lat": 14.6747168,
+        "lon": 120.9811459
+      },
+      "nodes": [
+        9433904454,
+        9433904453,
+        9433904452,
+        9433904451,
+        9433904454
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:street": "MacArthur Highway",
+        "brand": "Dali",
+        "brand:wikidata": "Q119854219",
+        "name": "Dali",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1076134359,
+      "center": {
+        "lat": 14.6906461,
+        "lon": 120.9888835
+      },
+      "nodes": [
+        9868650457,
+        9868650456,
+        9868650455,
+        9868650454,
+        9868650457
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:street": "M. Delos Reyes Street",
+        "brand": "Alfamart",
+        "brand:wikidata": "Q23745600",
+        "building": "retail",
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1086708904,
+      "center": {
+        "lat": 14.6996938,
+        "lon": 120.9795043
+      },
+      "nodes": [
+        9957139953,
+        9957139954,
+        9957139955,
+        9957139956,
+        9957139953
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1440",
+        "addr:street": "Maysan Road",
+        "building": "yes",
+        "name": "In Win School Supply & Accesories",
+        "shop": "variety_store"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1088852877,
+      "center": {
+        "lat": 14.7404958,
+        "lon": 120.99065
+      },
+      "nodes": [
+        9975300102,
+        9975300101,
+        9975300100,
+        9975300099,
+        9975300102
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1088864683,
+      "center": {
+        "lat": 14.7454362,
+        "lon": 121.0008843
+      },
+      "nodes": [
+        9975401060,
+        9975401059,
+        9975401058,
+        9975401057,
+        9975401060
+      ],
+      "tags": {
+        "brand": "Alfamart",
+        "brand:wikidata": "Q23745600",
+        "building": "yes",
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1092170301,
+      "center": {
+        "lat": 14.6989757,
+        "lon": 120.9581108
+      },
+      "nodes": [
+        10002661212,
+        10002661211,
+        10002661210,
+        10002661209,
+        10002661208,
+        10002661212
+      ],
+      "tags": {
+        "brand": "Alfamart",
+        "brand:wikidata": "Q23745600",
+        "building": "yes",
+        "name": "Alfamart",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1126627198,
+      "center": {
+        "lat": 14.6951141,
+        "lon": 121.0109777
+      },
+      "nodes": [
+        10301904012,
+        10301904009,
+        10301904010,
+        10301904011,
+        10301904012
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:street": "Que Grande Street",
+        "brand": "Alfamart",
+        "brand:wikidata": "Q23745600",
+        "brand:wikipedia": "en:Alfamart",
+        "building": "yes",
+        "mapillary": "527261625702994",
+        "name": "Alfamart",
+        "shop": "convenience",
+        "source": "interpolation"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1191458983,
+      "center": {
+        "lat": 14.7023159,
+        "lon": 120.9998303
+      },
+      "nodes": [
+        11062020484,
+        11062020483,
+        11062020482,
+        11062020481,
+        11062020484
+      ],
+      "tags": {
+        "brand": "Alfamart",
+        "brand:wikidata": "Q23745600",
+        "building": "commercial",
+        "check_date": "2024-03-23",
+        "name": "Alfamart",
+        "opening_hours": "24/7",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "shop": "convenience",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1301037625,
+      "center": {
+        "lat": 14.6872302,
+        "lon": 121.0001829
+      },
+      "nodes": [
+        12050568724,
+        12050568723,
+        12050568722,
+        12050568721,
+        12050568720,
+        12050568719,
+        12050568718,
+        12050568717,
+        12050568716,
+        12050568715,
+        12050568714,
+        12050568713,
+        12050568712,
+        12050568711,
+        12050568710,
+        12050568709,
+        12050568708,
+        13908077401,
+        13908077431,
+        12050568724
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1442",
+        "addr:street": "General T. de Leon Road",
+        "building": "retail",
+        "name": "One Mall Valenzuela",
+        "opening_hours": "Mo-Su 10:00-21:00",
+        "shop": "mall"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1326147191,
+      "center": {
+        "lat": 14.6988042,
+        "lon": 120.9581975
+      },
+      "nodes": [
+        12269878787,
+        12269878788,
+        12269878789,
+        12269878790,
+        12269878787
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:neighbourhood": "Felo 1 Subdivision",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "building": "yes",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1348969040,
+      "center": {
+        "lat": 14.6789762,
+        "lon": 120.9823925
+      },
+      "nodes": [
+        12478221160,
+        12478221159,
+        12478221158,
+        12478221157,
+        12478221160
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:street": "Tamaraw Hills Road",
+        "brand": "Dali",
+        "brand:wikidata": "Q119854219",
+        "building": "retail",
+        "name": "Dali",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1348969043,
+      "center": {
+        "lat": 14.6885921,
+        "lon": 120.9879421
+      },
+      "nodes": [
+        12478221173,
+        12478221170,
+        12478221171,
+        12478221172,
+        12478221173
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:street": "M. Delos Reyes Street",
+        "brand": "Dali",
+        "brand:wikidata": "Q119854219",
+        "name": "Dali",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1350695723,
+      "center": {
+        "lat": 14.7491542,
+        "lon": 120.9958146
+      },
+      "nodes": [
+        7461712200,
+        12496196031,
+        12496196032,
+        7461712199,
+        7461712200
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Budget King Supermarket",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1359743937,
+      "center": {
+        "lat": 14.7068802,
+        "lon": 120.9909906
+      },
+      "nodes": [
+        12586517344,
+        12586517345,
+        12586517346,
+        12586517347,
+        12586517344
+      ],
+      "tags": {
+        "brand": "Dali",
+        "brand:wikidata": "Q119854219",
+        "building": "yes",
+        "name": "Dali",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1449856009,
+      "center": {
+        "lat": 14.6871084,
+        "lon": 121.0020937
+      },
+      "nodes": [
+        13298090412,
+        13298090411,
+        13298090410,
+        13298090409,
+        13298090408,
+        13298090412
+      ],
+      "tags": {
+        "addr:street": "Cabatuhan Compound Street",
+        "branch": "Gen. T. de Leon",
+        "brand": "Puregold",
+        "brand:wikidata": "Q7261170",
+        "name": "Puregold",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1576189233,
+      "center": {
+        "lat": 14.7130973,
+        "lon": 120.9582506
+      },
+      "nodes": [
+        14355220505,
+        14355220506,
+        14355220507,
+        14355220508,
+        14355220505
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "MacArthur Highway",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "building": "yes",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1576189236,
+      "center": {
+        "lat": 14.7157684,
+        "lon": 120.9528457
+      },
+      "nodes": [
+        14355220520,
+        14355220521,
+        14355220522,
+        14355220523,
+        14355220524,
+        14355220525,
+        14355220520
+      ],
+      "tags": {
+        "brand": "O!Save",
+        "brand:wikidata": "Q137685864",
+        "building": "yes",
+        "name": "O!Save",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1576189239,
+      "center": {
+        "lat": 14.717037,
+        "lon": 120.9564142
+      },
+      "nodes": [
+        2917102452,
+        5909751044,
+        8024369500,
+        2917102439,
+        2917102452
+      ],
+      "tags": {
+        "addr:city": "Valenzuela",
+        "addr:postcode": "1444",
+        "addr:street": "M. H. del Pilar Road",
+        "air_conditioning": "yes",
+        "building": "yes",
+        "name": "Fiesta Food Mart",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 16132674,
+      "center": {
+        "lat": 14.6921983,
+        "lon": 120.9695622
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": 1192565298,
+          "role": "outer"
+        },
+        {
+          "type": "way",
+          "ref": 1192565297,
+          "role": "outer"
+        },
+        {
+          "type": "way",
+          "ref": 1192565295,
+          "role": "outer"
+        }
+      ],
+      "tags": {
+        "name": "Valenzuela Town Center",
+        "shop": "mall",
+        "type": "multipolygon"
+      }
+    }
+  ]
+}
