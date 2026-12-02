@@ -47,3 +47,8 @@ export function next_day_iso(date: string): string {
   day.setDate(day.getDate() + 1);
   return day.toISOString();
 }
+
+export function seat_name(label: string): string {
+  const match = /^([A-Z]+)-0*(\d+)$/.exec(label);
+  return match ? `${match[1]}${match[2]}` : label;
+}

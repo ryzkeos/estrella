@@ -46,7 +46,7 @@ export function pay_order(id: number, user_id: number, method: PaymentMethod) {
   with_transaction(() => {
     const order = query_one<{ user_id: number; status: string; concert_id: number; expires_at: string }>("SELECT user_id, status, concert_id, expires_at FROM orders WHERE id = ?", id);
     if (!order || order.user_id !== user_id) throw not_found("Order");
-    if (order.status === "expired") throw conflict("The hold has expired. Choose your slots again", "hold_expired");
+    if (order.status === "expired") throw conflict("The reservation has expired. Choose your seats again", "hold_expired");
     if (order.status !== "pending") throw conflict("This order cannot be paid", "not_payable");
     const concert = query_one<{ status: string }>("SELECT status FROM concerts WHERE id = ?", order.concert_id);
     if (concert?.status !== "published") throw conflict("This concert is not on sale", "not_on_sale");
@@ -54,7 +54,7 @@ export function pay_order(id: number, user_id: number, method: PaymentMethod) {
       "SELECT s.id, s.section_id, s.slot_index, s.label, se.name AS section_name, se.price_cents FROM slots s JOIN sections se ON se.id = s.section_id WHERE s.order_id = ? AND s.status = 'held'",
       id,
     );
-    if (slots.length === 0) throw conflict("The hold has expired. Choose your slots again", "hold_expired");
+    if (slots.length === 0) throw conflict("The reservation has expired. Choose your seats again", "hold_expired");
     const now = new Date().toISOString();
     for (const slot of slots) {
       let code = ticket_code();
@@ -73,7 +73,7 @@ export function cancel_pending(id: number, user_id: number) {
   with_transaction(() => {
     const order = query_one<{ user_id: number; status: string }>("SELECT user_id, status FROM orders WHERE id = ?", id);
     if (!order || order.user_id !== user_id) throw not_found("Order");
-    if (order.status !== "pending") throw conflict("Only a hold can be cancelled", "not_pending");
+    if (order.status !== "pending") throw conflict("Only a reservation can be cancelled", "not_pending");
     run("UPDATE slots SET status = 'available', order_id = NULL, held_until = NULL WHERE order_id = ? AND status = 'held'", id);
     run("UPDATE orders SET status = 'cancelled', expires_at = NULL WHERE id = ?", id);
   });

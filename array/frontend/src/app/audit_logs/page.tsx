@@ -14,7 +14,8 @@ import type { AuditEntry, Paged } from "@/types/api";
 
 const ACTIONS = ["login", "login_failed", "logout", "registered", "concert_created", "concert_updated", "poster_updated", "poster_removed", "section_created", "section_updated", "section_deleted", "slot_status_changed", "slots_held", "hold_cancelled", "order_paid", "order_refunded", "ticket_checked_in", "user_created", "user_updated", "password_changed", "profile_updated", "avatar_updated", "avatar_removed"];
 const PAGE_SIZE = 20;
-const label_of = (action: string) => format_text(action.replaceAll("_", " "));
+const SPECIAL: Record<string, string> = { slots_held: "Seats Reserved", hold_cancelled: "Reservation Cancelled", slot_status_changed: "Seat Status Changed" };
+const label_of = (action: string) => SPECIAL[action] ?? format_text(action.replaceAll("_", " "));
 
 function Activity() {
   const [action, set_action] = useState("");

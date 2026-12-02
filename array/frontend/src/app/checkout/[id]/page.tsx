@@ -18,7 +18,7 @@ import { use_toast } from "@/components/common/toast";
 import { api_data } from "@/services/api_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
 import { apply_api_error } from "@/shared/utils/error_utils";
-import { format_datetime, format_money } from "@/shared/utils/formatters";
+import { format_datetime, format_money, seat_name } from "@/shared/utils/formatters";
 import type { Order, PaymentMethod } from "@/types/api";
 
 const METHODS = [{ value: "card", label: "Credit Or Debit Card" }, { value: "ewallet", label: "E-Wallet" }, { value: "bank", label: "Bank Transfer" }];
@@ -41,7 +41,7 @@ function Checkout() {
     set_busy(kind);
     try {
       await api_data(`/orders/${id}/${kind}`, { method: "POST", body: kind === "pay" ? { method: method as PaymentMethod } : {} });
-      if (kind === "cancel") { toast.show("info", "Hold Cancelled"); router.replace(`/concerts/${data?.concert_id ?? ""}`); return; }
+      if (kind === "cancel") { toast.show("info", "Reservation Cancelled"); router.replace(`/concerts/${data?.concert_id ?? ""}`); return; }
       toast.show("success", "Payment Received");
       order.reload();
     } catch (failure) {
@@ -54,7 +54,7 @@ function Checkout() {
 
   return (
     <>
-      <PageHead title="Checkout" subtitle="Pay before the hold runs out to keep your slots." />
+      <PageHead title="Checkout" subtitle="Complete your payment before the reservation expires." />
       <DataBoundary status={order.status} error={order.error} onRetry={order.reload} is_empty={!data} empty_title="Order Not Found" skeleton_lines={5}>
         {data && (
           <Row justify="center" wrap fill className="card_grid">
@@ -62,12 +62,12 @@ function Checkout() {
               <SectionHead title={data.concert_title} note={<StatusTag status={data.status} />} />
               <div className="checkout_summary">
                 <DetailList items={[["Order", data.order_no], ["Artist", data.artist], ["Date", format_datetime(data.starts_at)], ["Venue", `${data.venue}, ${data.city}`]]} />
-                <TableWrapper label="Your Slots">
+                <TableWrapper label="Your Seats">
                   <table className="data_table" style={{ minWidth: "26rem" }}>
-                    <thead><tr><th data-align="left">Slot</th><th>Index</th><th>Section</th><th>Price</th></tr></thead>
+                    <thead><tr><th data-align="left">Seat</th><th>Section</th><th>Price</th></tr></thead>
                     <tbody>
                       {data.items.map((item) => (
-                        <tr key={item.slot_id}><td data-align="left">{item.label}</td><td>{item.slot_index}</td><td>{item.section_name}</td><td>{format_money(item.price_cents)}</td></tr>
+                        <tr key={item.slot_id}><td data-align="left">{seat_name(item.label)}</td><td>{item.section_name}</td><td>{format_money(item.price_cents)}</td></tr>
                       ))}
                     </tbody>
                   </table>
@@ -84,14 +84,14 @@ function Checkout() {
                     <SelectField label="Payment Method" value={method} onChange={set_method} options={METHODS} error={error} />
                   </div>
                   <Row justify="between" fill>
-                    <Button loading={busy === "cancel"} disabled={busy === "pay"} onClick={() => act("cancel")}>Cancel Hold</Button>
+                    <Button loading={busy === "cancel"} disabled={busy === "pay"} onClick={() => act("cancel")}>Cancel Reservation</Button>
                     <Button variant="primary" icon="check" loading={busy === "pay"} disabled={busy === "cancel"} onClick={() => act("pay")}>{`Pay ${format_money(data.total_cents)}`}</Button>
                   </Row>
                 </>
               ) : (
                 <>
                   <Banner kind={data.status === "paid" ? "success" : "warning"}>
-                    {data.status === "paid" ? "Payment complete. Your tickets are ready." : data.status === "expired" ? "The hold expired and the slots were released." : data.status === "refunded" ? "This order was refunded." : "This hold was cancelled."}
+                    {data.status === "paid" ? "Payment complete. Your tickets are ready." : data.status === "expired" ? "The reservation expired and the seats were released." : data.status === "refunded" ? "This order was refunded." : "This reservation was cancelled."}
                   </Banner>
                   <Row justify="between" fill>
                     <Link href={`/concerts/${data.concert_id}`} className="button button_secondary">Back To Concert</Link>

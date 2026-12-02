@@ -17,12 +17,11 @@ function row_name(row: number): string {
 interface SlotBoardProps {
   section: BoardSection;
   selected: Set<number>;
-  highlight_index: number | null;
   mode: "buyer" | "admin";
   onPick: (slot: BoardSlot) => void;
 }
 
-export function SlotBoard({ section, selected, highlight_index, mode, onPick }: SlotBoardProps) {
+export function SlotBoard({ section, selected, mode, onPick }: SlotBoardProps) {
   const rows = Array.from({ length: section.rows }, (_, row) => section.slots.filter((slot) => slot.row === row));
   return (
     <div className="board_scroll">
@@ -38,7 +37,7 @@ export function SlotBoard({ section, selected, highlight_index, mode, onPick }: 
             {slots.map((slot) => {
               const free = slot.status === "available";
               const clickable = mode === "admin" ? free || slot.status === "blocked" : free;
-              return <SlotCell key={slot.id} slot={slot} selected={selected.has(slot.id)} disabled={!clickable} highlighted={highlight_index === slot.index} onPick={() => onPick(slot)} />;
+              return <SlotCell key={slot.id} slot={slot} selected={selected.has(slot.id)} disabled={!clickable} onPick={() => onPick(slot)} />;
             })}
           </div>
         ))}

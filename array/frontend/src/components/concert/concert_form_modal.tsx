@@ -73,7 +73,7 @@ export function ConcertFormModal({ concert, onClose, onSaved }: Props) {
       </div>
       <DateTimeField label="Starts" value={starts} onChange={set_starts} error={errors.starts_at} />
       <div className="form_row">
-        <TextField label="Slots Per Order" type="number" min={1} max={10} value={max} onChange={set_max} error={errors.max_per_order} />
+        <TextField label="Seats Per Order" type="number" min={1} max={10} value={max} onChange={set_max} error={errors.max_per_order} />
         {concert && <SelectField label="Status" value={status} onChange={set_status} options={STATUS_OPTIONS} error={errors.status} />}
       </div>
       <TextAreaField label="Description" value={description} onChange={set_description} error={errors.description} maxLength={2000} />

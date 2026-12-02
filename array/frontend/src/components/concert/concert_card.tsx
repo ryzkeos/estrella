@@ -22,12 +22,12 @@ export function ConcertCard({ concert }: { concert: Concert }) {
         <p className="muted concert_card_line" title={concert.artist}>{concert.artist}</p>
         <p className="concert_card_line">{format_datetime(concert.starts_at)}</p>
         <p className="muted concert_card_line" title={`${concert.venue}, ${concert.city}`}>{concert.venue}, {concert.city}</p>
-        <div className="meter" role="img" aria-label={`${concert.available} of ${concert.capacity} slots free`}>
+        <div className="meter" role="img" aria-label={`${concert.available} of ${concert.capacity} seats available`}>
           <span className="meter_part meter_occupied" style={{ width: `${used}%` }} />
         </div>
         <p className="concert_card_foot">
-          <strong>{concert.capacity ? `From ${format_money(concert.min_price_cents)}` : "No slots yet"}</strong>
-          <span className="muted">{format_number(concert.available)} Of {format_number(concert.capacity)} Free</span>
+          <strong>{concert.capacity ? `From ${format_money(concert.min_price_cents)}` : "No seats yet"}</strong>
+          <span className="muted">{format_number(concert.available)} Seats Left</span>
         </p>
       </div>
     </Link>
