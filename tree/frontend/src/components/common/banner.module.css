@@ -1,0 +1,34 @@
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space_3);
+  padding: var(--space_3) var(--space_4);
+  border: var(--border_width) solid currentColor;
+  border-radius: var(--radius_md);
+}
+
+.text {
+  color: var(--text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.info {
+  color: var(--info);
+  background: var(--info_soft);
+}
+
+.success {
+  color: var(--success);
+  background: var(--success_soft);
+}
+
+.warning {
+  color: var(--warning);
+  background: var(--warning_soft);
+}
+
+.error {
+  color: var(--error);
+  background: var(--error_soft);
+}

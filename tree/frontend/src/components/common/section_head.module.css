@@ -1,0 +1,23 @@
+.section_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: var(--space_3);
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text_section);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note {
+  flex: none;
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+  white-space: nowrap;
+}

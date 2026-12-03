@@ -1,0 +1,101 @@
+.section {
+  display: grid;
+  gap: var(--space_4);
+  min-width: 0;
+}
+
+.drop {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space_2);
+  min-width: 0;
+  padding: var(--space_6) var(--space_4);
+  border: 2px dashed var(--border_strong);
+  border-radius: var(--radius_lg);
+  background: var(--surface);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.drop:hover,
+.drop[data-drag="true"] {
+  border-color: var(--accent);
+  background: var(--accent_soft);
+}
+
+.drop[data-busy="true"] {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.avatar_wrap {
+  position: relative;
+  display: inline-grid;
+  margin-bottom: var(--space_2);
+}
+
+.badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  aspect-ratio: 1 / 1;
+  border: 3px solid var(--surface_solid);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent_text);
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--overlay);
+}
+
+.spinner::after {
+  content: "";
+  width: 2rem;
+  aspect-ratio: 1 / 1;
+  border: 3px solid var(--accent_text);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.title {
+  max-width: 100%;
+  font-weight: 700;
+}
+
+.hint {
+  max-width: 100%;
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+}
+
+.error {
+  min-height: 1.25rem;
+  color: var(--error);
+  font-size: var(--text_caption);
+  line-height: 1.25;
+  text-align: center;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop {
+    transition: none;
+  }
+}

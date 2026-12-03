@@ -1,0 +1,36 @@
+.panel {
+  display: grid;
+  gap: var(--space_4);
+  min-width: 0;
+}
+
+.titles {
+  display: grid;
+  gap: var(--space_2);
+  min-width: 0;
+}
+
+.kind {
+  display: flex;
+  align-items: center;
+  gap: var(--space_2);
+}
+
+.name {
+  font-size: var(--text_title);
+  overflow-wrap: anywhere;
+}
+
+.text {
+  color: var(--text_muted);
+  overflow-wrap: anywhere;
+}
+
+.block {
+  display: grid;
+  gap: var(--space_2);
+}
+
+.label {
+  font-weight: 700;
+}

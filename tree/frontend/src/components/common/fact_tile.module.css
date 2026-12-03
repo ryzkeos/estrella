@@ -1,0 +1,41 @@
+.tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space_3);
+  min-width: 0;
+  padding: var(--space_3);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_md);
+  background: var(--surface);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius_sm);
+  background: var(--accent_soft);
+  color: var(--accent);
+}
+
+.body {
+  display: grid;
+  min-width: 0;
+}
+
+.label {
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.value {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

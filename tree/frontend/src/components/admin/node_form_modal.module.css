@@ -1,0 +1,16 @@
+.form {
+  display: grid;
+  gap: var(--space_2);
+}
+
+.section {
+  display: grid;
+  gap: var(--space_1);
+}
+
+.section_title {
+  font-size: var(--text_body);
+  font-family: var(--font_sans);
+  font-weight: 700;
+  color: var(--text_muted);
+}
