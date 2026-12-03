@@ -97,7 +97,7 @@ export function PhotoSection() {
             <Marquee text={format_text("Drag and drop or click to upload")} />
           </span>
           <span className={styles.hint}>
-            <Marquee text={format_text("Any photo works and is cropped to a square")} />
+            <Marquee text={format_text("Your photo is cropped to a square")} />
           </span>
         </div>
         <Row>
