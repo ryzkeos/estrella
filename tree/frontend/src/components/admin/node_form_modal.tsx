@@ -168,7 +168,7 @@ export function NodeFormModal({ open, mode, parent, node, index, on_close, on_sa
     >
       <form id="node_form" method="post" className={styles.form} onSubmit={on_submit} noValidate>
         {form_error ? <Banner tone="error">{form_error}</Banner> : null}
-        <TextField label={is_pack ? "Pack Size (For Example 500 g)" : `${kind} Name`} value={values.name} maxLength={120} onChange={change("name")} error={errors.name} />
+        <TextField label={is_pack ? "Pack Size (Example 500 g)" : `${kind} Name`} value={values.name} maxLength={120} onChange={change("name")} error={errors.name} />
         {level === 2 ? (
           <SelectField label="Icon" value={values.icon} onChange={change("icon")} options={CATEGORY_ICONS} />
         ) : null}
