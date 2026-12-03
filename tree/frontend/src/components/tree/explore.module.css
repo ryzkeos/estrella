@@ -1,0 +1,5 @@
+.stack {
+  display: grid;
+  gap: var(--space_4);
+  min-width: 0;
+}

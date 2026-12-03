@@ -1,0 +1,84 @@
+.root {
+  display: grid;
+  min-width: 0;
+}
+
+.box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.control {
+  width: 100%;
+  min-height: var(--control_height);
+  padding: 0 2.75rem 0 var(--space_4);
+  appearance: none;
+  -webkit-appearance: none;
+  border: var(--border_width) solid var(--border_strong);
+  border-radius: var(--radius_md);
+  background: var(--field_bg);
+  color: var(--text);
+  text-overflow: ellipsis;
+}
+
+.control:hover {
+  border-color: var(--text_muted);
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.control:disabled {
+  opacity: 0.6;
+}
+
+.invalid .control {
+  border-color: var(--error);
+}
+
+.label {
+  position: absolute;
+  left: var(--space_3);
+  top: 0;
+  max-width: calc(100% - 4rem);
+  padding: 0 var(--space_1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text_muted);
+  background: var(--label_bg, var(--surface_solid));
+  font-size: var(--text_caption);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.control:focus + .label {
+  color: var(--accent);
+}
+
+.chevron {
+  position: absolute;
+  right: var(--space_3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text_muted);
+  pointer-events: none;
+}
+
+.error_slot {
+  min-height: 1.25rem;
+  padding: 0.125rem var(--space_1) 0;
+  color: var(--error);
+  font-size: var(--text_caption);
+  line-height: 1.25;
+}
+
+.compact .control {
+  min-height: 2.5rem;
+  padding-left: var(--space_3);
+  font-weight: 600;
+}

@@ -1,0 +1,34 @@
+.page_head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space_3) var(--space_4);
+}
+
+.titles {
+  flex: 1 1 14rem;
+  min-width: 0;
+  display: grid;
+  gap: var(--space_1);
+}
+
+.title {
+  font-size: var(--text_title);
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  color: var(--text_muted);
+}
+
+.actions {
+  min-width: 0;
+  margin-left: auto;
+}
+
+@media (max-width: 40rem) {
+  .actions {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+}
