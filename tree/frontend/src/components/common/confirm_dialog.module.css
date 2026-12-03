@@ -1,0 +1,4 @@
+.message {
+  color: var(--text_muted);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,33 @@
+.empty_state {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space_3);
+  min-height: 14rem;
+  padding: var(--space_8) var(--space_4);
+  text-align: center;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--accent_soft);
+  color: var(--accent);
+}
+
+.error .badge {
+  background: var(--error_soft);
+  color: var(--error);
+}
+
+.title {
+  font-size: var(--text_section);
+}
+
+.body {
+  max-width: 32rem;
+  color: var(--text_muted);
+}

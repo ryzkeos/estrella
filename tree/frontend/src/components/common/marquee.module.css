@@ -1,0 +1,48 @@
+.marquee {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sliding {
+  mask-image: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+}
+
+.inner {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.sliding .inner {
+  padding-inline: 1rem;
+  animation: slide var(--marquee_time, 8s) ease-in-out infinite;
+}
+
+@keyframes slide {
+  0%,
+  15% {
+    transform: translateX(0);
+  }
+  50%,
+  65% {
+    transform: translateX(calc(var(--marquee_distance, 0px) * -1));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sliding {
+    mask-image: none;
+  }
+
+  .sliding .inner {
+    animation: none !important;
+    display: block;
+    padding-inline: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

@@ -1,0 +1,89 @@
+.scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: var(--space_2);
+}
+
+.canvas {
+  position: relative;
+  margin: 0 auto;
+}
+
+.edges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--border_strong);
+  stroke-width: 1.5;
+}
+
+.edge_active {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.head {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 2rem;
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--space_2);
+  padding: 0 var(--space_3);
+  border: var(--border_width) solid var(--border_strong);
+  border-radius: var(--radius_md);
+  background: var(--surface_solid);
+  text-align: left;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.node:hover {
+  background: var(--surface_hover);
+}
+
+.on_path {
+  border-color: var(--accent);
+  background: var(--accent_soft);
+}
+
+.selected,
+.selected:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent_text);
+}
+
+.icon {
+  flex: none;
+}
+
+.name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.meta {
+  flex: none;
+  font-size: var(--text_caption);
+  opacity: 0.8;
+}

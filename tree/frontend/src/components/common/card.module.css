@@ -1,0 +1,23 @@
+.card {
+  --label_bg: var(--surface_solid);
+  min-width: 0;
+  padding: var(--space_6);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_lg);
+  background: var(--surface_solid);
+}
+
+.flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 40rem) {
+  .card {
+    padding: var(--space_4);
+  }
+
+  .flush {
+    padding: 0;
+  }
+}

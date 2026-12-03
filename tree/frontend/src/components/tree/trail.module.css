@@ -1,0 +1,31 @@
+.trail {
+  display: flex;
+  align-items: center;
+  gap: var(--space_1);
+  overflow-x: auto;
+  color: var(--text_muted);
+}
+
+.item {
+  flex: none;
+  max-width: 14rem;
+  min-height: 2rem;
+  padding: 0 var(--space_2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius_sm);
+  background: transparent;
+  color: var(--text_muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item:hover:not(:disabled) {
+  background: var(--surface_hover);
+  color: var(--text);
+}
+
+.current {
+  color: var(--text);
+  font-weight: 700;
+}

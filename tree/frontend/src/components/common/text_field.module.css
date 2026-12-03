@@ -1,0 +1,131 @@
+.root {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+
+.box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.control {
+  position: relative;
+  width: 100%;
+  min-height: var(--control_height);
+  padding: 0 var(--space_4);
+  border: var(--border_width) solid var(--border_strong);
+  border-radius: var(--radius_md);
+  background: var(--field_bg);
+  color: var(--text);
+  font-size: var(--text_body);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+textarea.control {
+  min-height: 6rem;
+  padding-top: var(--space_3);
+  padding-bottom: var(--space_3);
+  resize: vertical;
+  line-height: var(--line_body);
+}
+
+.has_trailing .control {
+  padding-right: 3rem;
+}
+
+.has_two_trailing .control {
+  padding-right: 5.5rem;
+}
+
+.control:hover {
+  border-color: var(--text_muted);
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.invalid .control {
+  border-color: var(--error);
+  box-shadow: none;
+}
+
+.invalid .control:focus {
+  box-shadow: 0 0 0 1px var(--error);
+}
+
+.control:disabled {
+  opacity: 0.6;
+}
+
+.label {
+  position: absolute;
+  left: var(--space_3);
+  top: 50%;
+  max-width: calc(100% - 2rem);
+  padding: 0 var(--space_1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text_muted);
+  background: transparent;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: top 0.15s, font-size 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.multiline .label {
+  top: var(--space_4);
+}
+
+.control:focus + .label,
+.control:not(:placeholder-shown) + .label,
+.control[data-float="true"] + .label {
+  top: 0;
+  transform: translateY(-50%);
+  font-size: var(--text_caption);
+  background: var(--label_bg, var(--surface_solid));
+}
+
+.control:focus + .label {
+  color: var(--accent);
+}
+
+.invalid .control + .label {
+  color: var(--error);
+}
+
+.trailing {
+  position: absolute;
+  right: var(--space_1);
+  top: 50%;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+}
+
+.multiline .trailing {
+  top: var(--space_2);
+  transform: none;
+}
+
+.static_icon {
+  position: absolute;
+  right: var(--space_3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text_muted);
+  pointer-events: none;
+}
+
+.error_slot {
+  min-height: 1.25rem;
+  padding: 0.125rem var(--space_1) 0;
+  color: var(--error);
+  font-size: var(--text_caption);
+  line-height: 1.25;
+}

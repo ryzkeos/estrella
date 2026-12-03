@@ -1,0 +1,63 @@
+.wrapper {
+  max-width: 100%;
+  max-height: 34rem;
+  overflow: auto;
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_md);
+  background: var(--surface_solid);
+}
+
+.wrapper table {
+  width: 100%;
+  min-width: 44rem;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.wrapper th,
+.wrapper td {
+  padding: var(--space_3) var(--space_4);
+  border-bottom: var(--border_width) solid var(--border);
+  white-space: nowrap;
+  height: 3.25rem;
+}
+
+.wrapper thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface_raised);
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+  font-weight: 700;
+  text-align: left;
+}
+
+.wrapper tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.wrapper tbody tr:hover td {
+  background: var(--surface_hover);
+}
+
+.wrapper [data-align="center"] {
+  text-align: center;
+}
+
+.wrapper [data-align="left"] {
+  text-align: left;
+}
+
+.cell {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.truncate {
+  max-width: none;
+}

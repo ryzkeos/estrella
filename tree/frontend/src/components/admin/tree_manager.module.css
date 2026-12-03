@@ -1,0 +1,33 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space_4);
+  align-items: stretch;
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr);
+  }
+}
+
+.scroll {
+  max-height: 38rem;
+  overflow: auto;
+}
+
+.stack {
+  display: grid;
+  gap: var(--space_4);
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--text_title);
+  overflow-wrap: anywhere;
+}
+
+.text {
+  color: var(--text_muted);
+  overflow-wrap: anywhere;
+}

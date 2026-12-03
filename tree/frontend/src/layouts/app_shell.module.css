@@ -1,0 +1,67 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.header {
+  position: relative;
+  z-index: var(--z_header);
+  flex: none;
+  border-bottom: var(--border_width) solid var(--border);
+  background: var(--header_bg);
+  backdrop-filter: blur(0.75rem);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space_3);
+  max-width: var(--page_width);
+  min-height: var(--header_height);
+  margin: 0 auto;
+  padding: var(--space_2) var(--space_4);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space_2);
+}
+
+.nav_row {
+  max-width: var(--page_width);
+  margin: 0 auto;
+  padding: 0 var(--space_4);
+}
+
+.scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.main {
+  display: grid;
+  gap: var(--space_6);
+  max-width: var(--page_width);
+  margin: 0 auto;
+  padding: var(--space_6) var(--space_4) var(--space_8);
+}
+
+.main > * {
+  min-width: 0;
+}
+
+.boot {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--space_4);
+}
+
+.boot_inner {
+  width: min(100%, 24rem);
+}
