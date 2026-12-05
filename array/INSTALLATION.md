@@ -22,7 +22,7 @@ npm run seed
 npm run dev
 ```
 
-- The backend runs on http://localhost:4022 by default.
+- The backend runs on http://localhost:4050 by default.
 - `npm run seed` creates the admin account. The defaults are John Ruenz, admin@local.com and admin777, and they can be changed with `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `.env`.
 - `npm run seed:info` loads the mock information: concerts, sections, slots, a staff account, buyer accounts, orders and tickets.
 - `npm run seed:reset` wipes the whole database. Run `npm run seed` after it to create the admin again.
@@ -39,7 +39,7 @@ cp .env.example .env
 npm run dev
 ```
 
-- The frontend runs on http://localhost:6022 by default.
+- The frontend runs on http://localhost:6050 by default.
 - It proxies `/api` to the backend, so `API_TARGET` in `.env` must point to the backend port.
 - Both ports can be changed with `PORT` in each `.env` file.
 

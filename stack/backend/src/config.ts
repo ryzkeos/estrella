@@ -24,7 +24,7 @@ const admin_password = process.env.ADMIN_PASSWORD || 'admin777';
 if (admin_password.length < 8) throw new Error('ADMIN_PASSWORD must be at least 8 characters');
 
 export const config = {
-  port: Number(process.env.PORT ?? 4025),
+  port: Number(process.env.PORT ?? 4054),
   host: (process.env.HOST ?? '0.0.0.0').trim(),
   cors_origins: (process.env.CORS_ORIGINS ?? '')
     .split(',')

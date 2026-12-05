@@ -14,7 +14,7 @@ The browse path goes from Categories to a category with its brands and its expir
 
 The database starts empty. In the backend folder, `npm run seed` creates the admin account (admin@local.com, admin777, John Ruenz by default), `npm run seed:info` loads the sample data and `npm run seed:reset` deletes everything. The sample data has five categories, nine brands, twenty-two products and about sixty batches. The brands and products are made up, and the expiry dates are set relative to the day you seed, so some batches are already expired or close to expiry.
 
-The backend listens on 0.0.0.0:4025 and the frontend on 0.0.0.0:6025, and the frontend proxies the api and the uploads to the backend. Private network origins are allowed by default and can be turned off in production. Uploaded pictures are saved beside the database and only images uploaded through the app are accepted.
+The backend listens on 0.0.0.0:4054 and the frontend on 0.0.0.0:6054, and the frontend proxies the api and the uploads to the backend. Private network origins are allowed by default and can be turned off in production. Uploaded pictures are saved beside the database and only images uploaded through the app are accepted.
 
 ## Installation
 
@@ -37,7 +37,7 @@ npm run dev
 
 ## Usage
 
-- Open http://localhost:6025 and press Start.
+- Open http://localhost:6054 and press Start.
 - Log in as the admin to see the add, edit and delete buttons. Sign up to create a user account.
 - Open Expiry Watch in the header and pick 7, 30 or 90 days, or one category.
 - `SESSION_SECRET` is optional. When it is empty the backend creates one in `backend/data/session_secret`.

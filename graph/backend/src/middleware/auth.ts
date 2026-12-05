@@ -11,7 +11,7 @@ export function extractRequestToken(req: Request): string | null {
   if (headerToken) return headerToken;
 
   const cookies = (req as Request & { cookies?: Record<string, string | undefined> }).cookies;
-  const cookieToken = cookies?.token;
+  const cookieToken = cookies?.estrella_graph_token;
   return cookieToken ? cookieToken : null;
 }
 

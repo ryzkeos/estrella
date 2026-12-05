@@ -19,7 +19,7 @@ npm run seed:info
 npm run dev
 ```
 
-The api runs on http://localhost:4031.
+The api runs on http://localhost:4051.
 
 ## Frontend
 
@@ -29,7 +29,7 @@ npm install
 npm run dev
 ```
 
-The app runs on http://localhost:6031 and proxies `/api` and `/uploads` to the backend.
+The app runs on http://localhost:6051 and proxies `/api` and `/uploads` to the backend.
 
 ## Useful commands
 

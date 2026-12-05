@@ -8,7 +8,7 @@ function read_secret(): string {
 }
 
 export const ENV = {
-  port: Number(process.env.PORT ?? 4022),
+  port: Number(process.env.PORT ?? 4050),
   host: process.env.HOST ?? "0.0.0.0",
   database_path: process.env.DATABASE_PATH ?? "./data/slot_stage.sqlite",
   jwt_secret: read_secret(),

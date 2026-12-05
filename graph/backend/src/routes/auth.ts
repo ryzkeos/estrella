@@ -18,7 +18,7 @@ const name = z.string().trim().min(2, 'Name must be at least 2 characters').max(
 
 function set_session(res: Response, user: UserRow) {
   const token = generateToken({ id: user.id, email: user.email, name: user.name, role: user.role });
-  res.cookie('token', token, {
+  res.cookie('estrella_graph_token', token, {
     httpOnly: true,
     sameSite: 'lax',
     secure: config.nodeEnv === 'production',
@@ -51,7 +51,7 @@ router.post('/login', validateBody(z.object({ email, password: z.string().min(1)
 });
 
 router.post('/logout', (_req, res) => {
-  res.clearCookie('token', { httpOnly: true, sameSite: 'lax', secure: config.nodeEnv === 'production', path: '/' });
+  res.clearCookie('estrella_graph_token', { httpOnly: true, sameSite: 'lax', secure: config.nodeEnv === 'production', path: '/' });
   res.json({ ok: true });
 });
 
