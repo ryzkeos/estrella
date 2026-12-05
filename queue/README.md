@@ -22,7 +22,7 @@ The transaction decides which counters can take the customer, and how busy a cou
 4. Press Complete when the transaction is done, or No Show if the customer is away.
 5. Log in as the admin to manage counters, services and users and to read the totals.
 
-Setup, seed commands and ports are in [INSTALLATION.md](INSTALLATION.md).
+Setup, seed commands and ports are in [INSTALLATION.md](../docs/queue/INSTALLATION.md).
 
 ## Credits
 

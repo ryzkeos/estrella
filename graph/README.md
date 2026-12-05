@@ -18,7 +18,7 @@ Admins can manage stores (details, hours, location, cover image), products and s
 
 ## Installation
 
-See [INSTALLATION.md](INSTALLATION.md).
+See [INSTALLATION.md](../docs/graph/INSTALLATION.md).
 
 ## Usage
 

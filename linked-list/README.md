@@ -21,7 +21,7 @@ Nothing in the app hides that structure. The editor shows slides as a chain of n
 4. Use Move Earlier, Move Later and Reverse List, and watch the Pointer Log.
 5. Open Memory to see the pointers, or Present to run the show.
 
-Setup, seed commands and ports are in [INSTALLATION.md](INSTALLATION.md).
+Setup, seed commands and ports are in [INSTALLATION.md](../docs/linked-list/INSTALLATION.md).
 
 ## Credits
 

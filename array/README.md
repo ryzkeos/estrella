@@ -12,7 +12,7 @@ The admin runs the system. The admin creates concerts, uploads the poster, build
 
 The site has three roles, which are admin, staff and buyer. Anyone can browse the concerts and look at the boards, and an account is needed to take slots. Every account has a profile page with an editable name, email and phone, a password change and a photo with a crop dialog. The login page shows a stage with seats being taken.
 
-The database starts empty. `npm run seed` creates the admin account, `npm run seed:info` loads the mock concerts, sections, buyers, orders and tickets, and `npm run seed:reset` wipes everything. The setup steps are in `INSTALLATION.md`.
+The database starts empty. `npm run seed` creates the admin account, `npm run seed:info` loads the mock concerts, sections, buyers, orders and tickets, and `npm run seed:reset` wipes everything. The setup steps are in `../docs/array/INSTALLATION.md`.
 
 ## Credits
 
