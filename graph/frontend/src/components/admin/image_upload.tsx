@@ -43,7 +43,7 @@ export function ImageUpload({ current_url, file, removed, on_file, on_remove, er
         <input ref={input} id="store_image" type="file" accept={TYPES.join(',')} className="visually-hidden" onChange={event => { choose(event.target.files?.[0]); event.target.value = ''; }} />
         <button type="button" className="btn btn-outline btn-sm" onClick={() => input.current?.click()}>
           <UploadCloud size={16} aria-hidden="true" />
-          {shown ? 'Replace image' : 'Upload image'}
+          {shown ? 'Replace Image' : 'Upload Image'}
         </button>
         {(shown || file) && (
           <button
@@ -56,7 +56,7 @@ export function ImageUpload({ current_url, file, removed, on_file, on_remove, er
             }}
           >
             <Trash2 size={16} aria-hidden="true" />
-            {file ? 'Discard new image' : 'Remove image'}
+            {file ? 'Discard New Image' : 'Remove Image'}
           </button>
         )}
         <p className={`field-message ${message ? 'field-error' : ''}`} role={message ? 'alert' : undefined}>

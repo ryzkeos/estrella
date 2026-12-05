@@ -80,7 +80,7 @@ export interface DisplayCounter {
 export interface DisplayData {
   date: string;
   counters: DisplayCounter[];
-  recent: { number: string; called_at: string; recall_count: number; counter_number: number; counter_name: string }[];
+  recent: { number: string; called_at: string; recall_count: number; counter_number: number; counter_name: string; service_name: string }[];
   totals: { issued: number; waiting: number; serving: number; done: number; skipped: number; cancelled: number };
 }
 

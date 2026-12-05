@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, BadgeCheck, Clock, Crosshair, Globe, Heart, MapPin, MessageSquare, Phone, Route, Search, ShoppingBag, Snowflake, Store as StoreIcon, Trash2, Truck } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, Clock, Globe, Heart, MapPin, MessageSquare, Phone, Route, Search, ShoppingBag, Snowflake, Store as StoreIcon, Trash2, Truck } from 'lucide-react';
 import { use_auth } from '../context/auth_context';
 import { use_toast } from '../context/toast_context';
 import { ApiError, error_message, http, query_string } from '../lib/api';
@@ -9,6 +9,7 @@ import { use_document_title } from '../lib/hooks';
 import { use_origin } from '../lib/origin';
 import type { Marker, Optimize, Product, Review, RouteResult, Store, TravelMode } from '../lib/types';
 import { SiteFooter } from '../components/layout/app_shell';
+import { OriginPanel } from '../components/stores/origin_panel';
 import { RoutePanel } from '../components/stores/route_panel';
 import { StoreMap } from '../components/stores/store_map';
 import { Banner, EmptyState, ErrorState, Skeleton, Spinner } from '../components/ui/feedback';
@@ -56,10 +57,10 @@ function ProductsSection({ store }: { store: Store }) {
 
   return (
     <section className="card card-pad store-section" aria-labelledby="products_title">
-      <h2 id="products_title">Frozen products</h2>
+      <h2 id="products_title">Frozen Products</h2>
       <div className="store-section-filters">
         <TextField label="Search this store's products" type="search" value={text} onChange={event => set_text(event.target.value)} maxLength={80} adornment={<Search size={18} className="field-icon" aria-hidden="true" />} />
-        <div className="chip-scroller" role="group" aria-label="Product categories">
+        <div className="chip-scroller" role="group" aria-label="Product Categories">
           <button type="button" className="chip" aria-pressed={category === ''} onClick={() => set_category('')}>
             All
           </button>
@@ -70,9 +71,9 @@ function ProductsSection({ store }: { store: Store }) {
             </button>
           ))}
         </div>
-        <div className="chip-scroller" role="group" aria-label="Product filters">
+        <div className="chip-scroller" role="group" aria-label="Product Filters">
           <button type="button" className="chip" aria-pressed={in_stock} onClick={() => set_in_stock(value => !value)}>
-            In stock only
+            In Stock Only
           </button>
           {dietary.map(item => (
             <button key={item} type="button" className="chip" aria-pressed={tag.includes(item)} onClick={() => set_tag(current => (current.includes(item) ? current.filter(value => value !== item) : [...current, item]))}>
@@ -91,7 +92,7 @@ function ProductsSection({ store }: { store: Store }) {
           ))}
         </div>
       ) : products.length === 0 ? (
-        <EmptyState icon={<ShoppingBag size={52} strokeWidth={1.5} />} title="No products found" message="This store has no products that match these filters." />
+        <EmptyState icon={<ShoppingBag size={52} strokeWidth={1.5} />} title="No Products Found" message="This store has no products that match these filters." />
       ) : (
         groups.map(([name, items]) => (
           <div key={name} className="product-group">
@@ -114,7 +115,7 @@ function ProductsSection({ store }: { store: Store }) {
                   </div>
                   <div className="product-price">
                     <strong>{format_price(product.price, product.currency)}</strong>
-                    <span className={product.inStock ? 'product-stock' : 'product-stock product-stock-out'}>{product.inStock ? 'In stock' : 'Out of stock'}</span>
+                    <span className={product.inStock ? 'product-stock' : 'product-stock product-stock-out'}>{product.inStock ? 'In Stock' : 'Out of Stock'}</span>
                   </div>
                 </li>
               ))}
@@ -174,7 +175,7 @@ function ReviewsSection({ store, on_changed }: { store: Store; on_changed: () =>
   };
 
   const remove = async () => {
-    if (!(await confirm({ title: 'Delete your review?', message: 'Your rating and comment will be removed.', confirm_label: 'Delete review', danger: true }))) return;
+    if (!(await confirm({ title: 'Delete Your Review?', message: 'Your rating and comment will be removed.', confirm_label: 'Delete Review', danger: true }))) return;
     try {
       await http.delete(`/stores/${store.id}/reviews/mine`);
       set_rating(0);
@@ -199,7 +200,7 @@ function ReviewsSection({ store, on_changed }: { store: Store; on_changed: () =>
           <Stars value={store.averageRating} />
           <span>{store.reviewCount} {store.reviewCount === 1 ? 'review' : 'reviews'}</span>
         </div>
-        <ul className="rating-bars" aria-label="Rating breakdown">
+        <ul className="rating-bars" aria-label="Rating Breakdown">
           {[5, 4, 3, 2, 1].map(star => (
             <li key={star}>
               <span>{star} star</span>
@@ -212,10 +213,10 @@ function ReviewsSection({ store, on_changed }: { store: Store; on_changed: () =>
 
       {user ? (
         <form onSubmit={submit} noValidate className="review-form">
-          <h3>{mine ? 'Your review' : 'Write a review'}</h3>
+          <h3>{mine ? 'Your Review' : 'Write a Review'}</h3>
           <StarInput value={rating} on_change={set_rating} />
           {rating_error && <p className="field-message field-error" role="alert">{rating_error}</p>}
-          <TextArea label="Comment (optional)" value={comment} onChange={event => set_comment(event.target.value)} maxLength={600} />
+          <TextArea label="Comment (Optional)" value={comment} onChange={event => set_comment(event.target.value)} maxLength={600} />
           <div className="form-actions">
             {mine && (
               <button type="button" className="btn btn-danger-outline" onClick={remove}>
@@ -225,12 +226,12 @@ function ReviewsSection({ store, on_changed }: { store: Store; on_changed: () =>
             )}
             <button type="submit" className="btn btn-primary" disabled={saving}>
               {saving && <Spinner label="Saving" />}
-              {mine ? 'Update review' : 'Post review'}
+              {mine ? 'Update Review' : 'Post Review'}
             </button>
           </div>
         </form>
       ) : (
-        <Banner action={<Link to="/login" className="btn btn-outline btn-sm">Sign in</Link>}>Sign in to rate this store.</Banner>
+        <Banner action={<Link to="/login" className="btn btn-outline btn-sm">Sign In</Link>}>Sign in to rate this store.</Banner>
       )}
 
       {error ? (
@@ -238,7 +239,7 @@ function ReviewsSection({ store, on_changed }: { store: Store; on_changed: () =>
       ) : !reviews ? (
         <Skeleton height="5rem" />
       ) : reviews.length === 0 ? (
-        <EmptyState icon={<MessageSquare size={52} strokeWidth={1.5} />} title="No reviews yet" message="Be the first to share how this store was." />
+        <EmptyState icon={<MessageSquare size={52} strokeWidth={1.5} />} title="No Reviews Yet" message="Be the first to share how this store was." />
       ) : (
         <ul className="review-list">
           {reviews.map(review => (
@@ -248,7 +249,7 @@ function ReviewsSection({ store, on_changed }: { store: Store; on_changed: () =>
                   <strong>{review.userName}</strong>
                   <span className="review-date">{format_date(review.createdAt)}</span>
                 </div>
-                <p className={review.comment ? '' : 'review-empty'}>{review.comment || 'No comment'}</p>
+                <p className={review.comment ? '' : 'review-empty'}>{review.comment || 'No Comment'}</p>
               </div>
               <div className="review-rating"><Stars value={review.rating} size={16} /></div>
             </li>
@@ -264,7 +265,7 @@ export function StorePage() {
   const navigate = useNavigate();
   const { user } = use_auth();
   const toast = use_toast();
-  const { origin, locating, from_gps, from_map } = use_origin();
+  const { origin, locating, from_gps, from_map, clear } = use_origin();
   const [store, set_store] = useState<Store | null>(null);
   const [error, set_error] = useState<{ message: string; not_found: boolean } | null>(null);
   const [attempt, set_attempt] = useState(0);
@@ -314,7 +315,7 @@ export function StorePage() {
       <>
         <div className="container page">
           {error.not_found ? (
-            <EmptyState icon={<StoreIcon size={52} strokeWidth={1.5} />} title="Store not found" message="This store may have been removed or hidden." action={<Link to="/" className="btn btn-primary">Back to all stores</Link>} />
+            <EmptyState icon={<StoreIcon size={52} strokeWidth={1.5} />} title="Store Not Found" message="This store may have been removed or hidden." action={<Link to="/" className="btn btn-primary">Back to All Stores</Link>} />
           ) : (
             <ErrorState message={error.message} on_retry={() => set_attempt(value => value + 1)} />
           )}
@@ -341,7 +342,7 @@ export function StorePage() {
       <div className="container page store-page">
         <Link to="/" className="back-link">
           <ArrowLeft size={16} aria-hidden="true" />
-          All stores
+          All Stores
         </Link>
 
         <header className="store-hero card">
@@ -350,12 +351,12 @@ export function StorePage() {
             <div className="store-hero-badges">
               <span className="badge badge-info"><StoreTypeIcon type={store.storeType} size={12} />{STORE_TYPE_LABELS[store.storeType]}</span>
               {store.isVerified && <span className="badge badge-success"><BadgeCheck size={12} aria-hidden="true" />Verified</span>}
-              {store.coldChain && <span className="badge badge-info"><Snowflake size={12} aria-hidden="true" />Cold chain</span>}
-              {!store.isActive && <span className="badge badge-error">Hidden from buyers</span>}
+              {store.coldChain && <span className="badge badge-info"><Snowflake size={12} aria-hidden="true" />Cold Chain</span>}
+              {!store.isActive && <span className="badge badge-error">Hidden from Buyers</span>}
             </div>
             <h1 className="store-title">{store.name}</h1>
             <div className="store-hero-meta">
-              <span className="store-card-rating"><Stars value={store.averageRating} /> {store.reviewCount === 0 ? 'No ratings yet' : `${store.averageRating.toFixed(1)} (${store.reviewCount})`}</span>
+              <span className="store-card-rating"><Stars value={store.averageRating} /> {store.reviewCount === 0 ? 'No Ratings Yet' : `${store.averageRating.toFixed(1)} (${store.reviewCount})`}</span>
               <span className={`open-state ${store.isOpen ? 'open-state-open' : 'open-state-closed'}`}><span className="open-dot" aria-hidden="true" />{store.openLabel}</span>
               <span className="store-hero-price">{PRICE_LABELS[store.priceLevel]} prices</span>
             </div>
@@ -364,11 +365,11 @@ export function StorePage() {
             <div className="store-hero-actions">
               <button type="button" className="btn btn-route" onClick={() => { set_show_route(true); window.setTimeout(() => document.getElementById('directions')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }}>
                 <Route size={18} aria-hidden="true" />
-                Get directions
+                Get Directions
               </button>
               <button type="button" className="btn btn-outline" aria-pressed={Boolean(store.isFavorite)} onClick={toggle_favorite}>
                 <Heart size={18} aria-hidden="true" fill={store.isFavorite ? 'currentColor' : 'none'} />
-                {store.isFavorite ? 'Saved' : 'Save store'}
+                {store.isFavorite ? 'Saved' : 'Save Store'}
               </button>
               {store.phone && (
                 <a className="btn btn-outline" href={`tel:${store.phone.replace(/[^+\d]/g, '')}`}>
@@ -390,21 +391,18 @@ export function StorePage() {
           <div className="store-main">
             <section id="directions" className="card card-pad store-section" aria-labelledby="directions_title">
               <h2 id="directions_title">Directions</h2>
-              {!origin ? (
-                <div className="origin-empty origin-empty-wide">
-                  <button type="button" className="btn btn-route" onClick={() => { from_gps(); set_show_route(true); }} disabled={locating}>
-                    {locating ? <Spinner label="Locating" /> : <Crosshair size={18} aria-hidden="true" />}
-                    {locating ? 'Locating' : 'Use my location'}
-                  </button>
-                  <div className="origin-or" role="separator" aria-label="or"><span>or</span></div>
-                  <p className="origin-hint">Click the map to set your location</p>
-                </div>
-              ) : null}
+              <OriginPanel
+                origin={origin}
+                locating={locating}
+                on_locate={() => { from_gps(); set_show_route(true); }}
+                on_pick={() => document.querySelector('.store-map-frame')?.scrollIntoView({ block: 'center', behavior: 'smooth' })}
+                on_clear={clear}
+              />
               {(show_route || origin) && origin && (
                 <RoutePanel store_id={store.id} origin={origin} mode={mode} optimize={optimize} on_mode={set_mode} on_optimize={set_optimize} on_route={set_route} />
               )}
               <div className="store-map-frame">
-                <StoreMap markers={markers} selected_id={store.id} origin={origin} route={route} on_pick_origin={from_map} fit_key={store.id} default_center={[store.coordinates.lat, store.coordinates.lng]} label={`Map showing ${store.name}. Click to set your starting point.`} scroll_zoom={false} />
+                <StoreMap markers={markers} selected_id={store.id} origin={origin} route={route} on_pick_origin={from_map} fit_key={store.id} default_center={[store.coordinates.lat, store.coordinates.lng]} label={`Map Showing ${store.name}`} scroll_zoom={false} />
               </div>
             </section>
             <ProductsSection store={store} />
@@ -413,7 +411,7 @@ export function StorePage() {
 
           <aside className="store-side">
             <section className="card card-pad">
-              <h2 className="side-title"><Clock size={18} aria-hidden="true" />Opening hours</h2>
+              <h2 className="side-title"><Clock size={18} aria-hidden="true" />Opening Hours</h2>
               <ul className="hours-table">
                 {DAY_KEYS.map(day => (
                   <li key={day} className={day === today ? 'hours-today' : ''}>
@@ -424,17 +422,17 @@ export function StorePage() {
               </ul>
             </section>
             <section className="card card-pad">
-              <h2 className="side-title">Good to know</h2>
+              <h2 className="side-title">Good to Know</h2>
               <ul className="facts-list">
-                <li><Truck size={16} aria-hidden="true" />{store.offersDelivery ? 'Offers delivery' : 'No delivery'}</li>
-                <li><ShoppingBag size={16} aria-hidden="true" />{store.offersPickup ? 'Pickup available' : 'No pickup'}</li>
-                <li><Snowflake size={16} aria-hidden="true" />{store.coldChain ? 'Cold chain kept from supplier to shelf' : 'Cold chain not confirmed'}</li>
+                <li><Truck size={16} aria-hidden="true" />{store.offersDelivery ? 'Offers Delivery' : 'No Delivery'}</li>
+                <li><ShoppingBag size={16} aria-hidden="true" />{store.offersPickup ? 'Pickup Available' : 'No Pickup'}</li>
+                <li><Snowflake size={16} aria-hidden="true" />{store.coldChain ? 'Cold chain kept from supplier to shelf' : 'Cold Chain Not Confirmed'}</li>
                 <li><StoreIcon size={16} aria-hidden="true" />{store.productCount ?? 0} frozen products listed</li>
               </ul>
             </section>
             {nearby.length > 0 && (
               <section className="card card-pad">
-                <h2 className="side-title">Other stores nearby</h2>
+                <h2 className="side-title">Other Stores Nearby</h2>
                 <ul className="nearby-list">
                   {nearby.map(item => (
                     <li key={item.id}>

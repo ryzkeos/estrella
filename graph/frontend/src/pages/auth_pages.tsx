@@ -10,7 +10,7 @@ import { TextField } from '../components/ui/field';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function PasswordField({ label, value, on_change, error, hint, autocomplete }: { label: string; value: string; on_change: (value: string) => void; error?: string; hint?: string; autocomplete: string }) {
+function PasswordField({ label, value, on_change, error, autocomplete }: { label: string; value: string; on_change: (value: string) => void; error?: string; autocomplete: string }) {
   const [visible, set_visible] = useState(false);
   return (
     <TextField
@@ -19,11 +19,10 @@ function PasswordField({ label, value, on_change, error, hint, autocomplete }: {
       value={value}
       onChange={event => on_change(event.target.value)}
       error={error}
-      hint={hint}
       autoComplete={autocomplete}
       maxLength={100}
       adornment={
-        <button type="button" className="icon-btn" aria-label={visible ? 'Hide password' : 'Show password'} aria-pressed={visible} onClick={() => set_visible(current => !current)}>
+        <button type="button" className="icon-btn" aria-label={visible ? 'Hide Password' : 'Show Password'} aria-pressed={visible} onClick={() => set_visible(current => !current)}>
           {visible ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
         </button>
       }
@@ -38,7 +37,7 @@ function AuthLayout({ title, subtitle, children, footer }: { title: string; subt
         <aside className="auth-art" aria-hidden="false">
           <GraphArt />
           <div className="auth-art-copy">
-            <h2>The shortest road to the coldest aisle</h2>
+            <h2>The Shortest Road to the Coldest Aisle</h2>
             <p>Cold Route ranks frozen food stores by the real road you will drive or walk.</p>
           </div>
         </aside>
@@ -54,7 +53,7 @@ function AuthLayout({ title, subtitle, children, footer }: { title: string; subt
 }
 
 export function LoginPage() {
-  use_document_title('Sign in');
+  use_document_title('Sign In');
   const { login } = use_auth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -86,14 +85,14 @@ export function LoginPage() {
   };
 
   return (
-    <AuthLayout title="Welcome back" subtitle="Sign in to save stores and leave reviews." footer={<>New here? <Link to="/register">Create an account</Link></>}>
+    <AuthLayout title="Welcome Back" subtitle="Sign in to save stores and leave reviews." footer={<>New here? <Link to="/register">Create an Account</Link></>}>
       <form onSubmit={submit} noValidate className="auth-form">
         {failure && <Banner kind="error">{failure}</Banner>}
         <TextField label="Email" type="email" value={email} onChange={event => set_email(event.target.value)} error={errors.email} autoComplete="email" maxLength={160} />
         <PasswordField label="Password" value={password} on_change={set_password} error={errors.password} autocomplete="current-password" />
         <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
           {busy && <Spinner label="Signing in" />}
-          Sign in
+          Sign In
         </button>
       </form>
     </AuthLayout>
@@ -101,7 +100,7 @@ export function LoginPage() {
 }
 
 export function RegisterPage() {
-  use_document_title('Create account');
+  use_document_title('Create Account');
   const { register } = use_auth();
   const navigate = useNavigate();
   const [name, set_name] = useState('');
@@ -135,15 +134,15 @@ export function RegisterPage() {
   };
 
   return (
-    <AuthLayout title="Create your account" subtitle="Save the stores you trust and rate what you buy." footer={<>Already have an account? <Link to="/login">Sign in</Link></>}>
+    <AuthLayout title="Create Your Account" subtitle="Save the stores you trust and rate what you buy." footer={<>Already have an account? <Link to="/login">Sign in</Link></>}>
       <form onSubmit={submit} noValidate className="auth-form">
         {failure && <Banner kind="error">{failure}</Banner>}
-        <TextField label="Full name" value={name} onChange={event => set_name(event.target.value)} error={errors.name} autoComplete="name" maxLength={80} />
+        <TextField label="Full Name" value={name} onChange={event => set_name(event.target.value)} error={errors.name} autoComplete="name" maxLength={80} />
         <TextField label="Email" type="email" value={email} onChange={event => set_email(event.target.value)} error={errors.email} autoComplete="email" maxLength={160} />
-        <PasswordField label="Password" value={password} on_change={set_password} error={errors.password} hint="At least 8 characters with upper and lower case letters and a number" autocomplete="new-password" />
+        <PasswordField label="Password" value={password} on_change={set_password} error={errors.password} autocomplete="new-password" />
         <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
-          {busy && <Spinner label="Creating account" />}
-          Create account
+          {busy && <Spinner label="Creating Account" />}
+          Create Account
         </button>
       </form>
     </AuthLayout>

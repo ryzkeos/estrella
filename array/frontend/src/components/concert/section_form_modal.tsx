@@ -51,8 +51,8 @@ export function SectionFormModal({ concert_id, section, onClose, onSaved }: Prop
         <TextField label="Rows" type="number" min={1} max={40} value={rows} onChange={set_rows} error={errors.rows} />
         <TextField label="Columns" type="number" min={1} max={40} value={cols} onChange={set_cols} error={errors.cols} />
       </div>
-      <TextField label="Price Per Slot (PHP)" type="number" step="0.01" min={0} value={price} onChange={set_price} error={errors.price_cents} />
-      <p className="muted array_formula">Array length = rows × columns = {format_number(length)} slots, indexes 0 to {Math.max(length - 1, 0)}</p>
+      <TextField label="Price Per Seat (PHP)" type="number" step="0.01" min={0} value={price} onChange={set_price} error={errors.price_cents} />
+      <p className="muted">Capacity: {format_number(length)} seats</p>
     </Modal>
   );
 }

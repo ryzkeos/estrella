@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CheckCircle2, FileJson, MapPinned } from 'lucide-react';
 import { AdminHeader } from '../../components/admin/page_header';
 import { use_load } from '../../components/admin/use_load';
-import { Banner, ErrorState, Skeleton, Spinner } from '../../components/ui/feedback';
+import { Banner, EmptyState, ErrorState, Skeleton, Spinner } from '../../components/ui/feedback';
 import { use_toast } from '../../context/toast_context';
 import { error_message, http } from '../../lib/api';
 import { format_number } from '../../lib/format';
@@ -16,7 +16,7 @@ interface ImportResult {
 }
 
 export default function MapDataPage() {
-  use_document_title('Map data');
+  use_document_title('Map Data');
   const toast = use_toast();
   const { data, loading, error, reload, set_data } = use_load(signal => http.get<GraphStatus>('/admin/map-data', signal), []);
   const [importing, set_importing] = useState(false);
@@ -38,12 +38,12 @@ export default function MapDataPage() {
   return (
     <>
       <AdminHeader
-        title="Map data"
+        title="Map Data"
         subtitle="The road network and shops behind every distance and route."
         actions={
           <button type="button" className="btn btn-primary" onClick={run_import} disabled={importing || (data !== null && data.folderFiles.length === 0)}>
             {importing ? <Spinner label="Importing" /> : <MapPinned size={18} aria-hidden="true" />}
-            {importing ? 'Importing' : 'Import and sync stores'}
+            {importing ? 'Importing' : 'Import and Sync Stores'}
           </button>
         }
       />
@@ -51,14 +51,14 @@ export default function MapDataPage() {
         <ErrorState message={error} on_retry={reload} />
       ) : (
         <div className="admin-grid">
-          <section className="card card-pad">
+          <section className="card card-pad admin-span">
             <h2 className="admin-section-title">Status</h2>
             {loading || !data ? (
               <Skeleton height="9rem" />
             ) : (
               <>
                 <p>
-                  <span className={`badge ${data.ready ? 'badge-success' : 'badge-error'}`}>{data.ready ? 'Road network ready' : 'No map data imported'}</span>
+                  <span className={`badge ${data.ready ? 'badge-success' : 'badge-error'}`}>{data.ready ? 'Road Network Ready' : 'No Map Data Imported'}</span>
                 </p>
                 <dl className="facts">
                   <div>
@@ -66,34 +66,20 @@ export default function MapDataPage() {
                     <dd>{format_number(data.nodes)}</dd>
                   </div>
                   <div>
-                    <dt>Road segments</dt>
+                    <dt>Road Segments</dt>
                     <dd>{format_number(data.segments)}</dd>
                   </div>
                   <div>
-                    <dt>Food places</dt>
+                    <dt>Food Places</dt>
                     <dd>{format_number(data.places)}</dd>
                   </div>
                   <div className="facts-wide">
                     <dt>Coverage</dt>
-                    <dd>{data.bbox ? `${data.bbox.south.toFixed(3)}, ${data.bbox.west.toFixed(3)} to ${data.bbox.north.toFixed(3)}, ${data.bbox.east.toFixed(3)}` : 'Not available'}</dd>
+                    <dd>{data.bbox ? `${data.bbox.south.toFixed(3)}, ${data.bbox.west.toFixed(3)} to ${data.bbox.north.toFixed(3)}, ${data.bbox.east.toFixed(3)}` : 'Not Available'}</dd>
                   </div>
                 </dl>
               </>
             )}
-          </section>
-
-          <section className="card card-pad">
-            <h2 className="admin-section-title">How to add map data</h2>
-            <ol className="steps">
-              <li>Export roads and shops from Overpass as JSON.</li>
-              <li>
-                Put the <code>.json</code> files in <code>backend/osm</code>.
-              </li>
-              <li>
-                Run <code>npm run seed:info</code> in the backend folder, or press the import button.
-              </li>
-            </ol>
-            <p className="admin-muted">Stores that already exist are kept. Only new shops are added.</p>
           </section>
 
           <section className="card card-pad admin-span">
@@ -107,7 +93,7 @@ export default function MapDataPage() {
                     {data.pendingFiles.length} file{data.pendingFiles.length === 1 ? ' is' : 's are'} new or changed and not imported yet: {data.pendingFiles.join(', ')}.
                   </Banner>
                 )}
-                {data.folderFiles.length === 0 && <Banner kind="info">No .json files found in the osm folder.</Banner>}
+                {data.folderFiles.length === 0 && data.files.length === 0 && <EmptyState icon={<FileJson />} title="No Map Files" message="There are no map files available to import." />}
                 {data.files.length > 0 && (
                   <ul className="plain-list plain-list-stack file-list">
                     {data.files.map(file => (

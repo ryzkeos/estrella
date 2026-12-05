@@ -15,15 +15,15 @@ import { use_debounced, use_document_title } from '../../lib/hooks';
 import type { Paged, Store } from '../../lib/types';
 
 const STATUS_OPTIONS = [
-  { value: 'all', label: 'All stores' },
+  { value: 'all', label: 'All Stores' },
   { value: 'active', label: 'Visible' },
   { value: 'hidden', label: 'Hidden' },
 ];
 
-const TYPE_OPTIONS = [{ value: '', label: 'All types' }, ...Object.entries(STORE_TYPE_LABELS).map(([value, label]) => ({ value, label }))];
+const TYPE_OPTIONS = [{ value: '', label: 'All Types' }, ...Object.entries(STORE_TYPE_LABELS).map(([value, label]) => ({ value, label }))];
 
 export default function AdminStoresPage() {
-  use_document_title('Manage stores');
+  use_document_title('Manage Stores');
   const toast = use_toast();
   const confirm = use_confirm();
   const [search, set_search] = useState('');
@@ -39,7 +39,7 @@ export default function AdminStoresPage() {
   );
 
   const remove = async (store: Store) => {
-    const ok = await confirm({ title: 'Delete store', message: `Delete ${store.name} and all of its products and reviews? This cannot be undone.`, confirm_label: 'Delete store', danger: true });
+    const ok = await confirm({ title: 'Delete Store', message: `Delete ${store.name} and all of its products and reviews? This cannot be undone.`, confirm_label: 'Delete Store', danger: true });
     if (!ok) return;
     set_busy_id(store.id);
     try {
@@ -63,13 +63,13 @@ export default function AdminStoresPage() {
         actions={
           <Link to="/admin/stores/new" className="btn btn-primary">
             <Plus size={18} aria-hidden="true" />
-            Add store
+            Add Store
           </Link>
         }
       />
       <Toolbar>
         <SearchField
-          label="Search stores"
+          label="Search Stores"
           value={search}
           on_change={value => {
             set_search(value);
@@ -103,11 +103,11 @@ export default function AdminStoresPage() {
       ) : data && data.data.length === 0 ? (
         <EmptyState
           icon={<StoreIcon size={52} strokeWidth={1.5} />}
-          title={filtered ? 'No stores match these filters' : 'No stores yet'}
-          message={filtered ? 'Try a different search or clear the filters.' : 'Import map data to create stores from OpenStreetMap, or add one by hand.'}
+          title={filtered ? 'No Stores Match These Filters' : 'No Stores Yet'}
+          message={filtered ? 'Try a different search or clear the filters.' : 'There are no stores in the directory.'}
           action={
             <Link to="/admin/stores/new" className="btn btn-primary">
-              Add store
+              Add Store
             </Link>
           }
         />

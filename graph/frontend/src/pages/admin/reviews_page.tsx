@@ -27,7 +27,7 @@ interface AdminReview {
 }
 
 const RATING_OPTIONS = [
-  { value: '5', label: 'All ratings' },
+  { value: '5', label: 'All Ratings' },
   { value: '4', label: '4 stars or less' },
   { value: '3', label: '3 stars or less' },
   { value: '2', label: '2 stars or less' },
@@ -50,7 +50,7 @@ export default function ReviewsPage() {
   );
 
   const remove = async (review: AdminReview) => {
-    const ok = await confirm({ title: 'Delete review', message: `Delete the review by ${review.userName} for ${review.storeName}? The store rating will be recalculated.`, confirm_label: 'Delete review', danger: true });
+    const ok = await confirm({ title: 'Delete Review', message: `Delete the review by ${review.userName} for ${review.storeName}? The store rating will be recalculated.`, confirm_label: 'Delete Review', danger: true });
     if (!ok) return;
     set_busy_id(review.id);
     try {
@@ -69,7 +69,7 @@ export default function ReviewsPage() {
       <AdminHeader title="Reviews" subtitle="Remove reviews that break the rules." />
       <Toolbar>
         <SearchField
-          label="Search reviews"
+          label="Search Reviews"
           value={search}
           on_change={value => {
             set_search(value);
@@ -91,7 +91,7 @@ export default function ReviewsPage() {
       ) : loading && !data ? (
         <TableSkeleton cols={6} />
       ) : data && data.data.length === 0 ? (
-        <EmptyState icon={<MessageSquare size={52} strokeWidth={1.5} />} title="No reviews found" message="Reviews will show here when buyers rate stores." />
+        <EmptyState icon={<MessageSquare size={52} strokeWidth={1.5} />} title="No Reviews Found" message="Reviews will show here when buyers rate stores." />
       ) : (
         data && (
           <div className={loading ? 'is-refreshing' : ''}>

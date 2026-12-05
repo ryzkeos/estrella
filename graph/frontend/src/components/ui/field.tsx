@@ -3,14 +3,13 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Texta
 interface BaseProps {
   label: string;
   error?: string;
-  hint?: string;
   adornment?: ReactNode;
   wrapper_class?: string;
 }
 
 type TextFieldProps = BaseProps & Omit<InputHTMLAttributes<HTMLInputElement>, 'placeholder'>;
 
-export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField({ label, error, hint, adornment, wrapper_class = '', className = '', id, ...rest }, ref) {
+export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField({ label, error, adornment, wrapper_class = '', className = '', id, ...rest }, ref) {
   const generated = useId();
   const field_id = id ?? generated;
   const message_id = `${field_id}_message`;
@@ -24,16 +23,16 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
         className={`field-control ${className}`}
         placeholder=" "
         aria-invalid={Boolean(error)}
-        aria-describedby={error || hint ? message_id : undefined}
+        aria-describedby={error ? message_id : undefined}
         {...rest}
       />
       <label htmlFor={field_id} className={`field-label${raise ? ' field-label-raised' : ''}`}>
         {label}
       </label>
       {adornment && <div className="field-adornment">{adornment}</div>}
-      {(error || hint) && (
+      {error && (
         <p id={message_id} className={`field-message${error ? ' field-error' : ''}`} role={error ? 'alert' : undefined}>
-          {error || hint}
+          {error}
         </p>
       )}
     </div>
@@ -42,7 +41,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
 
 type TextAreaProps = BaseProps & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'placeholder'>;
 
-export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea({ label, error, hint, wrapper_class = '', className = '', id, ...rest }, ref) {
+export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea({ label, error, wrapper_class = '', className = '', id, ...rest }, ref) {
   const generated = useId();
   const field_id = id ?? generated;
   const message_id = `${field_id}_message`;
@@ -54,15 +53,15 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
         className={`field-control ${className}`}
         placeholder=" "
         aria-invalid={Boolean(error)}
-        aria-describedby={error || hint ? message_id : undefined}
+        aria-describedby={error ? message_id : undefined}
         {...rest}
       />
       <label htmlFor={field_id} className="field-label">
         {label}
       </label>
-      {(error || hint) && (
+      {error && (
         <p id={message_id} className={`field-message${error ? ' field-error' : ''}`} role={error ? 'alert' : undefined}>
-          {error || hint}
+          {error}
         </p>
       )}
     </div>

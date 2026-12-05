@@ -58,17 +58,17 @@ export function ProductModal({ store_id, product, categories, on_close, on_saved
   };
 
   return (
-    <Modal title={product ? 'Edit product' : 'Add product'} on_close={on_close} wide>
+    <Modal title={product ? 'Edit Product' : 'Add Product'} on_close={on_close} wide>
       <form onSubmit={submit} noValidate className="modal-form">
         <div className="form-grid">
-          <TextField label="Product name" value={name} onChange={event => set_name(event.target.value)} error={errors.name} maxLength={120} wrapper_class="span-all" />
+          <TextField label="Product Name" value={name} onChange={event => set_name(event.target.value)} error={errors.name} maxLength={120} wrapper_class="span-all" />
           <TextField label="Brand" value={brand} onChange={event => set_brand(event.target.value)} error={errors.brand} maxLength={80} />
           <Select label="Category" value={category_id} options={categories.map(category => ({ value: category.id, label: category.name }))} on_change={set_category_id} error={errors.categoryId} />
           <TextField label="Price" type="number" min="0" step="0.01" inputMode="decimal" value={price} onChange={event => set_price(event.target.value)} error={errors.price} />
-          <TextField label="Size or pack" value={size_label} onChange={event => set_size_label(event.target.value)} error={errors.sizeLabel} maxLength={60} />
+          <TextField label="Size or Pack" value={size_label} onChange={event => set_size_label(event.target.value)} error={errors.sizeLabel} maxLength={60} />
         </div>
         <fieldset className="icon-picker">
-          <legend>Dietary tags</legend>
+          <legend>Dietary Tags</legend>
           <div className="chip-row">
             {Object.entries(TAG_LABELS).map(([tag, label]) => (
               <button key={tag} type="button" className="chip" aria-pressed={tags.includes(tag)} onClick={() => toggle_tag(tag)}>
@@ -77,14 +77,14 @@ export function ProductModal({ store_id, product, categories, on_close, on_saved
             ))}
           </div>
         </fieldset>
-        <Switch label="In stock" checked={in_stock} on_change={set_in_stock} />
+        <Switch label="In Stock" checked={in_stock} on_change={set_in_stock} />
         <div className="modal-actions">
           <button type="button" className="btn btn-outline" onClick={on_close}>
             Cancel
           </button>
           <button type="submit" className="btn btn-primary" disabled={saving}>
             {saving && <Spinner label="Saving" />}
-            {saving ? 'Saving' : 'Save product'}
+            {saving ? 'Saving' : 'Save Product'}
           </button>
         </div>
       </form>

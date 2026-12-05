@@ -57,10 +57,10 @@ function Orders() {
         <IconButton icon="search" label="Search" type="submit" className="icon_button_primary" />
         <FilterSelect label="Filter By Status" value={status} onChange={(value) => { set_status(value); set_page(1); }} options={STATUS_OPTIONS} />
       </form>
-      <DataBoundary status={list.status} error={list.error} onRetry={list.reload} is_empty={rows.length === 0} empty_title="No Orders Found" empty_body="Orders appear here as buyers take slots.">
+      <DataBoundary status={list.status} error={list.error} onRetry={list.reload} is_empty={rows.length === 0} empty_title="No Orders Found" empty_body="Orders appear here as buyers reserve seats.">
         <TableWrapper label="Orders">
           <table className="data_table" style={{ minWidth: "58rem" }}>
-            <thead><tr><th data-align="left">Order</th><th data-align="left">Buyer</th><th data-align="left">Concert</th><th>Slots</th><th>Total</th><th>Method</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+            <thead><tr><th data-align="left">Order</th><th data-align="left">Buyer</th><th data-align="left">Concert</th><th>Seats</th><th>Total</th><th>Method</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
             <tbody>
               {rows.map((order) => (
                 <tr key={order.id}>
@@ -80,7 +80,7 @@ function Orders() {
         </TableWrapper>
         <Pagination page={page} page_size={PAGE_SIZE} total={list.data?.meta.total ?? 0} onChange={set_page} />
       </DataBoundary>
-      <ConfirmDialog open={refund !== null} title="Refund Order" message={refund ? `Refund ${refund.order_no} for ${refund.buyer_name}? Their slots will be released.` : ""} confirm_label="Refund" danger loading={busy} onConfirm={confirm_refund} onClose={() => set_refund(null)} />
+      <ConfirmDialog open={refund !== null} title="Refund Order" message={refund ? `Refund ${refund.order_no} for ${refund.buyer_name}? Their seats will be released.` : ""} confirm_label="Refund" danger loading={busy} onConfirm={confirm_refund} onClose={() => set_refund(null)} />
     </>
   );
 }

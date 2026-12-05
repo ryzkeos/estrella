@@ -496,15 +496,30 @@ textarea.field-control {
   flex-direction: column;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-7) var(--space-4);
+  max-width: 34rem;
+  margin: var(--space-6) auto;
+  padding: var(--space-7) var(--space-5);
+  border: 1px dashed var(--color-border-strong, var(--color-border));
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
   text-align: center;
   color: var(--color-text-muted);
 }
 
 .empty-state-icon {
-  width: 3.25rem;
-  height: 3.25rem;
-  color: var(--color-text-soft);
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-route-soft);
+  color: var(--color-route);
+}
+
+.empty-state-icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .empty-state-title {
@@ -513,7 +528,7 @@ textarea.field-control {
 }
 
 .empty-state-message {
-  max-width: 28rem;
+  max-width: 26rem;
 }
 
 .empty-state .btn {

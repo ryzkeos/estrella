@@ -123,7 +123,7 @@ function insert_slots(section_id: number, rows: number, cols: number) {
 
 export function add_section(concert_id: number, input: SectionInput): number {
   if (!query_one("SELECT id FROM concerts WHERE id = ?", concert_id)) throw not_found("Concert");
-  if (input.rows * input.cols > MAX_SECTION_SLOTS) throw bad_request(`A section can hold at most ${MAX_SECTION_SLOTS} slots`, { rows: `Rows times columns must be ${MAX_SECTION_SLOTS} or less` });
+  if (input.rows * input.cols > MAX_SECTION_SLOTS) throw bad_request(`A section can hold at most ${MAX_SECTION_SLOTS} seats`, { rows: `Rows times columns must be ${MAX_SECTION_SLOTS} or less` });
   return with_transaction(() => {
     const order = query_one<{ n: number }>("SELECT COUNT(*) n FROM sections WHERE concert_id = ?", concert_id)?.n ?? 0;
     const id = run("INSERT INTO sections (concert_id, name, rows, cols, price_cents, sort_order) VALUES (?,?,?,?,?,?)", concert_id, input.name, input.rows, input.cols, input.price_cents, order).id;
@@ -139,7 +139,7 @@ export function update_section(section_id: number, input: Partial<SectionInput>)
   const cols = input.cols ?? current.cols;
   const resized = rows !== current.rows || cols !== current.cols;
   if (resized) {
-    if (rows * cols > MAX_SECTION_SLOTS) throw bad_request(`A section can hold at most ${MAX_SECTION_SLOTS} slots`, { rows: `Rows times columns must be ${MAX_SECTION_SLOTS} or less` });
+    if (rows * cols > MAX_SECTION_SLOTS) throw bad_request(`A section can hold at most ${MAX_SECTION_SLOTS} seats`, { rows: `Rows times columns must be ${MAX_SECTION_SLOTS} or less` });
     if (query_one("SELECT id FROM tickets WHERE section_id = ? LIMIT 1", section_id) || query_one("SELECT id FROM slots WHERE section_id = ? AND status = 'held' LIMIT 1", section_id)) {
       throw conflict("This section has tickets or holds, so its size cannot change", "section_in_use");
     }
@@ -168,8 +168,8 @@ export function delete_section(section_id: number) {
 
 export function set_slot_status(slot_id: number, status: "available" | "blocked", reason: string | null) {
   const slot = query_one<{ status: SlotStatus }>("SELECT status FROM slots WHERE id = ?", slot_id);
-  if (!slot) throw not_found("Slot");
-  if (slot.status === "taken" || slot.status === "held") throw conflict("A taken or held slot cannot be changed", "slot_in_use");
+  if (!slot) throw not_found("Seat");
+  if (slot.status === "taken" || slot.status === "held") throw conflict("A sold or reserved seat cannot be changed", "slot_in_use");
   run("UPDATE slots SET status = ?, blocked_reason = ? WHERE id = ?", status, status === "blocked" ? reason : null, slot_id);
 }
 
@@ -181,10 +181,10 @@ function resolve_slots(concert_id: number, picks: HoldPicks): SlotRow[] {
   if (picks.slot_ids?.length) {
     const ids = [...new Set(picks.slot_ids)];
     const rows = query_all<SlotRow>(`${base} AND sl.id IN (${ids.map(() => "?").join(",")})`, concert_id, ...ids);
-    if (rows.length !== ids.length) throw bad_request("One of the slots does not belong to this concert", { slot_ids: "Choose slots from this concert" });
+    if (rows.length !== ids.length) throw bad_request("One of the seats does not belong to this concert", { slot_ids: "Choose seats from this concert" });
     return rows;
   }
-  if (picks.section_id === undefined) throw bad_request("Choose the slots to take", { slot_ids: "Choose at least one slot" });
+  if (picks.section_id === undefined) throw bad_request("Choose the seats to reserve", { slot_ids: "Choose at least one seat" });
   const section = query_one<{ rows: number; cols: number; name: string }>("SELECT rows, cols, name FROM sections WHERE id = ? AND concert_id = ?", picks.section_id, concert_id);
   if (!section) throw not_found("Section");
   if (picks.indexes?.length) {
@@ -199,7 +199,7 @@ function resolve_slots(concert_id: number, picks: HoldPicks): SlotRow[] {
   }
   const count = picks.first_free ?? 1;
   const rows = query_all<SlotRow>(`${base} AND sl.section_id = ? AND sl.status = 'available' ORDER BY sl.slot_index LIMIT ?`, concert_id, picks.section_id, count);
-  if (rows.length < count) throw conflict(rows.length ? `Only ${rows.length} free slots are left in ${section.name}` : `${section.name} is full`, "not_enough_slots");
+  if (rows.length < count) throw conflict(rows.length ? `Only ${rows.length} free seats are left in ${section.name}` : `${section.name} is full`, "not_enough_slots");
   return rows;
 }
 
@@ -211,13 +211,13 @@ export function hold_slots(user_id: number, concert_id: number, picks: HoldPicks
   if (new Date(concert.starts_at).getTime() <= Date.now()) throw conflict("This concert has already started", "concert_started");
   const order_id = with_transaction(() => {
     if (query_one("SELECT id FROM orders WHERE user_id = ? AND concert_id = ? AND status = 'pending'", user_id, concert_id)) {
-      throw conflict("You already hold slots for this concert. Pay for them or cancel the hold first", "pending_exists");
+      throw conflict("You already have a reservation for this concert. Pay for it or cancel it first", "pending_exists");
     }
     const slots = resolve_slots(concert_id, picks);
-    if (slots.length === 0) throw bad_request("Choose at least one slot", { slot_ids: "Choose at least one slot" });
-    if (slots.length > concert.max_per_order) throw bad_request(`You can take at most ${concert.max_per_order} slots per order`, { slot_ids: `Choose up to ${concert.max_per_order} slots` });
+    if (slots.length === 0) throw bad_request("Choose at least one seat", { slot_ids: "Choose at least one seat" });
+    if (slots.length > concert.max_per_order) throw bad_request(`You can take at most ${concert.max_per_order} seats per order`, { slot_ids: `Choose up to ${concert.max_per_order} seats` });
     const unavailable = slots.filter((slot) => slot.status !== "available");
-    if (unavailable.length) throw conflict(`Slot ${unavailable.map((slot) => slot.label).join(", ")} is no longer available`, "slot_unavailable");
+    if (unavailable.length) throw conflict(`Seat ${unavailable.map((slot) => slot.label).join(", ")} is no longer available`, "slot_unavailable");
     const now = new Date();
     const expires = new Date(now.getTime() + HOLD_MINUTES * 60000).toISOString();
     const total = slots.reduce((sum, slot) => sum + slot.price_cents, 0);

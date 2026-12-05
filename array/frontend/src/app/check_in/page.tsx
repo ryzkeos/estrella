@@ -9,7 +9,7 @@ import { Row } from "@/components/common/row";
 import { StatusTag } from "@/components/common/status_tag";
 import { TextField } from "@/components/common/text_field";
 import { ApiError, api_data, query_string } from "@/services/api_service";
-import { format_datetime } from "@/shared/utils/formatters";
+import { format_datetime, seat_name } from "@/shared/utils/formatters";
 import type { Ticket } from "@/types/api";
 
 function CheckIn() {
@@ -56,7 +56,7 @@ function CheckIn() {
       {ticket && (
         <section className="card" aria-label="Ticket">
           <Row justify="between"><h2>{ticket.concert_title}</h2><StatusTag status={ticket.status} /></Row>
-          <DetailList items={[["Code", ticket.ticket_code], ["Buyer", ticket.buyer_name], ["Slot", `${ticket.label} (index ${ticket.slot_index})`], ["Section", ticket.section_name], ["Date", format_datetime(ticket.starts_at)], ["Checked In", ticket.checked_in_at ? format_datetime(ticket.checked_in_at) : null]]} />
+          <DetailList items={[["Code", ticket.ticket_code], ["Buyer", ticket.buyer_name], ["Seat", seat_name(ticket.label)], ["Section", ticket.section_name], ["Date", format_datetime(ticket.starts_at)], ["Checked In", ticket.checked_in_at ? format_datetime(ticket.checked_in_at) : null]]} />
           {ticket.order_status !== "paid" && <Banner kind="warning">This order is {ticket.order_status}.</Banner>}
         </section>
       )}
