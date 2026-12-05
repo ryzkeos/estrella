@@ -12,7 +12,7 @@ npm run seed
 npm run dev
 ```
 
-The api listens on port 4026. The database is created at `backend/data/frostline_deck.sqlite` and the session secret at `backend/data/session_secret`.
+The api listens on port 4052. The database is created at `backend/data/frostline_deck.sqlite` and the session secret at `backend/data/session_secret`.
 
 ## Frontend
 
@@ -22,7 +22,7 @@ npm install
 npm run dev
 ```
 
-The app opens on port 6026 and proxies `/api` to port 4026.
+The app opens on port 6052 and proxies `/api` to port 4052.
 
 ## Production
 
@@ -31,7 +31,7 @@ cd frontend && npm run build
 cd ../backend && npm run build && npm start
 ```
 
-The backend serves `frontend/dist` on port 4026.
+The backend serves `frontend/dist` on port 4052.
 
 ## Seed Scripts
 

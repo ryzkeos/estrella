@@ -12,7 +12,7 @@ npm run seed
 npm run dev
 ```
 
-The backend runs on port 4011 and creates `backend/data/queue_teller.sqlite` on the first start.
+The backend runs on port 4053 and creates `backend/data/queue_teller.sqlite` on the first start.
 
 `npm run seed` creates the admin John Ruenz with the email `admin@local.com` and the password `admin777`, and the six default services. Change them with `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `.env`.
 
@@ -29,16 +29,16 @@ cp .env.example .env
 npm run dev
 ```
 
-The frontend runs on port 6011 and proxies `/api` to the backend. Set `BACKEND_URL` in `.env` if the backend runs somewhere else.
+The frontend runs on port 6053 and proxies `/api` to the backend. Set `BACKEND_URL` in `.env` if the backend runs somewhere else.
 
 ## First run
 
-1. Open http://localhost:6011 and log in as the admin from Staff Login.
+1. Open http://localhost:6053 and log in as the admin from Staff Login.
 2. Check the services, then create counters and pick the transactions each one handles.
 3. Create teller accounts in Users and assign each teller to a counter.
 4. Tellers log in and open their counter. Customers use Get a Number with no account.
 
-Another device on the same network opens `http://<computer address>:6011`.
+Another device on the same network opens `http://<computer address>:6053`.
 
 ## Production
 

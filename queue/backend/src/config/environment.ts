@@ -8,7 +8,7 @@ function read_int(name: string, fallback: number): number {
 }
 
 export const env = {
-  port: read_int("PORT", 4011),
+  port: read_int("PORT", 4053),
   host: process.env.HOST ?? "0.0.0.0",
   database_path: process.env.DATABASE_PATH ?? "data/queue_teller.sqlite",
   session_days: read_int("SESSION_DAYS", 7),

@@ -24,7 +24,7 @@ See [INSTALLATION.md](INSTALLATION.md).
 
 1. Add OpenStreetMap JSON files to `backend/osm/` (queries are in `backend/osm/README.md`).
 2. Run `npm run seed:info` in `backend/`. It imports roads and shops, creates the accounts and food categories, then builds a store with products and hours from every shop found.
-3. Start the backend and frontend, open http://localhost:6031 and click the map or "Use my location".
+3. Start the backend and frontend, open http://localhost:6051 and click the map or "Use my location".
 
 Demo logins after seeding:
 

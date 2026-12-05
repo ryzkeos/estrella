@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const backend_url = (process.env.BACKEND_URL ?? "http://127.0.0.1:4020").replace(/\/$/, "");
+const backend_url = (process.env.BACKEND_URL ?? "http://127.0.0.1:4055").replace(/\/$/, "");
 const extra_origins = (process.env.ALLOWED_DEV_ORIGINS ?? "")
   .split(",")
   .map((item) => item.trim())

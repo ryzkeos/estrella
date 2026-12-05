@@ -3,7 +3,7 @@ import type { IncomingMessage } from 'node:http';
 import { config } from './config.js';
 import { create_rate_limiter } from './rate_limit.js';
 
-export const cookie_name = 'mb_session';
+export const cookie_name = 'estrella_stack_session';
 
 export const login_limiter = create_rate_limiter(config.login_max_attempts, config.login_window_ms);
 export const register_limiter = create_rate_limiter(config.register_max_attempts, config.register_window_ms);
