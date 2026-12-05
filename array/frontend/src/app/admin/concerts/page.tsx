@@ -25,11 +25,11 @@ function ManageConcerts() {
   const rows = list.data?.data ?? [];
   return (
     <>
-      <PageHead title="Manage Concerts" subtitle="Create concerts, build their arrays and publish them." actions={<Button variant="primary" icon="plus" onClick={() => set_creating(true)}>New Concert</Button>} />
+      <PageHead title="Manage Concerts" subtitle="Create concerts, set up their seating and publish them." actions={<Button variant="primary" icon="plus" onClick={() => set_creating(true)}>New Concert</Button>} />
       <DataBoundary status={list.status} error={list.error} onRetry={list.reload} is_empty={rows.length === 0} empty_title="No Concerts Yet" empty_body="Create the first concert, then add its sections." empty_action={<Button variant="primary" icon="plus" onClick={() => set_creating(true)}>New Concert</Button>}>
         <TableWrapper label="Concerts">
           <table className="data_table">
-            <thead><tr><th data-align="left">Concert</th><th data-align="left">Artist</th><th>Date</th><th>Status</th><th>Length</th><th>Taken</th><th>Free</th><th>Actions</th></tr></thead>
+            <thead><tr><th data-align="left">Concert</th><th data-align="left">Artist</th><th>Date</th><th>Status</th><th>Capacity</th><th>Sold</th><th>Available</th><th>Actions</th></tr></thead>
             <tbody>
               {rows.map((c) => (
                 <tr key={c.id}>

@@ -1,6 +1,6 @@
 import { QrCode } from "@/components/common/qr_code";
 import { StatusTag } from "@/components/common/status_tag";
-import { format_datetime } from "@/shared/utils/formatters";
+import { format_datetime, seat_name } from "@/shared/utils/formatters";
 import type { Ticket } from "@/types/api";
 
 export function TicketCard({ ticket }: { ticket: Ticket }) {
@@ -13,7 +13,7 @@ export function TicketCard({ ticket }: { ticket: Ticket }) {
         <p className="muted">{ticket.artist}</p>
         <p>{format_datetime(ticket.starts_at)}</p>
         <p className="muted" title={`${ticket.venue}, ${ticket.city}`}>{ticket.venue}, {ticket.city}</p>
-        <p><strong>{ticket.section_name}</strong> · Slot {ticket.label} · Index {ticket.slot_index}</p>
+        <p><strong>{ticket.section_name}</strong> · Seat {seat_name(ticket.label)}</p>
         <p className="ticket_code">{ticket.ticket_code}</p>
       </div>
       {active && <QrCode value={ticket.ticket_code} label={`QR code for ticket ${ticket.ticket_code}`} />}

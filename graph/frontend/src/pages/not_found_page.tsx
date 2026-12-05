@@ -4,10 +4,10 @@ import { use_document_title } from '../lib/hooks';
 import { EmptyState } from '../components/ui/feedback';
 
 export function NotFoundPage() {
-  use_document_title('Page not found');
+  use_document_title('Page Not Found');
   return (
     <div className="container page">
-      <EmptyState icon={<Compass size={52} strokeWidth={1.5} />} title="This road leads nowhere" message="The page you opened does not exist." action={<Link to="/" className="btn btn-primary">Find stores</Link>} />
+      <EmptyState icon={<Compass size={52} strokeWidth={1.5} />} title="This Road Leads Nowhere" message="The page you opened does not exist." action={<Link to="/" className="btn btn-primary">Find Stores</Link>} />
     </div>
   );
 }

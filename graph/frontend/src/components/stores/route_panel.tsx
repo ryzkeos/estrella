@@ -59,7 +59,7 @@ export function RoutePanel({ store_id, origin, mode, optimize, on_mode, on_optim
   return (
     <section className="route-panel" aria-label="Directions">
       <div className="route-panel-controls">
-        <div className="segmented" role="group" aria-label="Travel mode">
+        <div className="segmented" role="group" aria-label="Travel Mode">
           <button type="button" aria-pressed={mode === 'drive'} onClick={() => on_mode('drive')}>
             <Car size={16} aria-hidden="true" />
             Drive
@@ -69,7 +69,7 @@ export function RoutePanel({ store_id, origin, mode, optimize, on_mode, on_optim
             Walk
           </button>
         </div>
-        <div className="segmented" role="group" aria-label="Route preference">
+        <div className="segmented" role="group" aria-label="Route Preference">
           <button type="button" aria-pressed={optimize === 'distance'} onClick={() => on_optimize('distance')}>
             Shortest
           </button>
@@ -81,11 +81,11 @@ export function RoutePanel({ store_id, origin, mode, optimize, on_mode, on_optim
 
       {loading && !route ? (
         <div className="route-panel-state">
-          <Spinner label="Finding the route" />
-          <span>Finding the best route</span>
+          <Spinner label="Finding the Route" />
+          <span>Finding the Best Route</span>
         </div>
       ) : error ? (
-        <Banner kind="warning" action={<button type="button" className="btn btn-outline btn-sm" onClick={() => set_attempt(value => value + 1)}>Try again</button>}>
+        <Banner kind="warning" action={<button type="button" className="btn btn-outline btn-sm" onClick={() => set_attempt(value => value + 1)}>Try Again</button>}>
           {error}
         </Banner>
       ) : route ? (

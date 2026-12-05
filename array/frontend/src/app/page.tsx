@@ -3,12 +3,11 @@ import { useState } from "react";
 import { DataBoundary } from "@/components/common/data_boundary";
 import { FilterSelect } from "@/components/common/filter_select";
 import { IconButton } from "@/components/common/icon_button";
+import { PageHead } from "@/components/common/page_head";
 import { Pagination } from "@/components/common/pagination";
 import { Row } from "@/components/common/row";
 import { TextField } from "@/components/common/text_field";
-import { ArrayStrip } from "@/components/concert/array_strip";
 import { ConcertCard } from "@/components/concert/concert_card";
-import { APP_TAGLINE } from "@/config/app_config";
 import { api, query_string } from "@/services/api_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
 import type { Concert, Paged } from "@/types/api";
@@ -27,11 +26,7 @@ export default function HomePage() {
   const rows = list.data?.data ?? [];
   return (
     <>
-      <section className="hero" aria-label="Welcome">
-        <h1>Take your slot at the next live show.</h1>
-        <p className="muted">{APP_TAGLINE}</p>
-        <ArrayStrip label="front row" />
-      </section>
+      <PageHead title="Concerts" subtitle="Find a show and choose your seats." />
       <form className="card toolbar toolbar_wrap" role="search" onSubmit={(event) => { event.preventDefault(); set_q(search.trim()); set_page(1); }}>
         <TextField compact label="Search Concerts" type="search" value={search} onChange={set_search} autoComplete="off" />
         <Row justify="between" className="toolbar_actions">

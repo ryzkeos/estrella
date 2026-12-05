@@ -38,7 +38,7 @@ function CategoryModal({ category, on_close, on_saved }: { category: Category | 
   };
 
   return (
-    <Modal title={category ? 'Edit category' : 'Add category'} on_close={on_close}>
+    <Modal title={category ? 'Edit Category' : 'Add Category'} on_close={on_close}>
       <form onSubmit={submit} noValidate className="modal-form">
         <TextField label="Name" value={name} onChange={event => set_name(event.target.value)} error={errors.name} maxLength={60} />
         <fieldset className="icon-picker">
@@ -57,7 +57,7 @@ function CategoryModal({ category, on_close, on_saved }: { category: Category | 
           </button>
           <button type="submit" className="btn btn-primary" disabled={saving}>
             {saving && <Spinner label="Saving" />}
-            {saving ? 'Saving' : 'Save category'}
+            {saving ? 'Saving' : 'Save Category'}
           </button>
         </div>
       </form>
@@ -74,7 +74,7 @@ export default function CategoriesPage() {
   const [busy_id, set_busy_id] = useState<string | null>(null);
 
   const remove = async (category: Category) => {
-    const ok = await confirm({ title: 'Delete category', message: `Delete ${category.name}? Categories with products cannot be deleted.`, confirm_label: 'Delete category', danger: true });
+    const ok = await confirm({ title: 'Delete Category', message: `Delete ${category.name}? Categories with products cannot be deleted.`, confirm_label: 'Delete Category', danger: true });
     if (!ok) return;
     set_busy_id(category.id);
     try {
@@ -96,7 +96,7 @@ export default function CategoriesPage() {
         actions={
           <button type="button" className="btn btn-primary" onClick={() => set_editing('new')}>
             <Plus size={18} aria-hidden="true" />
-            Add category
+            Add Category
           </button>
         }
       />
@@ -105,7 +105,7 @@ export default function CategoriesPage() {
       ) : loading && !data ? (
         <TableSkeleton cols={4} />
       ) : data && data.data.length === 0 ? (
-        <EmptyState icon={<Layers size={52} strokeWidth={1.5} />} title="No categories yet" message="Add a category so products can be grouped." />
+        <EmptyState icon={<Layers size={52} strokeWidth={1.5} />} title="No Categories Yet" message="Add a category so products can be grouped." />
       ) : (
         data && (
           <div className="table-wrap">

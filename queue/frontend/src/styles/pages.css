@@ -140,13 +140,8 @@
 .display_brand div { display: grid; line-height: 1.2; }
 .display_clock { font-family: var(--font_mono); font-size: var(--text_section); font-variant-numeric: tabular-nums; color: var(--text_muted); }
 .display_tools { display: flex; align-items: center; gap: var(--space_2); }
-.call_banner { display: flex; align-items: center; gap: var(--space_4); flex-wrap: wrap; padding: var(--space_4) var(--space_5); min-height: 5rem; border: var(--border_width) solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius_lg); background: var(--surface); transition: background 0.3s, border-color 0.3s; }
 .call_banner_flash { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); border-color: var(--accent); animation: call_flash 1s ease-in-out 3; }
 @keyframes call_flash { 50% { background: color-mix(in srgb, var(--accent) 32%, var(--surface)); } }
-.call_label { font-size: var(--text_caption); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text_muted); }
-.call_number { font-family: var(--font_mono); font-size: clamp(2rem, 1.4rem + 2vw, 3rem); font-weight: 700; color: var(--accent); line-height: 1; }
-.call_arrow { color: var(--text_muted); font-size: 1.5rem; }
-.call_counter { font-size: var(--text_section); font-weight: 600; }
 .display_panel { border: var(--border_width) solid var(--border); border-radius: var(--radius_lg); background: var(--surface); overflow: hidden; }
 .display_columns { display: none; }
 .display_row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "counter now" "line line" "waiting served"; gap: var(--space_3) var(--space_4); align-items: center; padding: var(--space_4) var(--space_5); min-height: 6rem; border-bottom: var(--border_width) solid var(--border); border-left: 4px solid transparent; }
@@ -196,3 +191,21 @@
 .back_link { flex: 0 0 auto; width: auto; }
 
 .table_row .table_wrapper table { min-width: 0; }
+
+.call_banner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; min-height: 7rem; overflow: hidden; border: var(--border_width) solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius_lg); background: var(--surface); transition: background 0.3s, border-color 0.3s; }
+.call_cell { display: grid; gap: var(--space_1); align-content: center; justify-items: center; text-align: center; padding: var(--space_4); min-width: 0; border-right: var(--border_width) solid var(--border); }
+.call_cell:last-child { border-right: 0; }
+.call_cell_empty { grid-column: 1 / -1; }
+.call_label { font-size: var(--text_caption); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text_muted); }
+.call_number { font-family: var(--font_mono); font-size: clamp(2rem, 1.4rem + 2vw, 3rem); font-weight: 700; color: var(--accent); line-height: 1.1; white-space: nowrap; }
+.call_counter { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 700; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.call_service { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 600; color: var(--text_muted); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+@media (max-width: 40rem) { .call_banner { grid-template-columns: 1fr; } .call_cell { border-right: 0; border-bottom: var(--border_width) solid var(--border); padding: var(--space_3); } .call_cell:last-child { border-bottom: 0; } }
+.display_summary { display: flex; align-items: stretch; border: var(--border_width) solid var(--border); border-radius: var(--radius_md); background: var(--surface); color: var(--text_muted); }
+.display_summary > span { flex: 1 1 0; display: grid; justify-items: center; align-content: center; gap: 0; text-align: center; padding: var(--space_3) var(--space_2); border-right: var(--border_width) solid var(--border); font-size: var(--text_caption); min-width: 0; }
+.display_summary > span:last-child { border-right: 0; }
+.display_summary strong { color: var(--text); font-size: 1.5rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+@media (min-width: 64rem) {
+  .display_columns span:nth-child(n + 4) { text-align: center; }
+  .display_cell_count { justify-items: center; text-align: center; }
+}

@@ -16,7 +16,7 @@ import { use_debounced, use_document_title } from '../../lib/hooks';
 import type { Paged, User } from '../../lib/types';
 
 const ROLE_FILTER = [
-  { value: 'all', label: 'All roles' },
+  { value: 'all', label: 'All Roles' },
   { value: 'buyer', label: 'Buyers' },
   { value: 'admin', label: 'Admins' },
 ];
@@ -56,7 +56,7 @@ export default function UsersPage() {
       <AdminHeader title="Users" subtitle="Change roles or disable accounts." />
       <Toolbar>
         <SearchField
-          label="Search by name or email"
+          label="Search by Name or Email"
           value={search}
           on_change={value => {
             set_search(value);
@@ -78,7 +78,7 @@ export default function UsersPage() {
       ) : loading && !data ? (
         <TableSkeleton cols={5} />
       ) : data && data.data.length === 0 ? (
-        <EmptyState icon={<UsersIcon size={52} strokeWidth={1.5} />} title="No users found" message="Try a different search or role." />
+        <EmptyState icon={<UsersIcon size={52} strokeWidth={1.5} />} title="No Users Found" message="Try a different search or role." />
       ) : (
         data && (
           <div className={loading ? 'is-refreshing' : ''}>

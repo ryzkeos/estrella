@@ -1,7 +1,6 @@
 import type { UserRole } from "@/types/api";
 
 export const APP_NAME = "Slot Stage";
-export const APP_TAGLINE = "Every seat is a slot in an array. Take an index and keep it.";
 
 export type NavRole = UserRole | "guest";
 export interface NavItem { href: string; label: string; icon: string; roles: NavRole[] }

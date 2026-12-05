@@ -1,4 +1,3 @@
-import { Icon } from "@/components/common/icon";
 import { Logo } from "@/components/common/logo";
 
 const ROWS = 7;
@@ -8,12 +7,6 @@ const GAP = 8;
 const LEFT = (560 - (COLS * SEAT + (COLS - 1) * GAP)) / 2;
 const TOP = 132;
 const LIVE = new Set([12, 23, 34, 45, 56, 17, 28, 41]);
-
-const FEATURES = [
-  { icon: "seat", text: "Take a slot by clicking it, typing its index or taking the first free one" },
-  { icon: "timer", text: "Your slots stay held for ten minutes while you pay" },
-  { icon: "scan", text: "A QR ticket for each slot, checked at the door" },
-] as const;
 
 function is_taken(index: number): boolean {
   return (index * 7 + 3) % 5 === 0 && !LIVE.has(index);
@@ -39,19 +32,10 @@ export function LoginVisual() {
           return (
             <g key={index}>
               <rect className={live ? "seat seat_live" : taken ? "seat seat_taken" : "seat"} style={live ? { animationDelay: delay } : undefined} x={x} y={y} width={SEAT} height={SEAT} rx="9" />
-              <text className={taken ? "seat_index seat_index_on" : "seat_index"} x={x + SEAT / 2} y={y + SEAT / 2 + 4} textAnchor="middle">{index}</text>
             </g>
           );
         })}
       </svg>
-      <div className="login_pitch">
-        <h2>Every seat is a slot in an array.</h2>
-        <ul className="plain_list login_features">
-          {FEATURES.map((feature) => (
-            <li key={feature.icon}><span className="login_feature_icon"><Icon name={feature.icon} size={18} /></span>{feature.text}</li>
-          ))}
-        </ul>
-      </div>
     </aside>
   );
 }

@@ -55,7 +55,7 @@ function MyTickets() {
         <DataBoundary status={orders.status} error={orders.error} onRetry={orders.reload} is_empty={rows.length === 0} empty_title="No Orders Yet">
           <TableWrapper label="Orders">
             <table className="data_table">
-              <thead><tr><th data-align="left">Order</th><th data-align="left">Concert</th><th>Slots</th><th>Total</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+              <thead><tr><th data-align="left">Order</th><th data-align="left">Concert</th><th>Seats</th><th>Total</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
               <tbody>
                 {rows.map((order) => {
                   const hours = (new Date(order.starts_at).getTime() - Date.now()) / 3600000;
@@ -79,7 +79,7 @@ function MyTickets() {
           </TableWrapper>
         </DataBoundary>
       </section>
-      <ConfirmDialog open={refund !== null} title="Refund Order" message={refund ? `Refund ${refund.order_no}? Your slots will be released for other buyers.` : ""} confirm_label="Refund" danger loading={busy} onConfirm={confirm_refund} onClose={() => set_refund(null)} />
+      <ConfirmDialog open={refund !== null} title="Refund Order" message={refund ? `Refund ${refund.order_no}? Your seats will be released for other buyers.` : ""} confirm_label="Refund" danger loading={busy} onConfirm={confirm_refund} onClose={() => set_refund(null)} />
     </>
   );
 }
