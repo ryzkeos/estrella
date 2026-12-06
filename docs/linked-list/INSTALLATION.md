@@ -39,7 +39,9 @@ The backend serves `frontend/dist` on port 4052.
 - `npm run seed:info`: adds mock presentations (Hotdog, Chicken Nuggets, Mixed Vegetables, Ice Cream Tubs)
 - `npm run seed:reset`: wipes all data
 
-Default admin: admin@local.com / admin777 (John Ruenz). Change it in `.env` for real use.
+Default admin: admin@local.com / admin777 (John Ruenz). Change it in `.env` for real use. With `NODE_ENV=production` the server refuses to start until `ADMIN_PASSWORD` is changed.
+
+The admin account always has the admin role. Existing databases are upgraded on the next start, and every existing user becomes an admin.
 
 ## Tests
 
