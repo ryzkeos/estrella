@@ -27,10 +27,10 @@ export function AddSlideDialog({ deck, selected_id, selected_title, onClose, onA
   const form = useRef<HTMLFormElement>(null);
 
   const where_options: { value: Where; label: string; disabled?: boolean }[] = [
-    { value: 'tail', label: 'At The Tail (End Of The List)' },
-    { value: 'head', label: 'At The Head (Start Of The List)' },
-    { value: 'after', label: selected_title ? `After "${selected_title}"` : 'After The Selected Slide (Select One First)', disabled: selected_id === null },
-    { value: 'index', label: 'At A Position Number' },
+    { value: 'tail', label: 'End Of The Presentation' },
+    { value: 'head', label: 'Start Of The Presentation' },
+    { value: 'after', label: selected_title ? `After "${selected_title}"` : 'After Selected Slide', disabled: selected_id === null },
+    { value: 'index', label: 'At A Position' },
   ];
 
   const submit = async (event: FormEvent) => {
@@ -103,12 +103,11 @@ export function AddSlideDialog({ deck, selected_id, selected_title, onClose, onA
         {where === 'index' ? (
           <TextField
             name="index"
-            label="Position Number"
+            label={`Position (0 To ${deck.length})`}
             value={index_text}
             onChange={set_index_text}
             error={errors.index}
             input_mode="numeric"
-            hint={`0 Is The Head. ${deck.length} Is The Tail.`}
           />
         ) : null}
       </form>

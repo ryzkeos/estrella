@@ -1,5 +1,5 @@
 import { db } from './database.js';
-import type { Deck, DeckSummary, Slide, SlideInput, User } from './types.js';
+import type { Deck, DeckSummary, Role, Slide, SlideInput, User } from './types.js';
 
 const now = () => new Date().toISOString();
 
@@ -11,11 +11,15 @@ export function find_user_by_email(email: string): User | undefined {
   return db.prepare('SELECT * FROM users WHERE email = ?').get(email) as unknown as User | undefined;
 }
 
-export function insert_user(email: string, name: string, password_hash: string): User {
+export function insert_user(email: string, name: string, password_hash: string, role: Role = 'viewer'): User {
   const result = db
-    .prepare('INSERT INTO users (email, name, password_hash, created_at) VALUES (?, ?, ?, ?)')
-    .run(email, name, password_hash, now());
+    .prepare('INSERT INTO users (email, name, role, password_hash, created_at) VALUES (?, ?, ?, ?, ?)')
+    .run(email, name, role, password_hash, now());
   return find_user_by_id(Number(result.lastInsertRowid))!;
+}
+
+export function set_user_role(id: number, role: Role): void {
+  db.prepare('UPDATE users SET role = ? WHERE id = ?').run(role, id);
 }
 
 export function count_users(): number {

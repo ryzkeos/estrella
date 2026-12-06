@@ -20,8 +20,13 @@ function load_session_secret(): string {
 const session_secret = load_session_secret();
 if (session_secret.length < 32) throw new Error('SESSION_SECRET must be at least 32 characters');
 
-const admin_password = process.env.ADMIN_PASSWORD || 'admin777';
+const default_admin_password = 'admin777';
+const is_production = process.env.NODE_ENV === 'production';
+const admin_password = process.env.ADMIN_PASSWORD || default_admin_password;
 if (admin_password.length < 8) throw new Error('ADMIN_PASSWORD must be at least 8 characters');
+if (is_production && admin_password === default_admin_password) {
+  throw new Error('ADMIN_PASSWORD must be changed from the default in production');
+}
 
 export const config = {
   port: Number(process.env.PORT ?? 4052),
@@ -31,7 +36,7 @@ export const config = {
     .map((value) => value.trim().replace(/\/+$/, ''))
     .filter(Boolean),
   cors_allow_lan: (process.env.CORS_ALLOW_LAN ?? 'true').toLowerCase() !== 'false',
-  is_production: process.env.NODE_ENV === 'production',
+  is_production,
   admin_name: (process.env.ADMIN_NAME ?? '').trim() || 'John Ruenz',
   admin_email: (process.env.ADMIN_EMAIL ?? '').trim().toLowerCase() || 'admin@local.com',
   admin_password,

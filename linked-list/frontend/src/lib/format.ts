@@ -39,7 +39,16 @@ export function format_day(iso: string): string {
 }
 
 export function address(id: number | null): string {
-  return id === null ? 'NULL' : `#${id}`;
+  return id === null ? 'None' : `#${id}`;
+}
+
+export function capitalize(text: string): string {
+  const trimmed = text.trim();
+  return trimmed ? trimmed.charAt(0).toUpperCase() + trimmed.slice(1) : trimmed;
+}
+
+export function role_label(role: 'admin' | 'viewer'): string {
+  return role === 'admin' ? 'Administrator' : 'Viewer';
 }
 
 export function initial_of(name: string): string {

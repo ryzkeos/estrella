@@ -39,6 +39,10 @@ const migrations: string[] = [
   );
   CREATE INDEX idx_slides_deck ON slides(deck_id);
   `,
+  `
+  ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'viewer' CHECK (role IN ('admin', 'viewer'));
+  UPDATE users SET role = 'admin';
+  `,
 ];
 
 if (database_file !== ':memory:') mkdirSync(path.dirname(database_file), { recursive: true });

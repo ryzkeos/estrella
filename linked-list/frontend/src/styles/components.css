@@ -3,12 +3,14 @@
 }
 
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space_2);
   min-height: var(--touch);
   padding: 0 var(--space_4);
+  white-space: nowrap;
   border: 1px solid var(--border_strong);
   border-radius: var(--radius_m);
   background: var(--surface_2);
@@ -58,6 +60,10 @@
 
 .button_wide {
   width: 100%;
+}
+
+.button_label {
+  white-space: nowrap;
 }
 
 .icon_button {
@@ -331,10 +337,14 @@
 }
 
 .modal_foot {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  display: flex;
   gap: var(--space_3);
   padding: var(--space_3) var(--space_5) var(--space_5);
+  overflow-x: auto;
+}
+
+.modal_foot > .button {
+  flex: 1 0 auto;
 }
 
 @keyframes fade_in {
@@ -530,6 +540,26 @@
   background: var(--surface);
   box-shadow: var(--shadow);
   animation: rise_in 0.15s ease-out;
+}
+
+.menu_head {
+  display: grid;
+  gap: 0.1rem;
+  padding: var(--space_2) var(--space_3) var(--space_3);
+  margin-bottom: var(--space_1);
+  border-bottom: 1px solid var(--border);
+}
+
+.menu_name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text_sm);
+}
+
+.menu_role {
+  color: var(--text_muted);
+  font-size: var(--text_xs);
 }
 
 .menu_item {

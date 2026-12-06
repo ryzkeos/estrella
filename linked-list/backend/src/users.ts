@@ -1,7 +1,7 @@
 import { config } from './config.js';
 import { HttpError } from './http_utils.js';
 import { hash_password, verify_password } from './passwords.js';
-import { find_user_by_email, insert_user } from './queries.js';
+import { find_user_by_email, insert_user, set_user_role } from './queries.js';
 import type { PublicUser, User } from './types.js';
 
 let dummy_hash: Promise<string> | null = null;
@@ -27,7 +27,11 @@ export async function check_credentials(email: string, password: string): Promis
 }
 
 export async function ensure_admin(): Promise<boolean> {
-  if (find_user_by_email(config.admin_email)) return false;
-  insert_user(config.admin_email, config.admin_name, await hash_password(config.admin_password));
+  const existing = find_user_by_email(config.admin_email);
+  if (existing) {
+    if (existing.role !== 'admin') set_user_role(existing.id, 'admin');
+    return false;
+  }
+  insert_user(config.admin_email, config.admin_name, await hash_password(config.admin_password), 'admin');
   return true;
 }

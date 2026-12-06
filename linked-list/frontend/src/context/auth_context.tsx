@@ -4,6 +4,7 @@ import type { User } from '../lib/types';
 
 interface AuthValue {
   user: User | null;
+  is_admin: boolean;
   ready: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -46,7 +47,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ user, ready, login, logout }), [user, ready, login, logout]);
+  const is_admin = user?.role === 'admin';
+  const value = useMemo(() => ({ user, is_admin, ready, login, logout }), [user, is_admin, ready, login, logout]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

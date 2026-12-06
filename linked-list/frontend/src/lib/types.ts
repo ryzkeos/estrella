@@ -1,10 +1,13 @@
 export type Layout = 'cover' | 'product' | 'tips' | 'note';
 export type Accent = 'ice' | 'berry' | 'mint' | 'citrus' | 'flame' | 'slate';
 
+export type Role = 'admin' | 'viewer';
+
 export interface User {
   id: number;
   email: string;
   name: string;
+  role: Role;
   created_at: string;
 }
 

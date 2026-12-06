@@ -14,6 +14,17 @@ function is_allowed_origin(origin: string): boolean {
   }
 }
 
+export function is_trusted_origin(req: IncomingMessage): boolean {
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  try {
+    if (new URL(origin).host === req.headers.host) return true;
+  } catch {
+    return false;
+  }
+  return is_allowed_origin(origin);
+}
+
 export function apply_cors(req: IncomingMessage, res: ServerResponse): boolean {
   const origin = req.headers.origin;
   if (!origin) return false;

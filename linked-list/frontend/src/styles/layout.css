@@ -29,6 +29,7 @@
 
 .shell {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto 1fr;
   min-height: 100dvh;
 }
@@ -53,13 +54,27 @@
   border-radius: var(--radius_s);
 }
 
+@media (max-width: 30rem) {
+  .profile_name {
+    display: none;
+  }
+}
+
+@media (max-width: 22rem) {
+  .logo_name {
+    display: none;
+  }
+}
+
 .header_tools {
   display: flex;
+  flex: none;
   align-items: center;
   gap: var(--space_2);
 }
 
 .tab_bar {
+  container-type: inline-size;
   display: flex;
   overflow-x: auto;
   background: var(--bg_raised);
@@ -86,6 +101,21 @@
   font-weight: 600;
   white-space: nowrap;
   transition: color 0.15s, background 0.15s;
+}
+
+.tab {
+  position: relative;
+}
+
+@container (max-width: 24rem) {
+  .tab_label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .tab:hover:not(.is_disabled) {

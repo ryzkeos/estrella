@@ -10,7 +10,7 @@ export function register_auth_routes(router: Router): void {
     async ({ res, user }) => {
       send_json(res, 200, { user });
     },
-    { public: true },
+    { access: 'public' },
   );
 
   router.add(
@@ -30,7 +30,7 @@ export function register_auth_routes(router: Router): void {
       res.setHeader('Set-Cookie', session_cookie(create_token(matched.id), is_https(req)));
       send_json(res, 200, { user: to_public_user(matched) });
     },
-    { public: true },
+    { access: 'public' },
   );
 
   router.add(
@@ -40,6 +40,6 @@ export function register_auth_routes(router: Router): void {
       res.setHeader('Set-Cookie', clear_session_cookie(is_https(req)));
       send_empty(res);
     },
-    { public: true, body: false },
+    { access: 'public', body: false },
   );
 }

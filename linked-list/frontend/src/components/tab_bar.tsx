@@ -19,14 +19,14 @@ export function TabBar({ deck_id }: { deck_id: number | null }) {
     <nav className="tab_bar" aria-label="Sections">
       {tabs.map((tab) =>
         tab.to === null ? (
-          <span key={tab.label} className="tab is_disabled" aria-disabled="true" title="Pick A Presentation First">
+          <span key={tab.label} className="tab is_disabled" aria-disabled="true" title={`${tab.label} (Select A Presentation First)`}>
             <Icon name={tab.icon} size={18} />
-            <span>{tab.label}</span>
+            <span className="tab_label">{tab.label}</span>
           </span>
         ) : (
-          <Link key={tab.label} to={tab.to} className={`tab${path === tab.to ? ' is_active' : ''}`} active_class="">
+          <Link key={tab.label} to={tab.to} title={tab.label} className={`tab${path === tab.to ? ' is_active' : ''}`} active_class="">
             <Icon name={tab.icon} size={18} />
-            <span>{tab.label}</span>
+            <span className="tab_label">{tab.label}</span>
           </Link>
         ),
       )}

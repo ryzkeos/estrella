@@ -18,7 +18,7 @@ export interface Mutation {
   trace: string[];
 }
 
-const ref = (id: number | null): string => (id === null ? 'null' : `#${id}`);
+const ref = (id: number | null): string => (id === null ? 'none' : `#${id}`);
 
 export function get_deck(deck_id: number): Deck {
   const deck = find_deck(deck_id);
@@ -129,7 +129,7 @@ export function insert_slide(deck_id: number, input: SlideInput, placement: Plac
     }
 
     const node = insert_slide_row(deck.id, input);
-    trace.push(`created ${ref(node.id)} with next = null`);
+    trace.push(`created ${ref(node.id)} with next = none`);
     link_after(deck, node, target, trace);
     set_length(deck.id, deck.length + 1);
     return { slide: get_slide(node.id), trace };

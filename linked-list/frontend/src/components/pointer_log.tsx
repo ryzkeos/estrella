@@ -9,7 +9,7 @@ export function PointerLog({ trace, label }: { trace: string[]; label: string })
         {label ? <span className="pointer_label">{label}</span> : null}
       </header>
       {trace.length === 0 ? (
-        <p className="pointer_empty">Run An Action To See Which Pointers Change.</p>
+        <p className="pointer_empty">No Activity Yet</p>
       ) : (
         <ol className="pointer_steps" aria-live="polite">
           {trace.map((line, index) => (

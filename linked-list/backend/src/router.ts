@@ -12,8 +12,10 @@ export interface Context {
 
 export type Handler = (ctx: Context) => Promise<void>;
 
+export type Access = 'public' | 'user' | 'admin';
+
 interface RouteOptions {
-  public?: boolean;
+  access?: Access;
   body?: boolean;
 }
 
@@ -22,9 +24,11 @@ export interface Route {
   regex: RegExp;
   keys: string[];
   handler: Handler;
-  is_public: boolean;
+  access: Access;
   has_body: boolean;
 }
+
+const read_methods = new Set(['GET', 'HEAD']);
 
 function escape_regex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -50,7 +54,7 @@ export class Router {
       regex: new RegExp(`^${source}$`),
       keys,
       handler,
-      is_public: options.public ?? false,
+      access: options.access ?? (read_methods.has(method) ? 'user' : 'admin'),
       has_body: options.body ?? (method === 'POST' || method === 'PUT' || method === 'PATCH'),
     });
   }

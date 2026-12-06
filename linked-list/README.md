@@ -12,6 +12,7 @@ Nothing in the app hides that structure. The editor shows slides as a chain of n
 - Memory: head pointer, nodes by address, walk from the head, integrity check
 - Present: full screen show that follows next pointers, with back, restart and keyboard control
 - Guide: linked list definition and complexity against an array
+- Roles: admins change presentations and slides, viewers can browse and present. The server enforces this on every write
 
 ## Usage
 
@@ -32,3 +33,4 @@ Built with React, TypeScript, Vite, Node.js and SQLite. Product names and prices
 ## Version History
 
 - v0.1: first release with auth, editor, memory view, presenter and guide
+- v0.2: cleaner labels, rows that scroll or collapse to icons instead of wrapping, admin and viewer roles enforced on the server

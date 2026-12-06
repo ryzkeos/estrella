@@ -80,7 +80,7 @@ function Player({ payload, exit_to }: { payload: DeckPayload; exit_to: string })
   if (!current) {
     return (
       <div className="present" ref={root} tabIndex={-1}>
-        <StatePanel kind="error" title="This Slide Is Gone" message="The list changed while presenting. Restart from the head." action={<Button variant="primary" onClick={restart}>Restart</Button>} />
+        <StatePanel kind="error" title="This Slide Is Gone" message="The presentation changed while you were presenting. Restart to continue." action={<Button variant="primary" onClick={restart}>Restart</Button>} />
       </div>
     );
   }
@@ -113,25 +113,24 @@ function Player({ payload, exit_to }: { payload: DeckPayload; exit_to: string })
       <footer className="present_foot">
         <div className="pointer_chip" aria-live="polite">
           <span>
-            current <strong>{address(current.id)}</strong>
+            Current <strong>{address(current.id)}</strong>
           </span>
           <Icon name="arrow_right" size={16} />
           <span>
-            next <strong>{address(current.next_id)}</strong>
+            Next <strong>{address(current.next_id)}</strong>
           </span>
         </div>
         <div className="present_controls action_bar">
-          <Button icon="chevron_left" onClick={go_back} disabled={visited.length === 0} title={visited.length === 0 ? 'You Are At The Head' : 'Back Uses The Visited Stack'}>
+          <Button icon="chevron_left" onClick={go_back} disabled={visited.length === 0} title={visited.length === 0 ? 'Already At The First Slide' : 'Back'}>
             Back
           </Button>
           <Button icon="restart" onClick={restart} disabled={current.id === deck.head_id && visited.length === 0}>
             Restart
           </Button>
-          <Button variant="primary" icon="chevron_right" onClick={go_next} disabled={!next} title={!next ? 'The Next Pointer Is NULL' : undefined}>
+          <Button variant="primary" icon="chevron_right" onClick={go_next} disabled={!next} title={!next ? 'This Is The Last Slide' : 'Next'}>
             {next ? 'Next' : 'End'}
           </Button>
         </div>
-        <p className="present_help">Each node only knows its next slide, so Back replays the slides you already visited. Arrow keys move, Home restarts, Escape exits.</p>
       </footer>
     </div>
   );
@@ -160,7 +159,7 @@ export function PresentView() {
   if (deck.data.slides.length === 0) {
     return (
       <section className="panel">
-        <StatePanel kind="empty" title="Nothing To Present" message="Head points to NULL. Add at least one slide in the editor first." />
+        <StatePanel kind="empty" title="Nothing To Present" message="Add at least one slide in the editor first." />
       </section>
     );
   }

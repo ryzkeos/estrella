@@ -4,10 +4,14 @@ export type Layout = (typeof layouts)[number];
 export const accents = ['ice', 'berry', 'mint', 'citrus', 'flame', 'slate'] as const;
 export type Accent = (typeof accents)[number];
 
+export const roles = ['admin', 'viewer'] as const;
+export type Role = (typeof roles)[number];
+
 export interface User {
   id: number;
   email: string;
   name: string;
+  role: Role;
   password_hash: string;
   created_at: string;
 }

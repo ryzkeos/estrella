@@ -9,17 +9,18 @@ interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'chi
   children: ReactNode;
 }
 
-export function Button({ variant = 'quiet', icon, loading = false, loading_label, children, className, disabled, type = 'button', ...rest }: ButtonProps) {
+export function Button({ variant = 'quiet', icon, loading = false, loading_label, children, className, disabled, title, type = 'button', ...rest }: ButtonProps) {
   return (
     <button
       {...rest}
       type={type}
+      title={title ?? (typeof children === 'string' ? children : undefined)}
       className={['button', `button_${variant}`, className].filter(Boolean).join(' ')}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
     >
       {loading ? <span className="spinner" aria-hidden="true" /> : icon ? <Icon name={icon} size={18} /> : null}
-      <span>{loading && loading_label ? loading_label : children}</span>
+      <span className="button_label">{loading && loading_label ? loading_label : children}</span>
     </button>
   );
 }
