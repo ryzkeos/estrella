@@ -1,7 +1,7 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { cookie_name, verify_token } from './auth.js';
 import { config } from './config.js';
-import { apply_cors } from './cors.js';
+import { apply_cors, is_trusted_origin } from './cors.js';
 import { HttpError, parse_cookies, read_json_body, send_json, set_security_headers } from './http_utils.js';
 import { find_user_by_id } from './queries.js';
 import { register_auth_routes } from './routes/auth_routes.js';
@@ -20,7 +20,12 @@ async function handle_api(req: IncomingMessage, res: ServerResponse, pathname: s
   const user_id = verify_token(parse_cookies(req.headers.cookie)[cookie_name]);
   const found = user_id === null ? undefined : find_user_by_id(user_id);
   const user = found ? to_public_user(found) : null;
-  if (!match.route.is_public && !user) throw new HttpError(401, 'log in first');
+  const { access } = match.route;
+  if (access !== 'public' && !user) throw new HttpError(401, 'log in first');
+  if (access === 'admin') {
+    if (!is_trusted_origin(req)) throw new HttpError(403, 'request origin is not allowed');
+    if (user?.role !== 'admin') throw new HttpError(403, 'admin access required');
+  }
   const body = match.route.has_body ? await read_json_body(req, config.max_body_bytes) : {};
   await match.route.handler({ req, res, params: match.params, body, user });
 }

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { use_auth } from '../context/auth_context';
-import { initial_of } from '../lib/format';
+import { initial_of, role_label } from '../lib/format';
 import { Link } from '../lib/router';
 import { Icon } from './icons';
 
@@ -43,7 +43,7 @@ export function ProfileMenu() {
 
   return (
     <div className="profile_menu" ref={root}>
-      <button ref={trigger} type="button" className="profile_trigger" aria-haspopup="menu" aria-expanded={open} aria-controls={menu_id} onClick={() => set_open((value) => !value)}>
+      <button ref={trigger} type="button" className="profile_trigger" aria-label={`${user.name}, account menu`} aria-haspopup="menu" aria-expanded={open} aria-controls={menu_id} onClick={() => set_open((value) => !value)}>
         <span className="avatar" aria-hidden="true">
           {initial_of(user.name)}
         </span>
@@ -52,6 +52,10 @@ export function ProfileMenu() {
       </button>
       {open ? (
         <div id={menu_id} className="menu" role="menu">
+          <div className="menu_head" role="presentation">
+            <strong className="menu_name">{user.name}</strong>
+            <span className="menu_role">{role_label(user.role)}</span>
+          </div>
           <Link to="/" role="menuitem" className="menu_item" onClick={() => set_open(false)}>
             <Icon name="home" size={18} />
             <span>Home</span>

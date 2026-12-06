@@ -17,7 +17,7 @@ async function seed_admin(): Promise<void> {
   const created = await ensure_admin();
   console.log(created ? 'admin account created' : 'admin account already exists');
   console.log(`  email:    ${config.admin_email}`);
-  console.log(`  password: ${config.admin_password}`);
+  console.log(config.is_production ? '  password: set by ADMIN_PASSWORD' : `  password: ${config.admin_password}`);
 }
 
 async function seed_info(): Promise<void> {

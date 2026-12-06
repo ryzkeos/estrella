@@ -8,6 +8,7 @@ import { PointerLog } from '../components/pointer_log';
 import { SlideFormFields } from '../components/slide_form';
 import { SlideStage } from '../components/slide_stage';
 import { ChainSkeleton, Skeleton, StatePanel } from '../components/state_panel';
+import { use_auth } from '../context/auth_context';
 import { use_ui } from '../context/ui_context';
 import { use_workspace } from '../context/workspace_context';
 import { api, error_message } from '../lib/api';
@@ -18,6 +19,7 @@ import type { DeckPayload, MutationPayload } from '../lib/types';
 
 function EditorReady({ payload }: { payload: DeckPayload }) {
   const { apply_deck, reload_decks } = use_workspace();
+  const { is_admin } = use_auth();
   const { notify, confirm } = use_ui();
   const { navigate } = use_router();
   const { deck, slides, integrity } = payload;
@@ -108,7 +110,7 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
       show_result(result, `Edited ${address(selected.id)}`);
       set_editing(false);
       set_form(null);
-      notify('success', 'Slide Saved. The Pointers Did Not Change.');
+      notify('success', 'Slide Saved');
     });
 
   const remove = async () => {
@@ -116,7 +118,7 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
     const target = selected;
     const approved = await confirm({
       title: 'Delete Slide?',
-      message: `"${target.title}" will be removed and the slide before it will point to the slide after it. This cannot be undone.`,
+      message: `"${target.title}" will be removed from this presentation. This cannot be undone.`,
       confirm_label: 'Delete Slide',
       danger: true,
     });
@@ -135,19 +137,19 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
     run('earlier', async () => {
       if (!selected || index < 1) return;
       const after_id = index === 1 ? null : slides[index - 2]!.id;
-      show_result(await api.move_slide(selected.id, after_id), `Moved ${address(selected.id)} earlier`);
+      show_result(await api.move_slide(selected.id, after_id), `Moved ${address(selected.id)} Earlier`);
     });
 
   const move_later = () =>
     run('later', async () => {
       if (!selected || index === -1 || index >= slides.length - 1) return;
-      show_result(await api.move_slide(selected.id, slides[index + 1]!.id), `Moved ${address(selected.id)} later`);
+      show_result(await api.move_slide(selected.id, slides[index + 1]!.id), `Moved ${address(selected.id)} Later`);
     });
 
   const reverse = () =>
     run('reverse', async () => {
-      show_result(await api.reverse(deck.id), 'Reversed the list');
-      notify('success', 'The List Was Reversed');
+      show_result(await api.reverse(deck.id), 'Reversed List');
+      notify('success', 'List Reversed');
     });
 
   const delete_deck = async () => {
@@ -176,7 +178,7 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
       set_errors({});
       set_editing(true);
     }
-    notify('success', 'Slide Added. Fill In Its Details And Save.');
+    notify('success', 'Slide Added');
   };
 
   const preview = selected ? (editing && form ? preview_from_form(selected, form) : selected) : null;
@@ -189,12 +191,14 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
           <h1 id="deck_title" className="panel_title">
             {deck.title}
           </h1>
-          <p className="panel_sub">{deck.subtitle || 'No Subtitle'}</p>
+          {deck.subtitle ? <p className="panel_sub">{deck.subtitle}</p> : null}
         </div>
-        <div className="panel_tools">
-          <IconButton icon="edit" label="Rename Presentation" onClick={() => set_renaming(true)} />
-          <IconButton icon="trash" label="Delete Presentation" onClick={() => void delete_deck()} className="icon_danger" />
-        </div>
+        {is_admin ? (
+          <div className="panel_tools">
+            <IconButton icon="edit" label="Rename Presentation" onClick={() => set_renaming(true)} />
+            <IconButton icon="trash" label="Delete Presentation" onClick={() => void delete_deck()} className="icon_danger" />
+          </div>
+        ) : null}
       </header>
 
       <div className="pointer_strip" role="status">
@@ -208,62 +212,72 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
         {deck.category ? <span className="strip_item">{deck.category}</span> : null}
         <span className={`strip_item strip_${integrity.ok ? 'good' : 'bad'}`}>
           <Icon name={integrity.ok ? 'check' : 'alert'} size={14} />
-          {integrity.ok ? 'List Is Healthy' : 'List Needs Repair'}
+          {integrity.ok ? 'Healthy' : 'Needs Repair'}
         </span>
       </div>
 
       {slides.length === 0 ? (
-        <StatePanel kind="empty" title="Head Points To NULL" message="This list has no slides yet. The first slide you add becomes the head." action={<Button variant="primary" icon="plus" onClick={() => set_adding(true)}>Add The First Slide</Button>} />
+        <StatePanel
+          kind="empty"
+          title="No Slides Yet"
+          message={is_admin ? 'Add the first slide to start this presentation.' : 'This presentation has no slides yet.'}
+          action={is_admin ? <Button variant="primary" icon="plus" onClick={() => set_adding(true)}>Add Slide</Button> : undefined}
+        />
       ) : (
         <NodeChain slides={slides} selected_id={selected_id} flash_id={flash_id} onSelect={(id) => void choose(id)} />
       )}
 
-      <div className="action_bar" role="group" aria-label="Slide Actions">
-        <Button variant="primary" icon="plus" onClick={() => set_adding(true)} disabled={busy !== null}>
-          Add
-        </Button>
-        <Button icon="save" onClick={() => void save()} disabled={!editing || !dirty} loading={busy === 'save'} loading_label="Saving..." title={!editing ? 'Press Edit First' : !dirty ? 'No Changes To Save' : undefined}>
-          Save
-        </Button>
-        <Button icon="edit" onClick={start_edit} disabled={!selected || editing || busy !== null} title={!selected ? none_selected_reason : undefined}>
-          Edit
-        </Button>
-        <Button variant="danger" icon="trash" onClick={() => void remove()} disabled={!selected || busy !== null} title={!selected ? none_selected_reason : undefined}>
-          Delete
-        </Button>
-      </div>
-      <div className="action_bar action_bar_quiet" role="group" aria-label="List Actions">
-        <Button icon="chevron_left" onClick={() => void move_earlier()} disabled={!selected || index < 1 || busy !== null} title={!selected ? none_selected_reason : undefined}>
-          Move Earlier
-        </Button>
-        <Button icon="chevron_right" onClick={() => void move_later()} disabled={!selected || index === slides.length - 1 || busy !== null} title={!selected ? none_selected_reason : undefined}>
-          Move Later
-        </Button>
-        <Button icon="reverse" onClick={() => void reverse()} disabled={slides.length < 2 || busy !== null} title={slides.length < 2 ? 'Needs At Least Two Slides' : undefined}>
-          Reverse List
-        </Button>
-      </div>
-      {!selected && slides.length > 0 ? <p className="action_hint">Select A Slide In The Chain To Edit, Move Or Delete It.</p> : null}
+      {is_admin ? (
+        <>
+          <div className="action_bar" role="group" aria-label="Slide Actions">
+            <Button variant="primary" icon="plus" onClick={() => set_adding(true)} disabled={busy !== null}>
+              Add
+            </Button>
+            <Button icon="save" onClick={() => void save()} disabled={!editing || !dirty} loading={busy === 'save'} loading_label="Saving..." title={!editing ? 'Edit A Slide First' : !dirty ? 'No Changes To Save' : 'Save'}>
+              Save
+            </Button>
+            <Button icon="edit" onClick={start_edit} disabled={!selected || editing || busy !== null} title={!selected ? none_selected_reason : 'Edit'}>
+              Edit
+            </Button>
+            <Button variant="danger" icon="trash" onClick={() => void remove()} disabled={!selected || busy !== null} title={!selected ? none_selected_reason : 'Delete'}>
+              Delete
+            </Button>
+          </div>
+          <div className="action_bar action_bar_quiet" role="group" aria-label="List Actions">
+            <Button icon="chevron_left" onClick={() => void move_earlier()} disabled={!selected || index < 1 || busy !== null} title={!selected ? none_selected_reason : 'Move Earlier'}>
+              Move Earlier
+            </Button>
+            <Button icon="chevron_right" onClick={() => void move_later()} disabled={!selected || index === slides.length - 1 || busy !== null} title={!selected ? none_selected_reason : 'Move Later'}>
+              Move Later
+            </Button>
+            <Button icon="reverse" onClick={() => void reverse()} disabled={slides.length < 2 || busy !== null} title={slides.length < 2 ? 'Needs At Least Two Slides' : 'Reverse List'}>
+              Reverse List
+            </Button>
+          </div>
+        </>
+      ) : null}
 
-      <div className="editor_split">
+      <div className={is_admin ? 'editor_split' : 'editor_split editor_split_single'}>
         <div className="editor_preview">
           <h3 className="section_title">{editing ? 'Live Preview' : 'Preview'}</h3>
-          {preview ? <SlideStage slide={preview} /> : <div className="stage_placeholder">Pick A Slide To Preview It Here.</div>}
+          {preview ? <SlideStage slide={preview} /> : <div className="stage_placeholder">No Slide Selected</div>}
         </div>
-        <div className="editor_form">
-          <h3 className="section_title">Slide Details</h3>
-          {editing && form ? (
-            <SlideFormFields form={form} errors={errors} disabled={busy === 'save'} onChange={(patch) => set_form((current) => (current ? { ...current, ...patch } : current))} />
-          ) : (
-            <p className="editor_note">{selected ? 'Press Edit To Change This Slide.' : 'The Editor Opens When You Select A Slide And Press Edit.'}</p>
-          )}
-        </div>
+        {is_admin ? (
+          <div className="editor_form">
+            <h3 className="section_title">Slide Details</h3>
+            {editing && form ? (
+              <SlideFormFields form={form} errors={errors} disabled={busy === 'save'} onChange={(patch) => set_form((current) => (current ? { ...current, ...patch } : current))} />
+            ) : (
+              <p className="editor_note">{selected ? 'Choose Edit To Change This Slide' : 'No Slide Selected'}</p>
+            )}
+          </div>
+        ) : null}
       </div>
 
-      <PointerLog trace={trace} label={trace_label} />
+      {is_admin ? <PointerLog trace={trace} label={trace_label} /> : null}
 
-      {adding ? <AddSlideDialog deck={deck} selected_id={selected?.id ?? null} selected_title={selected?.title ?? null} onClose={() => set_adding(false)} onAdded={added} /> : null}
-      {renaming ? (
+      {is_admin && adding ? <AddSlideDialog deck={deck} selected_id={selected?.id ?? null} selected_title={selected?.title ?? null} onClose={() => set_adding(false)} onAdded={added} /> : null}
+      {is_admin && renaming ? (
         <DeckDialog
           deck={deck}
           onClose={() => set_renaming(false)}

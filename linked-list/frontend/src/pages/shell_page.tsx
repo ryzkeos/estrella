@@ -5,6 +5,7 @@ import { DeckDialog } from '../components/deck_dialog';
 import { DeckSidebar } from '../components/deck_sidebar';
 import { StatePanel } from '../components/state_panel';
 import { TabBar } from '../components/tab_bar';
+import { use_auth } from '../context/auth_context';
 import { use_ui } from '../context/ui_context';
 import { use_workspace } from '../context/workspace_context';
 import { match_deck_route, use_router } from '../lib/router';
@@ -16,6 +17,7 @@ import { PresentView } from './present_view';
 function Home({ onCreate }: { onCreate: () => void }) {
   const { decks, reload_decks } = use_workspace();
   const { navigate } = use_router();
+  const { is_admin } = use_auth();
 
   useEffect(() => {
     if (decks.status === 'ready' && decks.data.length > 0) navigate(`/decks/${decks.data[0]!.id}`, true);
@@ -31,7 +33,12 @@ function Home({ onCreate }: { onCreate: () => void }) {
   if (decks.status === 'ready' && decks.data.length === 0) {
     return (
       <section className="panel">
-        <StatePanel kind="empty" title="No Presentations Yet" message="Create a presentation, then link slides into it one node at a time." action={<Button variant="primary" icon="plus" onClick={onCreate}>New Presentation</Button>} />
+        <StatePanel
+          kind="empty"
+          title="No Presentations Yet"
+          message={is_admin ? 'Create a presentation to get started.' : 'There are no presentations to show yet.'}
+          action={is_admin ? <Button variant="primary" icon="plus" onClick={onCreate}>New Presentation</Button> : undefined}
+        />
       </section>
     );
   }
@@ -47,6 +54,7 @@ export function ShellPage() {
   const { view } = match_deck_route(path);
   const { deck, deck_id, last_deck_id, apply_deck, reload_decks } = use_workspace();
   const { notify } = use_ui();
+  const { is_admin } = use_auth();
   const [creating, set_creating] = useState(false);
 
   useEffect(() => {
@@ -63,7 +71,7 @@ export function ShellPage() {
   else
     content = (
       <section className="panel">
-        <StatePanel kind="empty" title="Page Not Found" message="That address does not exist in Frostline Deck." action={<Button variant="primary" onClick={() => navigate('/')}>Go Home</Button>} />
+        <StatePanel kind="empty" title="Page Not Found" message="The page you requested does not exist." action={<Button variant="primary" onClick={() => navigate('/')}>Go Home</Button>} />
       </section>
     );
 
@@ -80,7 +88,7 @@ export function ShellPage() {
           {content}
         </main>
       </div>
-      {creating ? (
+      {is_admin && creating ? (
         <DeckDialog
           onClose={() => set_creating(false)}
           onSaved={(payload) => {
