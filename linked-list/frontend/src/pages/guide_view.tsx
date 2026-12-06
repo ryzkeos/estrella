@@ -17,30 +17,26 @@ export function GuideView() {
           <h1 id="guide_title" className="panel_title">
             Linked List Guide
           </h1>
-          <p className="panel_sub">How A Presentation Is Stored In This App</p>
+          <p className="panel_sub">How Presentations Are Stored</p>
         </div>
       </header>
 
       <div className="guide_block">
         <h2 className="section_title">What Is A Linked List</h2>
         <p>
-          A linked list is a chain of nodes. Each node holds its own data and one pointer called next that tells where the following node is. The list itself only remembers one thing: the head, which points to the first node. The last node points to NULL, which means the chain ends there.
+          A linked list is a chain of nodes. Each node holds its own data and one pointer called next that tells where the following node is. The list itself only remembers one thing: the head, which points to the first node. The last node points to nothing, which marks the end of the chain.
         </p>
         <div className="guide_diagram" aria-label="Diagram Of Three Linked Nodes">
-          <span className="walk_pointer">head</span>
+          <span className="walk_pointer">Head</span>
           {['Cover', 'Product', 'Tips'].map((name, index) => (
             <span key={name} className="guide_node_group">
               <Icon name="arrow_right" size={18} />
               <span className="guide_node">
                 <span className="guide_data">{name}</span>
-                <span className="guide_next">{index < 2 ? 'next' : 'NULL'}</span>
+                <span className="guide_next">{index < 2 ? 'Next' : 'End'}</span>
               </span>
             </span>
           ))}
-          <span className="guide_node_group">
-            <Icon name="arrow_right" size={18} />
-            <span className="guide_null">NULL</span>
-          </span>
         </div>
       </div>
 

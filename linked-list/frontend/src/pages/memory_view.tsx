@@ -2,7 +2,7 @@ import { Button } from '../components/button';
 import { Icon } from '../components/icons';
 import { ChainSkeleton, Skeleton, StatePanel } from '../components/state_panel';
 import { use_workspace } from '../context/workspace_context';
-import { address, plural } from '../lib/format';
+import { address, capitalize } from '../lib/format';
 import { layout_options } from '../lib/slide_form';
 
 export function MemoryView() {
@@ -34,7 +34,7 @@ export function MemoryView() {
           <h1 id="memory_title" className="panel_title">
             Memory View
           </h1>
-          <p className="panel_sub">{info.title}: Every Slide Is A Node With An Address And A Next Pointer</p>
+          <p className="panel_sub">{info.title}</p>
         </div>
       </header>
 
@@ -51,7 +51,7 @@ export function MemoryView() {
           <span className="summary_label">Integrity</span>
           <strong className="summary_value">
             <Icon name={integrity.ok ? 'check' : 'alert'} size={18} />
-            {integrity.ok ? 'Healthy' : 'Broken'}
+            {integrity.ok ? 'Healthy' : 'Needs Repair'}
           </strong>
         </div>
       </div>
@@ -59,14 +59,14 @@ export function MemoryView() {
       {!integrity.ok ? (
         <ul className="problem_list" role="alert">
           {integrity.problems.map((problem) => (
-            <li key={problem}>{problem}</li>
+            <li key={problem}>{capitalize(problem)}</li>
           ))}
         </ul>
       ) : null}
 
       <h2 className="section_title">Nodes By Address</h2>
       {slides.length === 0 ? (
-        <StatePanel kind="empty" title="Nothing In Memory" message="The head points to NULL, so there are no nodes yet." />
+        <StatePanel kind="empty" title="No Slides Yet" message="This presentation has no slides yet." />
       ) : (
         <div className="table_wrap">
           <table className="data_table">
@@ -96,7 +96,7 @@ export function MemoryView() {
                     <td className="align_center">
                       <span className={`role_tag role_${is_head ? 'head' : is_tail ? 'tail' : 'link'}`}>
                         <Icon name={is_head ? 'star' : is_tail ? 'check' : 'link'} size={14} />
-                        {is_head && is_tail ? 'Head And Tail' : is_head ? 'Head' : is_tail ? 'Tail' : 'Linked'}
+                        {is_head && is_tail ? 'Head And Tail' : is_head ? 'Head' : is_tail ? 'Tail' : 'Middle'}
                       </span>
                     </td>
                   </tr>
@@ -109,7 +109,7 @@ export function MemoryView() {
 
       <h2 className="section_title">Walk From The Head</h2>
       <ol className="walk" aria-label="Walk From The Head">
-        <li className="walk_pointer">head</li>
+        <li className="walk_pointer">Head</li>
         {walk.map((item, index) => (
           <li key={`${item}_${index}`} className="walk_node">
             <Icon name="arrow_right" size={16} />
@@ -118,10 +118,9 @@ export function MemoryView() {
         ))}
         <li className="walk_node walk_end">
           <Icon name="arrow_right" size={16} />
-          <span>NULL</span>
+          <span>End</span>
         </li>
       </ol>
-      <p className="panel_note">Reaching slide {Math.max(slides.length, 1)} takes {plural(Math.max(slides.length - 1, 0), 'hop')} because the list can only follow next pointers. Addresses are not positions: moving a slide changes pointers, never its address.</p>
     </section>
   );
 }

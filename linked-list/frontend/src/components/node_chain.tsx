@@ -34,7 +34,7 @@ export function NodeChain({ slides, selected_id, flash_id, onSelect }: NodeChain
             className={`node accent_${slide.accent}${selected_id === slide.id ? ' is_selected' : ''}${flash_id === slide.id ? ' is_flash' : ''}`}
             aria-pressed={selected_id === slide.id}
             onClick={() => onSelect(slide.id)}
-            aria-label={`${slide.title}, address ${address(slide.id)}, position ${index + 1} of ${slides.length}, next ${address(slide.next_id)}`}
+            aria-label={`${slide.title}, address ${address(slide.id)}, position ${index + 1} of ${slides.length}${slide.next_id === null ? ', last slide' : `, next ${address(slide.next_id)}`}`}
           >
             <span className="node_top">
               <span className="node_address">{address(slide.id)}</span>
@@ -55,24 +55,26 @@ export function NodeChain({ slides, selected_id, flash_id, onSelect }: NodeChain
               {layout_options.find((option) => option.value === slide.layout)?.label ?? slide.layout}
             </span>
             <span className="node_next">
-              <span>Next</span>
-              <span className="node_arrow" aria-hidden="true">
-                <Icon name="arrow_right" size={14} />
-              </span>
-              <strong>{address(slide.next_id)}</strong>
+              {slide.next_id === null ? (
+                <span>Last Slide</span>
+              ) : (
+                <>
+                  <span>Next</span>
+                  <span className="node_arrow" aria-hidden="true">
+                    <Icon name="arrow_right" size={14} />
+                  </span>
+                  <strong>{address(slide.next_id)}</strong>
+                </>
+              )}
             </span>
           </button>
-          <span className="chain_link" aria-hidden="true">
-            <Icon name="arrow_right" size={22} />
-          </span>
+          {index < slides.length - 1 ? (
+            <span className="chain_link" aria-hidden="true">
+              <Icon name="arrow_right" size={22} />
+            </span>
+          ) : null}
         </div>
       ))}
-      <div className="chain_item" role="listitem">
-        <div className="node_null">
-          <span>NULL</span>
-          <small>End Of The List</small>
-        </div>
-      </div>
     </div>
   );
 }

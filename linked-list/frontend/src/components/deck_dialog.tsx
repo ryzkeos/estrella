@@ -64,7 +64,7 @@ export function DeckDialog({ deck, onClose, onSaved }: DeckDialogProps) {
         ) : null}
         <TextField name="title" label="Title" value={title} onChange={set_title} error={errors.title} max_length={60} />
         <TextField name="subtitle" label="Subtitle" value={subtitle} onChange={set_subtitle} error={errors.subtitle} max_length={120} />
-        <TextField name="category" label="Category" value={category} onChange={set_category} error={errors.category} max_length={40} hint="For Example Frozen Meats" />
+        <TextField name="category" label="Category" value={category} onChange={set_category} error={errors.category} max_length={40} />
       </form>
     </Modal>
   );
