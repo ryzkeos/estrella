@@ -49,7 +49,7 @@ export function LoginPage() {
         <Logo size="large" />
         <div className="auth_story">
           <h2 className="auth_headline">Frozen Food Presentations, Linked One Slide At A Time</h2>
-          <p className="auth_lead">Build, reorder and present decks while every pointer change stays visible.</p>
+          <p className="auth_lead">Build, Reorder And Present Decks While Every Pointer Change Stays Visible</p>
           <ol className="auth_chain" aria-hidden="true">
             {chain.map((name, index) => (
               <li key={name} className="auth_chain_node" style={{ animationDelay: `${index * 0.6}s` }}>
