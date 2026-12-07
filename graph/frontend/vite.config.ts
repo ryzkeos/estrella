@@ -7,8 +7,10 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     server: {
+      host: '0.0.0.0',
       port: 6051,
       strictPort: true,
+      allowedHosts: true,
       proxy: {
         '/api': { target: api_target, changeOrigin: true },
         '/uploads': { target: api_target, changeOrigin: true },
