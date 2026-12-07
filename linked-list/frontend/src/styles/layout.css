@@ -253,13 +253,23 @@
 }
 
 .auth_page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+.auth_brand {
+  display: none;
+}
+
+.auth_panel {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 100dvh;
-  padding: var(--space_5) var(--space_4);
-  overflow: hidden;
-  background: radial-gradient(60rem 30rem at 50% -10%, var(--accent_soft), transparent 70%), var(--bg);
+  min-width: 0;
+  padding: var(--space_8) var(--space_4) var(--space_5);
+  background: radial-gradient(40rem 22rem at 50% -8%, var(--accent_soft), transparent 70%), var(--bg);
 }
 
 .auth_tools {
@@ -270,33 +280,24 @@
 
 .auth_card {
   --field_bg: var(--surface);
-  position: relative;
-  z-index: 1;
   display: grid;
   gap: var(--space_5);
   width: min(100%, 26rem);
-  padding: var(--space_6) var(--space_5);
+  padding: var(--space_6) clamp(var(--space_4), 5vw, var(--space_5));
   border: 1px solid var(--border_strong);
   border-radius: var(--radius_l);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
 
-.auth_title_block {
+.auth_card_head {
   display: grid;
-  justify-items: center;
   gap: var(--space_2);
-  text-align: center;
+  min-width: 0;
 }
 
-.auth_mark {
-  display: grid;
-  place-items: center;
-  width: 3.6rem;
-  height: 3.6rem;
-  border-radius: 1rem;
-  background: var(--accent);
-  color: var(--accent_ink);
+.auth_card_logo {
+  margin-bottom: var(--space_2);
 }
 
 .auth_title {
@@ -309,28 +310,50 @@
   font-size: var(--text_sm);
 }
 
+.auth_story {
+  display: grid;
+  gap: var(--space_3);
+  min-width: 0;
+}
+
+.auth_headline {
+  max-width: 24ch;
+  font-size: clamp(var(--text_xl), 2.6vw, var(--text_2xl));
+  line-height: 1.2;
+}
+
+.auth_lead {
+  max-width: 40ch;
+  color: var(--text_muted);
+}
+
 .auth_chain {
-  position: absolute;
-  bottom: 8%;
-  left: 50%;
-  display: flex;
-  gap: 2.6rem;
-  transform: translateX(-50%);
-  opacity: 0.55;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space_5);
+  margin-top: var(--space_8);
 }
 
 .auth_chain_node {
   position: relative;
   display: grid;
-  gap: 0.4rem;
-  width: 7rem;
-  padding: 0.6rem 0.7rem;
+  gap: var(--space_2);
+  min-width: 0;
+  padding: var(--space_3);
   border: 1px solid var(--border_strong);
   border-radius: var(--radius_m);
   background: var(--surface);
+  box-shadow: var(--shadow_small);
   font-size: var(--text_xs);
   font-weight: 700;
   animation: node_glow 3s ease-in-out infinite;
+}
+
+.auth_chain_node span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .auth_chain_node i {
@@ -344,9 +367,40 @@
   position: absolute;
   left: 100%;
   top: 50%;
-  width: 2.6rem;
+  width: var(--space_5);
   height: 2px;
   background: linear-gradient(90deg, var(--accent), var(--border_strong));
+}
+
+.auth_chain_tag {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: var(--space_1);
+  color: var(--accent);
+  font-size: var(--text_xs);
+  font-style: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.auth_points {
+  display: grid;
+  gap: var(--space_3);
+}
+
+.auth_points li {
+  display: flex;
+  align-items: center;
+  gap: var(--space_3);
+  min-width: 0;
+  color: var(--text_muted);
+  font-size: var(--text_sm);
+}
+
+.auth_points svg {
+  flex: none;
+  color: var(--accent);
 }
 
 @keyframes node_glow {
@@ -360,8 +414,28 @@
   }
 }
 
-@media (max-width: 52rem) {
-  .auth_chain {
+@media (min-width: 56rem) {
+  .auth_page {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .auth_brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space_6);
+    min-width: 0;
+    padding: var(--space_8) clamp(var(--space_6), 5vw, 4.5rem);
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+    background: radial-gradient(36rem 24rem at 0% 0%, var(--accent_soft), transparent 70%), linear-gradient(160deg, var(--surface_2), var(--bg_raised));
+  }
+
+  .auth_brand .logo {
+    align-self: flex-start;
+  }
+
+  .auth_card_logo {
     display: none;
   }
 }
